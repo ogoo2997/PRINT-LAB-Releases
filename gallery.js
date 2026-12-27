@@ -18,8 +18,8 @@ const prints=[
  },
  {
   "id": "04",
-  "zh": "復古套印",
-  "en": "Retro Misprint"
+  "zh": "終端 ASCII",
+  "en": "Terminal ASCII"
  },
  {
   "id": "05",
@@ -53,8 +53,8 @@ const prints=[
  },
  {
   "id": "11",
-  "zh": "撕紙拼貼",
-  "en": "Torn Collage"
+  "zh": "琥珀終端",
+  "en": "Amber Terminal"
  },
  {
   "id": "12",
@@ -68,8 +68,8 @@ const prints=[
  },
  {
   "id": "14",
-  "zh": "終端 ASCII",
-  "en": "Terminal ASCII"
+  "zh": "復古套印",
+  "en": "Retro Misprint"
  },
  {
   "id": "15",
@@ -128,8 +128,8 @@ const prints=[
  },
  {
   "id": "26",
-  "zh": "琥珀終端",
-  "en": "Amber Terminal"
+  "zh": "撕紙拼貼",
+  "en": "Torn Collage"
  },
  {
   "id": "27",
@@ -191,8 +191,9 @@ const arias = [...document.querySelectorAll('[data-label]')].map(el => [el, el.g
 const installURL = $('manual').href;
 const initialTitle = document.title;
 const tr = (zh,en) => lang === 'en' ? en : zh;
-const full = i => 'proofs/' + prints[i].id + '.png';
-const thumb = i => i < 12 ? 'proofs/thumb-' + prints[i].id + '.png' : full(i);
+const imageFile = i => prints[i].id + '.png' + (['04','11','14','26'].includes(prints[i].id) ? '?v=2' : '');
+const full = i => 'proofs/' + imageFile(i);
+const thumb = i => i < 12 ? 'proofs/thumb-' + imageFile(i) : full(i);
 let lang='zh', current=0, trail=[0], pos=0, bag=[], latest=[], ticket=0, waiting=false;
 try { if(localStorage.getItem('pl-lang')==='en') lang='en'; }catch{}
 const tiles=prints.slice(0,12).map((print,i)=>{
