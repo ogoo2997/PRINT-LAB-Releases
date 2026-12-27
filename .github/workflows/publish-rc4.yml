@@ -1,0 +1,33 @@
+name: Publish PRINT LAB 0.6.183 RC 4 installer
+on:
+  push:
+    branches: ['release/v0.6.183-rc4']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'ogoo2997/PRINT-LAB-Releases'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the original Photoshop CCX
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat package/part-{01,02,03,04} > studio.printlab.alpha_PS.ccx
+          echo 'f685cb4fca257055c79a427f3988c93deca5f46f5a0d9afb6ec73e5a15007c3c  studio.printlab.alpha_PS.ccx' | sha256sum --check
+          unzip -tq studio.printlab.alpha_PS.ccx
+          unzip -p studio.printlab.alpha_PS.ccx manifest.json | jq -e '.id == "studio.printlab.alpha" and .version == "0.6.183" and .host.app == "PS"'
+      - name: Upload the verified file as a pre-release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create v0.6.183-rc4 studio.printlab.alpha_PS.ccx \
+            --repo ogoo2997/PRINT-LAB-Releases \
+            --title 'PRINT LAB for Photoshop · v0.6.183 RC 4' \
+            --target 52fa3d37a9db58bb98681f1b975765cf255663c1 --prerelease --latest=false --notes-file package/notes.md
