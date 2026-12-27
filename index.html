@@ -12,12 +12,13 @@
 <meta property="og:image" content="https://ogoo2997.github.io/PRINT-LAB-Releases/proofs/01.png">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preload" href="proofs/01.png" as="image">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 <script defer src="gallery.js?v=2"></script>
 </head>
 <body id="top">
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
   <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4.7 0 7.3 12 12 12h3m0-12h-3c-1.6 0-3 1.4-4.4 3.2M10.4 14.8C9 16.6 7.6 18 6 18H3m15-3 3 3-3 3m0-18 3 3-3 3"/></symbol>
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
   <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
@@ -38,10 +39,10 @@
 <h2 data-en="Find your print style.">把照片印成你喜歡的樣子。</h2>
 <p data-en="Try 97 styles and 15 paper textures in Photoshop. Fine-tune the dots and inks, then print to a new layer.">在 Photoshop 裡一鍵試印，從 97 款風格、15 種紙材中挑選組合。還能微調網點和墨色，套用到新圖層。</p>
 <div class="actions">
-<a class="primary" href="#gallery"><span data-en="Explore 12 prints">看 12 款精選</span><svg class="ico down"><use href="#arr"/></svg></a>
-<a href="#guide" data-en="Installation guide">安裝指南</a>
+<a class="primary" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><span data-en="Download .ccx">免費下載 .ccx</span><svg class="ico" aria-hidden="true"><use href="#download"/></svg></a>
+<a href="#gallery" data-en="View 12 prints ↓">看 12 款精選 ↓</a>
 </div>
-<div class="version"><span>v0.6.183 RC 4</span><span data-en="Free · Installer coming soon">免費使用 · 安裝檔準備中</span></div>
+<div class="version"><span>v0.6.183 RC 4</span><span data-en="Pre-release · 12.8 MB">測試版 · 12.8 MB</span><a href="#guide" data-en="Install guide">安裝指南</a></div>
 </div>
 <div id="dock">
 <div id="studio">
@@ -75,7 +76,8 @@
 <div class="sectionhead"><div><div class="meta">02 / QUICK START</div><h2 data-en="Your first print">第一次試印</h2></div>
 <p data-en="Photoshop desktop · 8-bit RGB · Up to 24 megapixels">桌面版 Photoshop · RGB／8 位元 · 最高 2,400 萬像素</p></div>
 <ol>
-<li><h3 data-en="Install the plugin">安裝外掛</h3><p data-en="The installer is being prepared. After release, double-click the official .ccx file and follow the Creative Cloud prompts.">安裝檔準備中。發布後，按兩下官方提供的 .ccx 檔案，依 Creative Cloud 的提示完成安裝。</p></li>
+<li><h3 data-en="Install the plugin">安裝外掛</h3><p data-en="Download the RC 4 installer. Double-click the .ccx file, follow the Creative Cloud prompts, then restart Photoshop.">下載 RC 4 測試版，按兩下 .ccx 安裝檔，依 Creative Cloud 的提示完成安裝，再重新開啟 Photoshop。</p>
+<a class="get-ccx" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ccx · 12.8 MB">下載安裝檔 .ccx · 12.8 MB</span></a></li>
 <li><h3 data-en="Read a layer">讀取圖層</h3><p data-en="Go to Plugins → PRINT LAB. Select a pixel, text or shape layer, or a Smart Object, and click Read Layer. Artboards aren’t supported yet.">在 Photoshop 開啟「增效模組 → PRINT LAB」。選取像素圖層、文字圖層、形狀或智慧型物件，按「讀取圖層」。暫不支援工作區域。</p></li>
 <li><h3 data-en="Choose a style and apply">選風格套用</h3><p data-en="Try Comic Pop. When the preview is sharp, click Quick Apply. Hide the new layer to see your original again.">先試「漫畫網點」。等預覽清楚後，用「快速套用」輸出。關閉新圖層的眼睛圖示，就能看回原圖。</p></li>
 </ol>
@@ -85,7 +87,7 @@
 <div><div class="meta">03 / FAQ</div><h2 data-en="Questions">常見問題</h2></div>
 <div>
 <details><summary data-en="Which languages can I use?">外掛面板可以切換哪些語言？</summary><p data-en="The panel starts in the language of Photoshop. Use the button next to Read Layer to choose Traditional Chinese, English, Japanese or Korean. PRINT LAB remembers your choice.">首次開啟時，面板會依照 Photoshop 的語言顯示。按「讀取圖層」左側的語言按鈕，就能選擇繁體中文、English、日本語或 한국어。下次開啟會沿用你的選擇。</p></details>
-<details><summary data-en="Which version of Photoshop do I need?">哪個 Photoshop 版本可以使用？</summary><p data-en="The plugin targets Photoshop 25.0 or newer. See the release notes for tested versions. A 6,000 × 4,000 canvas is exactly at the pixel limit.">外掛宣告的最低版本是 Photoshop 25.0，實測相容版本請以發布說明為準。畫布尺寸以 6,000 × 4,000 像素為例，剛好達到上限。</p></details>
+<details><summary data-en="Which version of Photoshop do I need?">哪個 Photoshop 版本可以使用？</summary><p data-en="RC 4 requires Photoshop desktop 25.0 or later. Compatibility testing is ongoing. Try it on a copy of your document first.">RC 4 需要桌面版 Photoshop 25.0 以上。相容性仍在測試中，建議先用文件副本試印。</p></details>
 <details><summary data-en="Can I use a text layer or Smart Object?">文字圖層和智慧型物件可以直接用嗎？</summary><p data-en="Yes. Read Layer keeps the source editable. If you change the source, read the layer again to refresh the preview.">可以。直接選取文字圖層或智慧型物件，按「讀取圖層」即可。原圖層仍可編輯，修改後再按一次「讀取圖層」就能更新預覽。</p></details>
 <details><summary data-en="Where do my images and presets go?">圖片會上傳嗎？收藏怎麼備份？</summary><p data-en="PRINT LAB processes images locally. Before changing computers or installation methods, load each favorite or preset and export it as a JSON file. Style files contain settings only.">PRINT LAB 在本機處理圖片。換機或切換安裝方式前，請逐一載入收藏或設定槽，按「匯出目前風格」另存成 JSON。風格檔不包含圖片。</p></details>
 <details><summary data-en="Is PRINT LAB free?">需要付費嗎？</summary><p data-en="Yes. You’ll need your own copy of Photoshop. Share a print or tell us how to reproduce an issue to help improve the next version.">PRINT LAB 免費使用，Photoshop 需自行準備。歡迎以自製試印作品或能重現的問題回饋，幫助我們改善下一版。</p></details>

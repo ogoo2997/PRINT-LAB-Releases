@@ -1,6 +1,10 @@
 # PRINT LAB for Photoshop
 
-這裡是 PRINT LAB 的互動展示頁。**外掛免費使用，安裝檔尚未開放下載。** 現在就能用瀏覽器看試印，無需安裝 Photoshop。
+PRINT LAB 是免費的 Photoshop 印刷風格外掛。也可以直接在瀏覽器看試印，無需安裝 Photoshop。
+
+**[下載 RC 4 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)** · [版本資訊](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.183-rc4)
+
+需桌面版 Photoshop 25.0 以上。下載後按兩下安裝檔，依 Creative Cloud 提示安裝。
 
 [開啟試印圖鑑](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [安裝與使用指南](INSTALL.md) · [回報問題](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
@@ -12,7 +16,11 @@
 
 ## English
 
-This is the interactive gallery for PRINT LAB, a free Photoshop plugin. **The installer is not yet available.** You can explore the gallery in your browser without Photoshop.
+PRINT LAB is a free print effects plugin for Photoshop. Explore the gallery in your browser without Photoshop.
+
+**[Download RC 4 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)** · [Release notes](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.183-rc4)
+
+This release candidate requires Photoshop desktop 25.0 or later. Double-click the file and follow the Creative Cloud prompts.
 
 [Open the gallery](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [Installation and first print](INSTALL.md#english) · [Report an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 

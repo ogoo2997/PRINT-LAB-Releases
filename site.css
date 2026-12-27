@@ -30,13 +30,18 @@ h1 svg{display:block;width:100%;overflow:visible}
 h1 text{fill:var(--fg);font:1000 116px "Arial Black",Arial,sans-serif;letter-spacing:-4px}
 .copy h2{font-size:clamp(23px,2.2vw,34px);font-weight:800;line-height:1.4;letter-spacing:-.045em;text-wrap:balance}
 .copy p{font-size:clamp(16px,1.22vw,19px);margin-top:15px;max-width:27em}
-.actions{margin:clamp(25px,2.7vw,44px) 0 20px;gap:30px;font-weight:700}
+.actions{margin:clamp(25px,2.7vw,44px) 0 20px;gap:clamp(14px,2vw,30px);font-weight:700;flex-wrap:wrap}
 .actions a:not(.primary){border-bottom:1px solid #969896;padding:3px 0}
 .primary,#random,.square,.glass,#zoom{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:8px}
 .primary{background:var(--acid);color:#10120c;padding:15px 24px;gap:24px}
 .primary:hover{background:#eaff91}
 .version{gap:14px;color:#aaaead;font-size:13px;flex-wrap:wrap}
 .version span:first-child{font:13px var(--mono);border-right:1px solid #545753;padding-right:14px}
+.version a{color:#d1d4d0;text-decoration:underline;text-underline-offset:3px}
+.get-ccx{display:inline-flex;align-items:center;gap:8px;color:var(--acid);font-weight:700;font-size:15px;margin-top:16px}
+.get-ccx .ico{width:17px;height:17px}
+.version a:hover,.get-ccx:hover{color:#eaff91}
+@media (min-width:861px) and (max-width:1050px){.actions:lang(en) .primary{gap:10px;padding-inline:14px}.actions:lang(en){font-size:15px;column-gap:16px}}
 .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex-shrink:0}
 .down{transform:rotate(90deg)}
 .reverse{transform:rotate(180deg)}
@@ -160,6 +165,8 @@ footer .wrap{flex-wrap:wrap;gap:12px}footer small{order:3;width:100%}.links{flex
 dialog{width:100vw;padding-inline:3vw}
 }
 @media(max-width:430px){
+.actions:lang(en){font-size:14px;column-gap:14px}.actions:lang(en) .primary{gap:8px;padding-inline:12px}
+.version{column-gap:8px;row-gap:4px}.version span:first-child{padding-right:8px}
 :lang(en) .controls{align-items:flex-start;flex-direction:column}
 :lang(en) .tools{width:100%}
 :lang(en) #random{margin-left:auto}
@@ -167,6 +174,7 @@ dialog{width:100vw;padding-inline:3vw}
 @media(max-width:375px){
 nav{gap:10px}nav a[href="#faq"]{display:none}.controls{align-items:flex-start;flex-direction:column}.tools{width:100%}#random{margin-left:auto}
 .actions{gap:14px;font-size:14px}.actions .primary{padding-inline:12px;gap:8px}
+.actions:lang(en){font-size:13px;column-gap:12px}.actions:lang(en) .primary{padding-inline:10px}
 }
 @media(max-height:540px) and (orientation:landscape){dialog{width:min(93vw,640px)}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,::after,::before{transition:none!important}}
