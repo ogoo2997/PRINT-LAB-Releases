@@ -136,7 +136,8 @@ footer .brand{font-size:18px}
 footer small{color:var(--sub);font-size:13px}
 footer address{font-size:14px;font-style:normal;color:var(--muted)}
 footer address a{margin-inline-start:5px;color:var(--fg);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
-footer address a:hover{color:var(--acid)}
+#license{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+footer address a:hover,#license:hover{color:var(--acid)}
 footer .wrap>a:last-child{margin-left:auto;font-size:14px}
 body:has(dialog[open]){overflow:hidden}
 dialog{border:0;padding:0 15px 20px;width:min(96vw,calc(114svh - 130px),990px);max-width:none;max-height:98svh;overflow:auto;background:none;color:var(--fg)}
