@@ -1,186 +1,42 @@
 'use strict';
 (() => {
 const prints=[
- {
-  "id": "01",
-  "zh": "四色網點",
-  "en": "CMYK Halftone"
- },
- {
-  "id": "02",
-  "zh": "經典網點",
-  "en": "Classic Dot"
- },
- {
-  "id": "03",
-  "zh": "聲波線",
-  "en": "Scope Lines"
- },
- {
-  "id": "04",
-  "zh": "終端 ASCII",
-  "en": "Terminal ASCII"
- },
- {
-  "id": "05",
-  "zh": "漫畫網點",
-  "en": "Comic Pop"
- },
- {
-  "id": "06",
-  "zh": "孔版雙色",
-  "en": "Riso Duotone"
- },
- {
-  "id": "07",
-  "zh": "藍曬",
-  "en": "Cyanotype"
- },
- {
-  "id": "08",
-  "zh": "老明信片",
-  "en": "Aged Postcard"
- },
- {
-  "id": "09",
-  "zh": "三色疊影",
-  "en": "Three-Ink Echo"
- },
- {
-  "id": "10",
-  "zh": "刮傷老片",
-  "en": "Scratched Reel"
- },
- {
-  "id": "11",
-  "zh": "琥珀終端",
-  "en": "Amber Terminal"
- },
- {
-  "id": "12",
-  "zh": "掌上遊戲機",
-  "en": "Pocket Console"
- },
- {
-  "id": "13",
-  "zh": "霓虹光暈",
-  "en": "Neon Glow"
- },
- {
-  "id": "14",
-  "zh": "復古套印",
-  "en": "Retro Misprint"
- },
- {
-  "id": "15",
-  "zh": "水墨",
-  "en": "Ink Wash"
- },
- {
-  "id": "16",
-  "zh": "彩繪玻璃",
-  "en": "Stained Glass"
- },
- {
-  "id": "17",
-  "zh": "水彩",
-  "en": "Watercolour"
- },
- {
-  "id": "18",
-  "zh": "刺繡",
-  "en": "Embroidery"
- },
- {
-  "id": "19",
-  "zh": "針織毛衣",
-  "en": "Knitted Wool"
- },
- {
-  "id": "20",
-  "zh": "拼豆",
-  "en": "Fuse Beads"
- },
- {
-  "id": "21",
-  "zh": "鉛筆素描",
-  "en": "Pencil Sketch"
- },
- {
-  "id": "22",
-  "zh": "馬賽克磁磚",
-  "en": "Mosaic Tiles"
- },
- {
-  "id": "23",
-  "zh": "像素融流",
-  "en": "Pixel Melt"
- },
- {
-  "id": "24",
-  "zh": "CRT 螢幕",
-  "en": "CRT Screen"
- },
- {
-  "id": "25",
-  "zh": "漏光底片",
-  "en": "Light Leak"
- },
- {
-  "id": "26",
-  "zh": "撕紙拼貼",
-  "en": "Torn Collage"
- },
- {
-  "id": "27",
-  "zh": "數字雨",
-  "en": "Digital Rain"
- },
- {
-  "id": "28",
-  "zh": "油畫",
-  "en": "Oil Paint"
- },
- {
-  "id": "29",
-  "zh": "漸變網點",
-  "en": "Gradient Halftone"
- },
- {
-  "id": "30",
-  "zh": "剪紙層疊",
-  "en": "Layered Paper"
- },
- {
-  "id": "31",
-  "zh": "同心圓線",
-  "en": "Vinyl Rings"
- },
- {
-  "id": "32",
-  "zh": "鐳射箔",
-  "en": "Holographic Foil"
- },
- {
-  "id": "33",
-  "zh": "色散印刷",
-  "en": "Chromatic Print"
- },
- {
-  "id": "34",
-  "zh": "影印小誌",
-  "en": "Zine"
- },
- {
-  "id": "35",
-  "zh": "稜鏡",
-  "en": "Prism"
- },
- {
-  "id": "36",
-  "zh": "暗夜留紅",
-  "en": "Dusk Red"
- }
+  {"id":"01","zh":"四色網點","en":"CMYK Halftone","ja":"CMYK網点","ko":"CMYK 망점"},
+  {"id":"02","zh":"經典網點","en":"Classic Dot","ja":"丸網点","ko":"원형 망점"},
+  {"id":"03","zh":"聲波線","en":"Scope Lines","ja":"音波の線","ko":"음파 선"},
+  {"id":"04","zh":"終端 ASCII","en":"Terminal ASCII","ja":"端末ASCII","ko":"터미널 ASCII"},
+  {"id":"05","zh":"漫畫網點","en":"Comic Pop","ja":"コミック網点","ko":"만화 망점"},
+  {"id":"06","zh":"孔版雙色","en":"Riso Duotone","ja":"リソ2色","ko":"리소 2색"},
+  {"id":"07","zh":"藍曬","en":"Cyanotype","ja":"青写真","ko":"청사진"},
+  {"id":"08","zh":"老明信片","en":"Aged Postcard","ja":"古い絵はがき","ko":"오래된 엽서"},
+  {"id":"09","zh":"三色疊影","en":"Three-Ink Echo","ja":"3色の残像","ko":"3색 겹침"},
+  {"id":"10","zh":"刮傷老片","en":"Scratched Reel","ja":"傷んだフィルム","ko":"긁힌 영화 필름"},
+  {"id":"11","zh":"琥珀終端","en":"Amber Terminal","ja":"琥珀の端末","ko":"호박색 터미널"},
+  {"id":"12","zh":"掌上遊戲機","en":"Pocket Console","ja":"携帯ゲーム機","ko":"휴대용 게임기"},
+  {"id":"13","zh":"霓虹光暈","en":"Neon Glow","ja":"ネオン","ko":"네온 글로우"},
+  {"id":"14","zh":"復古套印","en":"Retro Misprint","ja":"レトロ版ズレ","ko":"레트로 핀트 어긋남"},
+  {"id":"15","zh":"水墨","en":"Ink Wash","ja":"水墨画","ko":"수묵화"},
+  {"id":"16","zh":"彩繪玻璃","en":"Stained Glass","ja":"ステンドグラス","ko":"스테인드글라스"},
+  {"id":"17","zh":"水彩","en":"Watercolour","ja":"水彩画","ko":"수채화"},
+  {"id":"18","zh":"刺繡","en":"Embroidery","ja":"刺しゅう","ko":"자수"},
+  {"id":"19","zh":"針織毛衣","en":"Knitted Wool","ja":"編み物","ko":"니트"},
+  {"id":"20","zh":"拼豆","en":"Fuse Beads","ja":"アイロンビーズ","ko":"비즈 공예"},
+  {"id":"21","zh":"鉛筆素描","en":"Pencil Sketch","ja":"鉛筆デッサン","ko":"연필 소묘"},
+  {"id":"22","zh":"馬賽克磁磚","en":"Mosaic Tiles","ja":"モザイクタイル","ko":"모자이크 타일"},
+  {"id":"23","zh":"像素融流","en":"Pixel Melt","ja":"溶けるピクセル","ko":"녹는 픽셀"},
+  {"id":"24","zh":"CRT 螢幕","en":"CRT Screen","ja":"CRT画面","ko":"CRT 화면"},
+  {"id":"25","zh":"漏光底片","en":"Light Leak","ja":"光漏れ","ko":"빛샘"},
+  {"id":"26","zh":"撕紙拼貼","en":"Torn Collage","ja":"ちぎり絵","ko":"찢은 종이 콜라주"},
+  {"id":"27","zh":"數字雨","en":"Digital Rain","ja":"デジタルの雨","ko":"디지털 비"},
+  {"id":"28","zh":"油畫","en":"Oil Paint","ja":"油絵","ko":"유화"},
+  {"id":"29","zh":"漸變網點","en":"Gradient Halftone","ja":"グラデ網点","ko":"그라데이션 망점"},
+  {"id":"30","zh":"剪紙層疊","en":"Layered Paper","ja":"重ね切り絵","ko":"겹친 종이"},
+  {"id":"31","zh":"同心圓線","en":"Vinyl Rings","ja":"レコード溝","ko":"레코드 홈"},
+  {"id":"32","zh":"鐳射箔","en":"Holographic Foil","ja":"ホログラム箔","ko":"홀로그램 박"},
+  {"id":"33","zh":"色散印刷","en":"Chromatic Print","ja":"色ズレ印刷","ko":"색수차 인쇄"},
+  {"id":"34","zh":"影印小誌","en":"Zine","ja":"コピー誌","ko":"복사 진"},
+  {"id":"35","zh":"稜鏡","en":"Prism","ja":"プリズム","ko":"프리즘"},
+  {"id":"36","zh":"暗夜留紅","en":"Dusk Red","ja":"夜に残る赤","ko":"어둠 속 빨강"}
 ];
 const $ = id => document.getElementById(id);
 const root = document.documentElement;
@@ -189,13 +45,33 @@ const viewer = $('viewer'), studio = $('studio'), recent = $('recent'), failure 
 const labels = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
 const arias = [...document.querySelectorAll('[data-label]')].map(el => [el, el.getAttribute('aria-label')]);
 const installURL = $('manual').href;
-const initialTitle = document.title;
-const tr = (zh,en) => lang === 'en' ? en : zh;
+const originalLabel=$('original').querySelector('span'), originalZh=originalLabel.textContent;
+const baseAlt=base.alt;
+const language=$('lang'), support=$('support'), portaly=support.href;
+const description=document.querySelector('meta[name="description"]');
+const locales={
+  zh:{tag:'zh-Hant',guide:'',title:document.title,description:description.content,
+      reveal:'看試印',proof:'帆船試印',percent:n=>'原圖顯示 '+n+'%'},
+  en:{tag:'en',guide:'#english',title:'PRINT LAB — Print styles for Photoshop',
+      description:'Combine 97 print styles and 15 paper textures in Photoshop. Compare 36 prints made from one sailboat image.',
+      reveal:'Show print',proof:'Sailboat print',percent:n=>n+'% original'},
+  ja:{tag:'ja',guide:'#日本語',title:'PRINT LAB — Photoshop 用の印刷風エフェクト',
+      description:'Photoshop で 97 種類の印刷スタイルと 15 種類の用紙を組み合わせてみましょう。同じヨットの画像で 36 点の作例を比較できます。',
+      reveal:'作例を見る',proof:'ヨットの作例',percent:n=>'元画像 '+n+'%'},
+  ko:{tag:'ko',guide:'#한국어',title:'PRINT LAB — Photoshop용 인쇄 효과 플러그인',
+      description:'Photoshop에서 97가지 인쇄 스타일과 15가지 종이 질감을 조합하세요. 돛단배 사진 한 장으로 만든 36가지 인쇄 효과를 비교해 보세요.',
+      reveal:'인쇄 효과 보기',proof:'돛단배 인쇄 예시',percent:n=>'원본 '+n+'%'}
+};
+function initialLanguage(){
+  const requested=new URLSearchParams(location.search).get('lang');
+  let saved;
+  try{saved=localStorage.getItem('pl-lang')}catch{}
+  return [requested,saved,navigator.language.split('-')[0]].find(code=>Object.hasOwn(locales,code)) || 'zh';
+}
 const imageFile = i => prints[i].id + '.png' + (['04','11','14','26'].includes(prints[i].id) ? '?v=2' : '');
 const full = i => 'proofs/' + imageFile(i);
 const thumb = i => i < 12 ? 'proofs/thumb-' + imageFile(i) : full(i);
-let lang='zh', current=0, trail=[0], pos=0, bag=[], latest=[], ticket=0, waiting=false;
-try { if(localStorage.getItem('pl-lang')==='en') lang='en'; }catch{}
+let lang=initialLanguage(), current=0, trail=[0], pos=0, bag=[], latest=[], ticket=0, waiting=false;
 const tiles=prints.slice(0,12).map((print,i)=>{
   const button = document.createElement('button');
   button.type='button';
@@ -216,17 +92,17 @@ const tiles=prints.slice(0,12).map((print,i)=>{
 function setOriginal(show) {
   comparison.classList.toggle('orig',show);
   $('original').setAttribute('aria-pressed',String(show));
-  $('original').querySelector('span').textContent=show?tr('看試印','Show print'):tr('看原圖','Original');
+  originalLabel.textContent=show?locales[lang].reveal:(lang==='zh'?originalZh:originalLabel.dataset[lang]);
 }
 function split() {
   comparison.style.setProperty('--split', slider.value+'%');
-  slider.setAttribute('aria-valuetext',tr('原圖顯示 '+slider.value+'%',slider.value+'% original'));
+  slider.setAttribute('aria-valuetext',locales[lang].percent(slider.value));
 }
 function renderInfo() {
   const chosen=prints[current];
   $('num').textContent=chosen.id;
   $('current').textContent=chosen[lang];
-  proof.alt=tr('帆船試印 · ','Sailboat print · ')+chosen[lang];
+  proof.alt=locales[lang].proof+' · '+chosen[lang];
   tiles.forEach((b,i)=>{
     b.setAttribute('aria-pressed',String(current===i));
     b.querySelector('.cap span').textContent=prints[i][lang];
@@ -241,15 +117,16 @@ function renderInfo() {
   recent.querySelector('div').replaceChildren(...buttons);
 }
 function translate(){
-  root.lang=tr('zh-Hant','en');
-  document.title=tr(initialTitle,'PRINT LAB — Print styles for Photoshop');
-  for(const [el,zh] of labels) el.textContent=tr(zh,el.dataset.en);
-  for(const [el,zh] of arias) el.setAttribute('aria-label',tr(zh,el.dataset.label));
-  $('manual').href=installURL+tr('','#english');
-  $('lang').textContent=tr('EN','繁中');
-  $('lang').lang=tr('en','zh-Hant');
-  $('lang').setAttribute('aria-label',tr('English','繁體中文'));
-  base.alt=tr('帆船原圖',base.dataset.alt);
+  const locale=locales[lang];
+  root.lang=locale.tag;
+  language.value=lang;
+  document.title=locale.title;
+  description.content=locale.description;
+  for(const [el,zh] of labels) el.textContent=lang==='zh'?zh:el.dataset[lang];
+  for(const [el,zh] of arias) el.setAttribute('aria-label',lang==='zh'?zh:el.dataset[lang==='en'?'label':lang]);
+  $('manual').href=installURL+locale.guide;
+  support.href=lang==='zh'?portaly:support.dataset.paypal;
+  base.alt=lang==='zh'?baseAlt:base.dataset[lang==='en'?'alt':lang];
   split();setOriginal(comparison.classList.contains('orig'));renderInfo();
 }
 function show(i) {
@@ -316,10 +193,13 @@ function zoom(actual){
   const scroller=studio.querySelector('.film');
   scroller.scrollLeft=actual?Math.max(0,(960-scroller.clientWidth)/2):0;
 }
-$('lang').onclick=()=>{
-  lang=lang==='zh'?'en':'zh';
-  try{localStorage.setItem('pl-lang',lang)}catch{}
+language.onchange=()=>{
+  lang=language.value;
   translate();
+  try{localStorage.setItem('pl-lang',lang)}catch{}
+  const url=new URL(location.href);
+  url.searchParams.set('lang',lang);
+  try{history.replaceState(history.state,'',url)}catch{}
 };
 $('original').onclick=()=>setOriginal(!comparison.classList.contains('orig'));
 slider.oninput=split;
@@ -340,7 +220,7 @@ viewer.onclose=()=>{
 };
 viewer.onclick=ev=>{if(ev.target===viewer)viewer.close()};
 document.addEventListener('keydown',ev=>{
-  if(ev.target===slider || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey)return;
+  if(ev.target===slider || ev.target===language || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey)return;
   if(!viewer.open && $('dock').getBoundingClientRect().bottom<0)return;
   if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){
     ev.preventDefault();step(ev.key==='ArrowLeft'?-1:1);

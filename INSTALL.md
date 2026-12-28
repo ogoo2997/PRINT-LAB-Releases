@@ -1,6 +1,6 @@
 # PRINT LAB ｜ 安裝與第一次試印
 
-[試印圖鑑](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [English](#english)
+[試印圖鑑](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=zh#gallery) · [English](#english) · [日本語](#日本語) · [한국어](#한국어)
 
 **[下載 PRINT LAB v0.6.183 RC 4（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)**
 
@@ -33,7 +33,7 @@
 
 **[Download PRINT LAB v0.6.183 RC 4 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)**
 
-This is a release candidate. Compatibility testing is ongoing. Export your favorites and presets before updating. You can [browse the gallery](https://ogoo2997.github.io/PRINT-LAB-Releases/) without installing the plugin.
+This is a release candidate. Compatibility testing is ongoing. Export your favorites and presets before updating. You can [browse the gallery](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en#gallery) without installing the plugin.
 
 ### Prepare your document
 
@@ -55,6 +55,64 @@ Before updating, switching computers or uninstalling, save your documents. Load 
 For updates, follow the new release notes. To remove PRINT LAB, uninstall it in Creative Cloud. After reinstalling, use **Import** to load each JSON file and **Save** to keep the look.
 
 When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues), include your operating system, Photoshop and plugin versions, steps to reproduce the issue and the error message. Reports are public. Hide private details in screenshots before posting.
+
+---
+
+## 日本語
+
+**[PRINT LAB v0.6.183 RC 4 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)**
+
+このバージョンはリリース候補版です。現在も互換性を確認しています。旧バージョンから更新する場合は、保存済みのスタイルとスロットの設定を先に書き出してください。[作例ギャラリー](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja#gallery)はプラグインをインストールしなくてもご覧いただけます。
+
+### ドキュメントの準備
+
+- デスクトップ版 Photoshop 25.0 以降と Creative Cloud デスクトップアプリが必要です。
+- まず PSD ファイルのコピーを保存します。カラーモードは RGB、ビット数は 8 ビット／チャンネルに設定してください。カンバスの上限は 2,400 万画素（例：6,000 × 4,000 ピクセル）です。アートボードを含むドキュメントにはまだ対応していません。
+
+### インストールして印刷効果を試す
+
+1. ダウンロードした `studio.printlab.alpha_PS.ccx` をダブルクリックし、Creative Cloud の案内に従ってインストールします。Photoshop を再起動し、「プラグイン」→「PRINT LAB」を選びます。
+2. ピクセルレイヤー、テキストレイヤー、シェイプレイヤー、スマートオブジェクトのいずれかを 1 つ選択し、「レイヤー読込」をクリックします。複数のレイヤーにまとめて効果をかける場合は、コピーを作成して 1 枚に統合し、そのレイヤーを読み込みます。
+3. 「コミック網点」を選び、紙色の見本をクリックして「新聞用紙」を選びます。プレビューが更新されたら「クイック適用」をクリックします。新しいレイヤーの目のアイコンをクリックすると、元の画像と見比べられます。適用を取り消すには、Photoshop の「取り消し」を使います。
+
+元のレイヤーを編集したり、別のレイヤーを選んだりしたときは、もう一度「レイヤー読込」をクリックしてください。隣の言語ボタンで繁體中文、English、日本語、한국어を切り替えられます。
+
+### バックアップ、更新、アンインストール
+
+更新、別のパソコンへの移行、アンインストールの前に、作業中のドキュメントを保存してください。「保存済み」や「スロット」から残したい設定を 1 つずつ読み込み、「書き出し」でそれぞれ別の JSON ファイルに保存します。スタイルファイルに含まれるのは設定だけです。画像と PSD ファイルは別途バックアップしてください。
+
+更新の手順は新しいバージョンのリリースノートをご覧ください。削除する場合は、Creative Cloud から PRINT LAB をアンインストールします。再インストール後は「読み込み」で JSON ファイルを開き、「☆ 保存」でスタイルを保存できます。
+
+[不具合を報告する](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)際は、OS、Photoshop、プラグインの各バージョン、再現手順、エラーメッセージをお知らせください。報告は公開されます。スクリーンショットに個人情報が写っている場合は、投稿前に隠してください。
+
+---
+
+## 한국어
+
+**[PRINT LAB v0.6.183 RC 4 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx)**
+
+현재 호환성을 테스트하고 있는 정식 출시 후보 버전입니다. 이전 버전에서 업데이트하려면 먼저 보관함에 저장한 스타일과 슬롯에 저장한 설정을 내보내세요. 플러그인을 설치하지 않아도 [갤러리](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko#gallery)에서 인쇄 효과를 비교할 수 있습니다.
+
+### 문서 준비하기
+
+- 데스크톱용 Photoshop 25.0 이상과 Creative Cloud 데스크톱 앱이 필요합니다.
+- 먼저 PSD 파일의 사본을 저장하세요. 색상 모드는 RGB로, 비트 심도는 채널당 8비트로 설정하세요. 캔버스는 최대 2,400만 픽셀(예시 6,000 × 4,000픽셀)까지 지원합니다. 아트보드가 있는 문서는 아직 지원하지 않습니다.
+
+### 설치하고 인쇄 효과 적용하기
+
+1. 다운로드한 `studio.printlab.alpha_PS.ccx` 파일을 두 번 클릭하고 Creative Cloud의 안내에 따라 설치하세요. Photoshop을 다시 시작한 다음 **플러그인 → PRINT LAB**을 선택하세요.
+2. 픽셀 레이어, 문자 레이어, 모양 레이어, 고급 개체 중 하나를 선택하고 **레이어 읽기**를 클릭하세요. 여러 레이어에 효과를 한꺼번에 적용하려면 레이어를 복제한 뒤 사본을 하나로 병합하고 그 레이어를 불러오세요.
+3. **만화 망점**을 선택하고 종이색 견본을 클릭한 다음 **신문 용지**를 선택하세요. 미리 보기가 업데이트되면 **빠른 적용**을 클릭하세요. 새 레이어의 눈 아이콘을 클릭하면 원본과 비교할 수 있습니다. 적용한 효과를 취소하려면 Photoshop의 **실행 취소**를 사용하세요.
+
+원본을 수정하거나 다른 레이어를 선택한 뒤에는 **레이어 읽기**를 다시 클릭하세요. 바로 옆의 언어 버튼으로 繁體中文, English, 日本語, 한국어 중 원하는 언어를 선택할 수 있습니다.
+
+### 백업, 업데이트 및 제거
+
+플러그인을 업데이트하거나 제거하기 전, 또는 다른 컴퓨터로 옮기기 전에 작업 중인 문서를 저장하세요. 보관함이나 슬롯에서 유지할 설정을 하나씩 불러온 다음 **내보내기**를 클릭해 각각 별도의 JSON 파일로 저장하세요. 스타일 파일에는 설정만 포함되므로 이미지와 PSD 파일은 따로 백업하세요.
+
+업데이트 방법은 새 버전의 릴리스 노트를 참고하세요. 플러그인을 제거하려면 Creative Cloud에서 PRINT LAB을 삭제하세요. 다시 설치한 후에는 **가져오기**로 JSON 파일을 불러온 다음 **☆ 저장**을 클릭해 스타일을 보관할 수 있습니다.
+
+[문제를 신고할 때](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)는 운영 체제, Photoshop, 플러그인의 버전과 문제를 재현하는 방법, 오류 메시지를 알려 주세요. 신고 내용은 공개되므로 스크린샷에 개인 정보가 있다면 가린 뒤 올려 주세요.
 
 ---
 
