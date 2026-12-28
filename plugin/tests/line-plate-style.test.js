@@ -1,0 +1,46 @@
+'use strict';
+const assert=require('node:assert/strict');
+const e=require('../engine/halftone');
+const {fixture,load,wait}=require('./fixtures/panel');
+const W=60,H=40,n=W*H;
+const grey={mode:'layer',width:W,height:H,luma:Uint8Array.from({length:n},(_,i)=>(i%W)*4%256),alpha:Uint8Array.from({length:n},(_,i)=>i%13?255:0)};
+// A line plate carries wave, dash and relief like the single Line Screen.
+const style={screen:'line',wave:40,waveLength:30,dash:60,relief:50};
+const plates=e.pairDefaults();Object.assign(plates[1],style);
+const [A,B]=e.renderPairPlates(grey,plates,false).map(x=>x.result.data);
+assert.deepEqual(B,e.renderMask(grey,{...plates[1]}).data);
+assert.notDeepEqual(B,e.renderMask(grey,{...plates[1],wave:0,dash:0,relief:0}).data);
+assert.deepEqual(A,e.renderPairPlates(grey,e.pairDefaults(),false)[0].result.data);
+const inks=e.cmykDefaults();Object.assign(inks[3],style);
+assert.deepEqual(e.processMasks(grey,inks,100)[3].result.data,e.renderMask(grey,inks[3]).data);
+console.log('PASS line plates in Two Color and CMYK print wave, dash and relief exactly like the single Line Screen');
+
+const select=(el,i)=>{el.selectedIndex=i;el.fire('change');};
+const set=(u,id,v)=>{u[id].value=String(v);u[id].fire('change');};
+const rows=u=>['waveControls','dashControls'].map(id=>u[id].style.display);
+(async()=>{
+  const f=fixture({selection:true}),u=f.els;
+  select(u.screenMode,5);
+  assert.deepEqual(rows(u),['flex','none']);
+  u.plateB.fire();select(u.plateScreen,1);
+  assert.deepEqual(rows(u),['flex','flex']);
+  set(u,'waveN',40);set(u,'waveLengthN',30);set(u,'dashN',60);set(u,'reliefN',50);
+  for(const name of ['Classic','Pop','Sunset','Mint'])assert.doesNotMatch(u['pair'+name].textContent,/✓/);
+  u.plateA.fire();assert.deepEqual(rows(u),['flex','none']);assert.equal(u.dashN.value,'0');
+  u.plateB.fire();assert.equal(u.dashN.value,'60');assert.equal(u.reliefN.value,'50');
+  await load(f);
+  for(let i=0;i<300&&f.stats.encodes<1;i++)await wait(5);
+  const src={width:20,height:16,luma:new Uint8Array(320).fill(128),alpha:new Uint8Array(320).fill(255),mode:'layer'};
+  const expected=e.pairDefaults();Object.assign(expected[1],style);
+  u.outputMode.selectedIndex=1;u.outputMode.fire('change');await u.apply.fire();
+  const masks=f.state.layers.filter(l=>l.mask);
+  assert.deepEqual([...masks.at(-1).mask],[...e.renderPairPlates(src,expected,false)[1].result.data]);
+  u.reset.fire();assert.equal(u.dashN.value,'0');assert.deepEqual(rows(u),['flex','none']);
+  select(u.screenMode,7);u.process3.fire();select(u.plateScreen,1);
+  assert.deepEqual(rows(u),['flex','flex']);
+  set(u,'reliefN',30);assert.match(u.presetCustom.textContent,/✓/);
+  u.process0.fire();assert.deepEqual(rows(u),['flex','none']);
+  select(u.screenMode,2);assert.deepEqual(rows(u),['flex','flex']);
+  select(u.screenMode,0);assert.deepEqual(rows(u),['flex','none']);
+  console.log('PASS wave and dash rows follow the edited line plate, keep values per plate, mark Custom, write masks and reset');
+})().catch(e=>{console.error(e);process.exitCode=1;});

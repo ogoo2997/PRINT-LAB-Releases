@@ -1,0 +1,33 @@
+'use strict';
+const assert=require('node:assert/strict');
+const e=require('../engine/halftone');
+const {fixture,load,html}=require('./fixtures/panel');
+const g=e.gradientSettings({blackPoint:300,whitePoint:2,sharpen:-90});
+assert.equal(g.blackPoint,250);assert.equal(g.whitePoint,255);assert.equal(g.sharpen,-50);
+assert.equal(e.gradientSettings({blackPoint:100,whitePoint:40}).whitePoint,105);
+assert.deepEqual(Object.keys(e.gradientDefaults()).slice(-18),['blackPoint','whitePoint','sharpen','fold','foldLayout','foldShift','torn','pins','punch','dogEar','tape','marks','thumb','sun','stain','mottle','dropout','sheetSeed']);
+// Defaults keep the old masks; levels equal a pre-stretched source;
+// sharpen equals the screens' unsharp mask.
+const W=60,H=20,luma=Uint8Array.from({length:W*H},(_,i)=>40+Math.round((i%W)*160/(W-1))),src={width:W,height:H,luma};
+const planes=(s,p)=>e.gradientMasks(s,p).map(m=>[...m.result.data]);
+const base={levels:256,midpoint:50};
+assert.deepEqual(planes(src,{...base,blackPoint:0,whitePoint:255,sharpen:0}),planes(src,base));
+const stretched={width:W,height:H,luma:luma.map(v=>Math.max(0,Math.min(255,Math.round((v-40)*255/160))))};
+const a=planes(src,{...base,blackPoint:40,whitePoint:200}),b=planes(stretched,base);
+let diff=0;for(let k=0;k<3;k++)for(let i=0;i<a[k].length;i++)diff=Math.max(diff,Math.abs(a[k][i]-b[k][i]));
+assert(diff<=4,String(diff));
+assert.deepEqual(planes(src,{levels:3,sharpen:60}),planes({width:W,height:H,luma:(()=>{const o=new Uint8Array(W*H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){let s=0,n=0;for(let yy=Math.max(0,y-2);yy<=Math.min(H-1,y+2);yy++)for(let xx=Math.max(0,x-2);xx<=Math.min(W-1,x+2);xx++){s+=luma[yy*W+xx];n++;}const l=luma[y*W+x];o[y*W+x]=Math.max(0,Math.min(255,Math.round(l+60/50*(l-s/n))));}return o;})()},{levels:3}));
+console.log('PASS Gradient Map levels stretch the source like a pre-stretched layer, sharpen matches the unsharp mask, and defaults are unchanged');
+(async()=>{
+  assert.match(html,/id="mapseed"[^]*id="mapblackPoint"[^]*id="mapwhitePoint"[^]*id="mapAuto"[^]*id="mapsharpen"[^]*id="colorDetail"/);
+  const data=Uint8Array.from({length:20*16*3},(_,i)=>90+(i/3|0)%20*4);
+  const f=fixture({selection:true,pixels:{w:20,h:16,n:3,data}}),u=f.els;
+  u.screenMode.selectedIndex=6;u.screenMode.fire('change');
+  await load(f);
+  u.mapAuto.fire('keydown',{key:'Enter'});
+  assert.equal(u.mapblackPointN.value,'90');assert.equal(u.mapwhitePointN.value,'166');assert.match(u.status.textContent,/90–166/);
+  u.mapblackPointN.value='200';u.mapblackPointN.fire('change');assert.equal(u.mapwhitePointN.value,'205');
+  u.mapsharpenN.value='-20';u.mapsharpenN.fire('change');assert.equal(u.mapsharpen.value,-20);
+  u.reset.fire();assert.equal(u.mapblackPointN.value,'0');assert.equal(u.mapwhitePointN.value,'255');assert.equal(u.mapsharpenN.value,'0');
+  console.log('PASS the Gradient Map Auto Levels, black, white and sharpen controls update together and Reset clears them');
+})().catch(e=>{console.error(e);process.exitCode=1;});

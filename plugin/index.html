@@ -1,0 +1,790 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css"></head><body>
+<div id="panel">
+  <div class="mast">
+    <div id="nameplate"><div class="brand">PRINT LAB.</div><div class="version">0.6.183 / RC 4</div></div>
+    <div class="mastTools"><div id="langToggle" class="platePick preset" role="button" tabindex="0" aria-label="Language / 語言" title="Language / 語言" aria-expanded="false" aria-controls="langRow">繁</div><sp-button id="load" size="s" variant="secondary">Read / 讀取圖層</sp-button></div>
+  </div>
+  <div id="langRow" class="row" role="group" aria-label="Language / 語言"><div id="lang_zh" class="platePick preset" role="button" tabindex="0" aria-pressed="true">繁體中文</div><div id="lang_en" class="platePick preset" role="button" tabindex="0" aria-pressed="false">English</div><div id="lang_ja" class="platePick preset" role="button" tabindex="0" aria-pressed="false">日本語</div><div id="lang_ko" class="platePick preset" role="button" tabindex="0" aria-pressed="false">한국어</div></div>
+  <div id="scrollBody">
+  <div id="stageArea">
+    <div id="readStatus" class="status diagnostic">Starting / 啟動中…</div>
+    <div id="sourceRow" class="row"><div id="sourceInfo" class="muted">請在 Photoshop 選取圖層或群組</div><div id="previewLabel" class="muted"></div><div id="previewState" class="muted"></div></div>
+    <div id="previewBox"><img id="image" class="previewFrame" alt="" draggable="false"><img id="imageBack" class="previewFrame" alt="" draggable="false"><img id="detailImage" class="previewFrame" alt="" draggable="false"><img id="detailBack" class="previewFrame" alt="" draggable="false"><div id="empty">尚未讀取圖層</div><div id="originalNote" aria-live="polite">原圖，還沒加效果</div></div>
+    <div class="row navigatorBar"><span id="zoomLabel">—</span><sp-slider id="zoomSlider" min="0" max="100" step="1" value="0" disabled></sp-slider><div id="fit" class="platePick preset" role="button" tabindex="0" aria-label="Fit / 全景" title="看完整張圖" aria-disabled="true">全景</div><div id="compare" class="platePick preset" role="button" tabindex="0" aria-label="Original / 原圖">原圖</div></div>
+    <div id="historyRow" class="row">
+      <div id="stylePrev" class="platePick preset" role="button" tabindex="0" aria-label="Previous Style / 上一款" title="上一款">◀</div>
+      <div id="styleState" class="muted">按 🎲 抽一款風格</div>
+      <div id="styleNext" class="platePick preset" role="button" tabindex="0" aria-label="Next Style / 下一款" title="下一款">▶</div>
+      <div id="lookUndo" class="platePick preset" role="button" tabindex="0" aria-label="Undo / 復原" title="Undo / 復原">↶</div>
+      <div id="lookRedo" class="platePick preset" role="button" tabindex="0" aria-label="Redo / 重做" title="Redo / 重做">↷</div>
+    </div>
+    <div id="pageBar" class="row" role="tablist" aria-label="Pages / 分頁">
+      <div id="styleToggle" class="platePick fold" role="button" tabindex="0" aria-label="Styles / 風格" aria-expanded="false" aria-controls="styleDetail">風格</div>
+      <div id="adjustToggle" class="platePick fold" role="button" tabindex="0" aria-label="Adjust / 調整" aria-expanded="false" aria-controls="adjustPage">調整</div>
+      <div id="lookToggle" class="platePick fold" role="button" tabindex="0" aria-label="Saved / 收藏" aria-expanded="false" aria-controls="savedDetail">收藏</div>
+    </div>
+  </div>
+  <div id="controls">
+    <div id="styleDetail" class="page">
+      <div id="styleActions" class="row" role="group" aria-label="Random and Vary / 隨機與變化">
+        <div id="styleRandom" class="platePick preset" role="button" tabindex="0" aria-label="Random Style / 隨機風格" title="抽一款完整風格">🎲 隨機風格</div>
+        <div id="styleVary" class="platePick preset" role="button" tabindex="0" aria-label="Vary Style / 風格變化" title="同一款風格，換一組細節">變化</div>
+        <div id="lockToggle" class="platePick preset" role="button" tabindex="0" aria-label="Keep / 鎖定" title="鎖定要保留的項目" aria-expanded="false" aria-controls="styleLockRow">🔒 鎖定</div>
+      </div>
+      <div id="styleLockRow" class="row" role="group" aria-label="Keep / 隨機與換風格時保留"><div id="styleLockScreen" class="platePick preset" role="button" tabindex="0" aria-label="Keep screen / 保留網版" aria-pressed="false">網版</div><div id="styleLockDot" class="platePick preset" role="button" tabindex="0" aria-label="Keep dot / 保留網點" aria-pressed="false">網點</div><div id="styleLockTone" class="platePick preset" role="button" tabindex="0" aria-label="Keep tone / 保留色調" aria-pressed="false">色調</div><div id="styleLockColor" class="platePick preset" role="button" tabindex="0" aria-label="Keep color / 保留配色" aria-pressed="false">配色</div><div id="styleLockTexture" class="platePick preset" role="button" tabindex="0" aria-label="Keep texture / 保留質感" aria-pressed="false">質感</div><div id="styleLockSheet" class="platePick preset" role="button" tabindex="0" aria-label="Keep sheet / 保留舊紙" aria-pressed="false">舊紙</div><div id="styleLockRegistration" class="platePick preset" role="button" tabindex="0" aria-label="Keep registration / 保留套印" aria-pressed="false">套印</div><div id="styleLockPaper" class="platePick preset" role="button" tabindex="0" aria-label="Keep paper / 保留紙材" aria-pressed="false">紙材</div><div id="styleLockEffect" class="platePick preset" role="button" tabindex="0" aria-label="Keep effects / 保留特效" aria-pressed="false">特效</div></div>
+      <div id="styleFind" class="row">
+        <!-- styleGroups -->
+        <sp-dropdown id="styleGroup" aria-label="Style groups / 風格分類"><sp-menu slot="options"><sp-menu-item selected>全部 97 款</sp-menu-item><sp-menu-item>印刷 23 款</sp-menu-item><sp-menu-item>紙材 5 款</sp-menu-item><sp-menu-item>底片 8 款</sp-menu-item><sp-menu-item>故障 5 款</sp-menu-item><sp-menu-item>光學 11 款</sp-menu-item><sp-menu-item>螢幕 11 款</sp-menu-item><sp-menu-item>文字 6 款</sp-menu-item><sp-menu-item>手繪 6 款</sp-menu-item><sp-menu-item>拼貼 11 款</sp-menu-item><sp-menu-item>發光 11 款</sp-menu-item></sp-menu></sp-dropdown>
+        <!-- /styleGroups -->
+        <sp-textfield id="styleSearch" placeholder="搜尋風格" aria-label="Search styles / 搜尋風格" size="s"></sp-textfield><div id="styleSearchClear" class="platePick preset" role="button" tabindex="0" aria-label="Clear search / 清除搜尋">清除</div><div id="styleFit" class="platePick preset" role="button" tabindex="0" aria-label="Fit to Picture / 配合圖片" title="網點大小與明暗配合讀取的圖片" aria-pressed="true">✓ 配合圖片</div>
+      </div>
+      <div id="styleNone" class="muted" aria-live="polite"></div>
+      <div id="recipeRow" class="row" role="group" aria-label="Styles / 風格">
+        <!-- styles -->
+        <div id="recipe0" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Aged Postcard / 配方：老明信片" aria-pressed="false"><img src="assets/styles/postcard.png" alt=""><span>老明信片</span></div>
+        <div id="recipe1" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Vivid Offset / 配方：鮮豔平版" aria-pressed="false"><img src="assets/styles/vivid.png" alt=""><span>鮮豔平版</span></div>
+        <div id="recipe2" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Retro Misprint / 配方：復古套印" aria-pressed="false"><img src="assets/styles/misprint.png" alt=""><span>復古套印</span></div>
+        <div id="recipe3" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Comic Pop / 配方：漫畫網點" aria-pressed="false"><img src="assets/styles/comic.png" alt=""><span>漫畫網點</span></div>
+        <div id="recipe4" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Zine / 配方：影印小誌" aria-pressed="false"><img src="assets/styles/zine.png" alt=""><span>影印小誌</span></div>
+        <div id="recipe5" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Riso Duotone / 配方：孔版雙色" aria-pressed="false"><img src="assets/styles/riso.png" alt=""><span>孔版雙色</span></div>
+        <div id="recipe6" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Folded Poster / 配方：摺疊海報" aria-pressed="false"><img src="assets/styles/poster.png" alt=""><span>摺疊海報</span></div>
+        <div id="recipe7" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Mezzotint / 配方：凹版網點" aria-pressed="false"><img src="assets/styles/mezzotint.png" alt=""><span>凹版網點</span></div>
+        <div id="recipe8" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Gradient Halftone / 配方：漸變網點" aria-pressed="false"><img src="assets/styles/gradient.png" alt=""><span>漸變網點</span></div>
+        <div id="recipe9" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Overprint / 配方：雙墨套印" aria-pressed="false"><img src="assets/styles/overprint.png" alt=""><span>雙墨套印</span></div>
+        <div id="recipe10" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Letterpress / 配方：凸版壓印" aria-pressed="false"><img src="assets/styles/letterpress.png" alt=""><span>凸版壓印</span></div>
+        <div id="recipe11" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Hand Stamp / 配方：手工印章" aria-pressed="false"><img src="assets/styles/stamp.png" alt=""><span>手工印章</span></div>
+        <div id="recipe12" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Canvas Print / 配方：帆布印刷" aria-pressed="false"><img src="assets/styles/canvas.png" alt=""><span>帆布印刷</span></div>
+        <div id="recipe13" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Expired Film / 配方：過期底片" aria-pressed="false"><img src="assets/styles/expired.png" alt=""><span>過期底片</span></div>
+        <div id="recipe14" class="styleChip" role="button" tabindex="0" aria-label="Recipe: B&amp;W Film / 配方：黑白底片" aria-pressed="false"><img src="assets/styles/bwfilm.png" alt=""><span>黑白底片</span></div>
+        <div id="recipe15" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Woodcut / 配方：版畫線條" aria-pressed="false"><img src="assets/styles/woodcut.png" alt=""><span>版畫線條</span></div>
+        <div id="recipe16" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Embroidery / 配方：刺繡" aria-pressed="false"><img src="assets/styles/embroidery.png" alt=""><span>刺繡</span></div>
+        <div id="recipe17" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Screen Print / 配方：網版平塗" aria-pressed="false"><img src="assets/styles/screenprint.png" alt=""><span>網版平塗</span></div>
+        <div id="recipe18" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Contour Engraving / 配方：輪廓線刻" aria-pressed="false"><img src="assets/styles/contour.png" alt=""><span>輪廓線刻</span></div>
+        <div id="recipe19" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Cyanotype / 配方：藍曬" aria-pressed="false"><img src="assets/styles/cyanotype.png" alt=""><span>藍曬</span></div>
+        <div id="recipe20" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Etching / 配方：銅版蝕刻" aria-pressed="false"><img src="assets/styles/etching.png" alt=""><span>銅版蝕刻</span></div>
+        <div id="recipe21" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pop Art / 配方：普普色塊" aria-pressed="false"><img src="assets/styles/popart.png" alt=""><span>普普色塊</span></div>
+        <div id="recipe22" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Chromatic Print / 配方：色散印刷" aria-pressed="false"><img src="assets/styles/chroma.png" alt=""><span>色散印刷</span></div>
+        <div id="recipe23" class="styleChip" role="button" tabindex="0" aria-label="Recipe: CRT Screen / 配方：CRT 螢幕" aria-pressed="false"><img src="assets/styles/crt.png" alt=""><span>CRT 螢幕</span></div>
+        <div id="recipe24" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Glitch Slices / 配方：故障切片" aria-pressed="false"><img src="assets/styles/glitch.png" alt=""><span>故障切片</span></div>
+        <div id="recipe25" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Photocopier / 配方：影印機" aria-pressed="false"><img src="assets/styles/copier.png" alt=""><span>影印機</span></div>
+        <div id="recipe26" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Scanner Noise / 配方：掃描噪聲" aria-pressed="false"><img src="assets/styles/scanner.png" alt=""><span>掃描噪聲</span></div>
+        <div id="recipe27" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Motion Smear / 配方：拖影" aria-pressed="false"><img src="assets/styles/smear.png" alt=""><span>拖影</span></div>
+        <div id="recipe28" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Prism / 配方：稜鏡" aria-pressed="false"><img src="assets/styles/prism.png" alt=""><span>稜鏡</span></div>
+        <div id="recipe29" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Reeded Glass / 配方：條紋玻璃" aria-pressed="false"><img src="assets/styles/reeded.png" alt=""><span>條紋玻璃</span></div>
+        <div id="recipe30" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Wave Warp / 配方：波浪扭曲" aria-pressed="false"><img src="assets/styles/wave.png" alt=""><span>波浪扭曲</span></div>
+        <div id="recipe31" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Neon Glow / 配方：霓虹光暈" aria-pressed="false"><img src="assets/styles/neon.png" alt=""><span>霓虹光暈</span></div>
+        <div id="recipe32" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Arcade Monitor / 配方：街機螢幕" aria-pressed="false"><img src="assets/styles/arcade.png" alt=""><span>街機螢幕</span></div>
+        <div id="recipe33" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Green Terminal / 配方：綠色終端" aria-pressed="false"><img src="assets/styles/terminal.png" alt=""><span>綠色終端</span></div>
+        <div id="recipe34" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Amber Terminal / 配方：琥珀終端" aria-pressed="false"><img src="assets/styles/amber.png" alt=""><span>琥珀終端</span></div>
+        <div id="recipe35" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Home Video Tape / 配方：家用錄影帶" aria-pressed="false"><img src="assets/styles/vhs.png" alt=""><span>家用錄影帶</span></div>
+        <div id="recipe36" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Bad Tracking / 配方：追蹤不良" aria-pressed="false"><img src="assets/styles/tracking.png" alt=""><span>追蹤不良</span></div>
+        <div id="recipe37" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Weak Signal / 配方：弱訊號電視" aria-pressed="false"><img src="assets/styles/aerial.png" alt=""><span>弱訊號電視</span></div>
+        <div id="recipe38" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Early Color TV / 配方：早期彩電" aria-pressed="false"><img src="assets/styles/colortv.png" alt=""><span>早期彩電</span></div>
+        <div id="recipe39" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Security Camera / 配方：監視畫面" aria-pressed="false"><img src="assets/styles/cctv.png" alt=""><span>監視畫面</span></div>
+        <div id="recipe40" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Terminal ASCII / 配方：終端 ASCII" aria-pressed="false"><img src="assets/styles/ascii.png" alt=""><span>終端 ASCII</span></div>
+        <div id="recipe41" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Braille Art / 配方：點字藝術" aria-pressed="false"><img src="assets/styles/braille.png" alt=""><span>點字藝術</span></div>
+        <div id="recipe42" class="styleChip" role="button" tabindex="0" aria-label="Recipe: BBS Blocks / 配方：BBS 方塊" aria-pressed="false"><img src="assets/styles/bbs.png" alt=""><span>BBS 方塊</span></div>
+        <div id="recipe43" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Digital Rain / 配方：數字雨" aria-pressed="false"><img src="assets/styles/rain.png" alt=""><span>數字雨</span></div>
+        <div id="recipe44" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Word Fill / 配方：文字填充" aria-pressed="false"><img src="assets/styles/words.png" alt=""><span>文字填充</span></div>
+        <div id="recipe45" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Color ASCII / 配方：彩色 ASCII" aria-pressed="false"><img src="assets/styles/colorascii.png" alt=""><span>彩色 ASCII</span></div>
+        <div id="recipe46" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Vinyl Rings / 配方：同心圓線" aria-pressed="false"><img src="assets/styles/vinyl.png" alt=""><span>同心圓線</span></div>
+        <div id="recipe47" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Sun Rays / 配方：放射光芒" aria-pressed="false"><img src="assets/styles/sunray.png" alt=""><span>放射光芒</span></div>
+        <div id="recipe48" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Dotwork / 配方：點描插畫" aria-pressed="false"><img src="assets/styles/dotwork.png" alt=""><span>點描插畫</span></div>
+        <div id="recipe49" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Thermal Receipt / 配方：感熱收據" aria-pressed="false"><img src="assets/styles/receipt.png" alt=""><span>感熱收據</span></div>
+        <div id="recipe50" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Glass Brick / 配方：玻璃磚" aria-pressed="false"><img src="assets/styles/brick.png" alt=""><span>玻璃磚</span></div>
+        <div id="recipe51" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Frosted Glass / 配方：霧面玻璃" aria-pressed="false"><img src="assets/styles/frosted.png" alt=""><span>霧面玻璃</span></div>
+        <div id="recipe52" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Oil Paint / 配方：油畫" aria-pressed="false"><img src="assets/styles/oil.png" alt=""><span>油畫</span></div>
+        <div id="recipe53" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Watercolour / 配方：水彩" aria-pressed="false"><img src="assets/styles/watercolor.png" alt=""><span>水彩</span></div>
+        <div id="recipe54" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Ink Wash / 配方：水墨" aria-pressed="false"><img src="assets/styles/inkwash.png" alt=""><span>水墨</span></div>
+        <div id="recipe55" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Crayon / 配方：蠟筆畫" aria-pressed="false"><img src="assets/styles/crayon.png" alt=""><span>蠟筆畫</span></div>
+        <div id="recipe56" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pencil Sketch / 配方：鉛筆素描" aria-pressed="false"><img src="assets/styles/pencil.png" alt=""><span>鉛筆素描</span></div>
+        <div id="recipe57" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Coloured Pencil / 配方：色鉛筆" aria-pressed="false"><img src="assets/styles/colorpencil.png" alt=""><span>色鉛筆</span></div>
+        <div id="recipe58" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Mosaic Tiles / 配方：馬賽克磁磚" aria-pressed="false"><img src="assets/styles/tiles.png" alt=""><span>馬賽克磁磚</span></div>
+        <div id="recipe59" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Stained Glass / 配方：彩繪玻璃" aria-pressed="false"><img src="assets/styles/stained.png" alt=""><span>彩繪玻璃</span></div>
+        <div id="recipe60" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Shattered Glass / 配方：碎玻璃" aria-pressed="false"><img src="assets/styles/shatter.png" alt=""><span>碎玻璃</span></div>
+        <div id="recipe61" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Layered Paper / 配方：剪紙層疊" aria-pressed="false"><img src="assets/styles/papercut.png" alt=""><span>剪紙層疊</span></div>
+        <div id="recipe62" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Torn Collage / 配方：撕紙拼貼" aria-pressed="false"><img src="assets/styles/collage.png" alt=""><span>撕紙拼貼</span></div>
+        <div id="recipe63" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Woven Paper / 配方：編織紙條" aria-pressed="false"><img src="assets/styles/weave.png" alt=""><span>編織紙條</span></div>
+        <div id="recipe64" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Sliced Strips / 配方：切條拼貼" aria-pressed="false"><img src="assets/styles/strips.png" alt=""><span>切條拼貼</span></div>
+        <div id="recipe65" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Fuse Beads / 配方：拼豆" aria-pressed="false"><img src="assets/styles/beads.png" alt=""><span>拼豆</span></div>
+        <div id="recipe66" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Cross Stitch / 配方：十字繡" aria-pressed="false"><img src="assets/styles/crossstitch.png" alt=""><span>十字繡</span></div>
+        <div id="recipe67" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Knitted Wool / 配方：針織毛衣" aria-pressed="false"><img src="assets/styles/knit.png" alt=""><span>針織毛衣</span></div>
+        <div id="recipe68" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Light Leak / 配方：漏光底片" aria-pressed="false"><img src="assets/styles/lightleak.png" alt=""><span>漏光底片</span></div>
+        <div id="recipe69" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Scratched Reel / 配方：刮傷老片" aria-pressed="false"><img src="assets/styles/oldreel.png" alt=""><span>刮傷老片</span></div>
+        <div id="recipe70" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Bokeh Lights / 配方：散景光點" aria-pressed="false"><img src="assets/styles/bokeh.png" alt=""><span>散景光點</span></div>
+        <div id="recipe71" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Rainy Window / 配方：雨窗" aria-pressed="false"><img src="assets/styles/raindrops.png" alt=""><span>雨窗</span></div>
+        <div id="recipe72" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Zoom Burst / 配方：放射爆衝" aria-pressed="false"><img src="assets/styles/burst.png" alt=""><span>放射爆衝</span></div>
+        <div id="recipe73" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Focus Lines / 配方：漫畫集中線" aria-pressed="false"><img src="assets/styles/focus.png" alt=""><span>漫畫集中線</span></div>
+        <div id="recipe74" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Heat Camera / 配方：熱感應" aria-pressed="false"><img src="assets/styles/heat.png" alt=""><span>熱感應</span></div>
+        <div id="recipe75" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Holographic Foil / 配方：鐳射箔" aria-pressed="false"><img src="assets/styles/foil.png" alt=""><span>鐳射箔</span></div>
+        <div id="recipe76" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pocket Console / 配方：掌上遊戲機" aria-pressed="false"><img src="assets/styles/pocket.png" alt=""><span>掌上遊戲機</span></div>
+        <div id="recipe77" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Psychedelic Poster / 配方：迷幻海報" aria-pressed="false"><img src="assets/styles/bands.png" alt=""><span>迷幻海報</span></div>
+        <div id="recipe78" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Batik / 配方：蠟染" aria-pressed="false"><img src="assets/styles/batik.png" alt=""><span>蠟染</span></div>
+        <div id="recipe79" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Three-Ink Echo / 配方：三色疊影" aria-pressed="false"><img src="assets/styles/triple.png" alt=""><span>三色疊影</span></div>
+        <div id="recipe80" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Instant Print / 配方：拍立得" aria-pressed="false"><img src="assets/styles/instant.png" alt=""><span>拍立得</span></div>
+        <div id="recipe81" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Postage Stamp / 配方：郵票" aria-pressed="false"><img src="assets/styles/postage.png" alt=""><span>郵票</span></div>
+        <div id="recipe82" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Film Strip / 配方：底片格" aria-pressed="false"><img src="assets/styles/filmstrip.png" alt=""><span>底片格</span></div>
+        <div id="recipe83" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Scope Lines / 配方：聲波線" aria-pressed="false"><img src="assets/styles/scope.png" alt=""><span>聲波線</span></div>
+        <div id="recipe84" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pink Pulse / 配方：粉紅脈衝" aria-pressed="false"><img src="assets/styles/pulse.png" alt=""><span>粉紅脈衝</span></div>
+        <div id="recipe85" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Dusk Waves / 配方：橘紫波線" aria-pressed="false"><img src="assets/styles/flux.png" alt=""><span>橘紫波線</span></div>
+        <div id="recipe86" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Ember Ridges / 配方：熾熱脊線" aria-pressed="false"><img src="assets/styles/ridge.png" alt=""><span>熾熱脊線</span></div>
+        <div id="recipe87" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Lamp Dots / 配方：發光燈點" aria-pressed="false"><img src="assets/styles/lamps.png" alt=""><span>發光燈點</span></div>
+        <div id="recipe88" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Colour Lamp Wall / 配方：彩色燈牆" aria-pressed="false"><img src="assets/styles/lampwall.png" alt=""><span>彩色燈牆</span></div>
+        <div id="recipe89" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Amber Bitmap / 配方：琥珀點陣" aria-pressed="false"><img src="assets/styles/amberbit.png" alt=""><span>琥珀點陣</span></div>
+        <div id="recipe90" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Cyan Grit / 配方：青光碎點" aria-pressed="false"><img src="assets/styles/grit.png" alt=""><span>青光碎點</span></div>
+        <div id="recipe91" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Slanted Weave / 配方：斜織微光" aria-pressed="false"><img src="assets/styles/slant.png" alt=""><span>斜織微光</span></div>
+        <div id="recipe92" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Night Dither / 配方：夜光抖色" aria-pressed="false"><img src="assets/styles/nightglow.png" alt=""><span>夜光抖色</span></div>
+        <div id="recipe93" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Green Cascade / 配方：綠光瀑流" aria-pressed="false"><img src="assets/styles/stream.png" alt=""><span>綠光瀑流</span></div>
+        <div id="recipe94" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Mono Ripple / 配方：黑白波紋" aria-pressed="false"><img src="assets/styles/ripple.png" alt=""><span>黑白波紋</span></div>
+        <div id="recipe95" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pixel Melt / 配方：像素融流" aria-pressed="false"><img src="assets/styles/melt.png" alt=""><span>像素融流</span></div>
+        <div id="recipe96" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Dusk Red / 配方：暗夜留紅" aria-pressed="false"><img src="assets/styles/dusk.png" alt=""><span>暗夜留紅</span></div>
+        <!-- /styles -->
+      </div>
+    </div>
+    <div id="adjustPage" class="page">
+      <div id="screenLine" class="line"><sp-dropdown id="screenMode" placeholder="Classic Dot / 圓點網版">
+      <sp-menu slot="options">
+        <sp-menu-item selected>Classic Dot / 圓點網版</sp-menu-item>
+        <sp-menu-item>Solid Ink / 實色墨版</sp-menu-item>
+        <sp-menu-item>Line Screen / 線條網版</sp-menu-item>
+        <sp-menu-item>Grain Screen / 顆粒網版</sp-menu-item>
+        <sp-menu-item>Threshold / 二階調</sp-menu-item>
+        <sp-menu-item>Two Color Riso / 雙色孔版</sp-menu-item>
+        <sp-menu-item>Gradient Map / 漸層對應</sp-menu-item>
+        <sp-menu-item>CMYK / 四色網版</sp-menu-item>
+        <sp-menu-item>Bitmap Dither / 點陣抖色</sp-menu-item>
+        <sp-menu-item>Thermal Print / 感熱紙</sp-menu-item>
+        <sp-menu-item>Screen Print / 絲網印刷</sp-menu-item>
+        <sp-menu-item>Xerox Copy / 影印</sp-menu-item>
+        <sp-menu-item>Crosshatch / 交叉線</sp-menu-item>
+        <sp-menu-item>Concentric / 同心圓</sp-menu-item>
+        <sp-menu-item>Sunburst / 放射線</sp-menu-item>
+        <sp-menu-item>Stipple / 點描</sp-menu-item>
+        <sp-menu-item>Continuous Tone / 連續調</sp-menu-item>
+      </sp-menu>
+    </sp-dropdown><div id="lookRandom" class="platePick preset" role="button" tabindex="0" aria-label="Random Look / 隨機外觀" title="不用風格，隨機抽網版與參數">🎲 隨機網版</div></div>
+      <div id="pairControls" class="row">
+      <div id="plateA" class="platePick" role="button" tabindex="0" aria-label="Ink A / 下層墨版"><div id="plateAMark" class="plateMark"></div><div id="plateAText">A 下層</div></div>
+      <div id="plateB" class="platePick" role="button" tabindex="0" aria-label="Ink B / 上層墨版"><div id="plateBMark" class="plateMark"></div><div id="plateBText">B 上層</div></div>
+      <div id="plateSwap" class="platePick preset" role="button" tabindex="0" aria-label="Swap A and B / 交換上下層">⇅ 交換</div>
+    </div>
+      <div id="processControls">
+      <div class="row">
+        <div id="process0" class="platePick" role="button" tabindex="0" aria-label="調整 C 版"><div id="process0Mark" class="plateMark"></div><div id="process0Text">C</div></div>
+        <div id="process1" class="platePick" role="button" tabindex="0" aria-label="調整 M 版"><div id="process1Mark" class="plateMark"></div><div id="process1Text">M</div></div>
+        <div id="process2" class="platePick" role="button" tabindex="0" aria-label="調整 Y 版"><div id="process2Mark" class="plateMark"></div><div id="process2Text">Y</div></div>
+        <div id="process3" class="platePick" role="button" tabindex="0" aria-label="調整 K 版"><div id="process3Mark" class="plateMark"></div><div id="process3Text">K</div></div>
+      </div>
+    </div>
+      <div id="mapControls">
+      <div class="row">
+        <div id="stop0" class="platePick" role="button" tabindex="0" aria-label="暗部色標"><div id="stop0Mark" class="plateMark"></div><div id="stop0Text">暗部</div></div>
+        <div id="stop1" class="platePick" role="button" tabindex="0" aria-label="中間調色標"><div id="stop1Mark" class="plateMark"></div><div id="stop1Text">中間調</div></div>
+        <div id="stop2" class="platePick" role="button" tabindex="0" aria-label="亮部色標"><div id="stop2Mark" class="plateMark"></div><div id="stop2Text">亮部</div></div>
+      </div>
+    </div>
+      <div id="detailBar" class="row" role="tablist" aria-label="Adjustments / 細節調整">
+        <div id="screenToggle" class="platePick fold" role="button" tabindex="0" aria-label="Screen / 網版" aria-expanded="false" aria-controls="screenDetail">網版</div>
+        <div id="toneToggle" class="platePick fold" role="button" tabindex="0" aria-label="Tone / 色調" aria-expanded="false" aria-controls="toneDetail">色調</div>
+        <div id="colorToggle" class="platePick fold" role="button" tabindex="0" aria-label="Ink and Colours / 油墨與配色" aria-expanded="false" aria-controls="colorDetail">配色</div>
+        <div id="transferRow"><div id="transferToggle" class="platePick fold" role="button" tabindex="0" aria-label="Ink Texture / 油墨質感" aria-expanded="false" aria-controls="transferControls">質感</div></div>
+        <div id="effectToggle" class="platePick fold" role="button" tabindex="0" aria-label="Effects / 特效" aria-expanded="false" aria-controls="effectDetail">特效</div>
+        <div id="sheetToggle" class="platePick fold" role="button" tabindex="0" aria-label="Paper and Old Sheet / 紙張與舊紙" aria-expanded="false" aria-controls="sheetDetail">紙張</div>
+        <div id="randomToggle" class="platePick fold" role="button" tabindex="0" aria-label="Random Options / 隨機設定" aria-expanded="false" aria-controls="randomDetail">隨機</div>
+      </div>
+      <div id="solidHint" class="muted"></div>
+      <div id="screenDetail" class="detailPanel">
+      <div id="mapSettings">
+          <div id="mapReverse" class="platePick preset" role="button" tabindex="0" aria-label="Reverse stops / 反轉色標">⇅ 反轉</div>
+        <sp-dropdown id="mapLevels" aria-label="色階數">
+          <sp-menu slot="options">
+            <sp-menu-item selected>3 Levels / 三階插畫</sp-menu-item>
+            <sp-menu-item>5 Levels / 五階</sp-menu-item>
+            <sp-menu-item>9 Levels / 九階</sp-menu-item>
+            <sp-menu-item>Continuous / 連續漸層</sp-menu-item>
+          </sp-menu>
+        </sp-dropdown>
+        <div class="param line"><div class="paramLabel" title="Midpoint / 中間色位置 %">中間色位置 %</div><div class="row paramControls"><sp-slider id="mapmidpoint" min="5" max="95" step="1" value="50" aria-label="Midpoint / 中間色位置 %"></sp-slider><sp-textfield id="mapmidpointN" value="50" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Grain / 顆粒 %">顆粒 %</div><div class="row paramControls"><sp-slider id="mapgrain" min="0" max="100" step="1" value="0" aria-label="Grain / 顆粒 %"></sp-slider><sp-textfield id="mapgrainN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Seed / 排列種子">排列種子</div><div class="row paramControls"><sp-slider id="mapseed" min="1" max="999" step="1" value="1" aria-label="Seed / 排列種子"></sp-slider><sp-textfield id="mapseedN" value="1" class="number" size="s"></sp-textfield></div></div>
+      </div>
+      <div id="pairPresets" class="row" role="group" aria-label="Two Color Presets / 雙色預設">
+        <div id="pairClassic" class="platePick preset" role="button" tabindex="0" aria-label="Classic / 橙藍">Classic</div>
+        <div id="pairPop" class="platePick preset" role="button" tabindex="0" aria-label="Pop / 螢光粉與孔版藍">Pop</div>
+        <div id="pairSunset" class="platePick preset" role="button" tabindex="0" aria-label="Sunset / 向日葵黃與朱紅">Sunset</div>
+        <div id="pairMint" class="platePick preset" role="button" tabindex="0" aria-label="Mint / 藍綠與紫羅蘭">Mint</div>
+        <div id="pairMisprint" class="platePick preset" role="button" tabindex="0" aria-label="Misprint / 朱紅與孔版藍套印錯位">Misprint</div>
+      </div>
+      <div id="processSettings">
+        <div id="cmykPresets" class="row" role="group" aria-label="CMYK Presets / 四色預設">
+          <div id="presetClassic" class="platePick preset" role="button" tabindex="0" aria-label="Classic / 經典四色">Classic</div>
+          <div id="presetVintage" class="platePick preset" role="button" tabindex="0" aria-label="Vintage / 復古褪色">Vintage</div>
+          <div id="presetGraphic" class="platePick preset" role="button" tabindex="0" aria-label="Graphic / 高對比">Graphic</div>
+          <div id="presetNewsprint" class="platePick preset" role="button" tabindex="0" aria-label="Newsprint / 報紙印刷">News</div>
+          <div id="presetVivid" class="platePick preset" role="button" tabindex="0" aria-label="Vivid / 鮮豔網點">Vivid</div>
+          <div id="presetCustom" class="platePick preset" role="button" tabindex="0" aria-label="還原最近的自訂四色設定">自訂</div>
+        </div>
+        <div class="param line"><div class="paramLabel" title="Black Generation / 黑版生成 %">黑版生成 %</div><div class="row paramControls"><sp-slider id="blackGen" min="0" max="100" step="1" value="100" aria-label="Black Generation / 黑版生成 %"></sp-slider><sp-textfield id="blackGenN" value="100" class="number" size="s"></sp-textfield></div></div>
+      </div>
+      <div id="registration" class="row">
+        <div class="paramLabel">偏移 px</div>
+        <div class="paramLabel">X</div><sp-textfield id="offsetX" value="0" aria-label="X 水平偏移，正值向右" size="s"></sp-textfield>
+        <div class="paramLabel">Y</div><sp-textfield id="offsetY" value="0" aria-label="Y 垂直偏移，正值向下" size="s"></sp-textfield>
+        <sp-button id="zeroOffset" size="s" variant="secondary">歸零</sp-button>
+      </div>
+      <div id="stretchRow" class="row">
+        <div class="paramLabel">紙張伸縮 ‰</div><sp-textfield id="stretch" value="0" aria-label="紙張伸縮，千分比，正值變寬，以畫布中線為準" size="s"></sp-textfield>
+      </div>
+      <div id="dotControls">
+        <div id="plateScreenControls" class="param"><div class="line"><div class="paramLabel" title="Plate Screen / 本版網版">本版網版</div><sp-dropdown id="plateScreen" placeholder="Dot / 網點"><sp-menu slot="options"><sp-menu-item selected>Dot / 網點</sp-menu-item><sp-menu-item>Line / 線條</sp-menu-item><sp-menu-item>Grain / 顆粒 FM</sp-menu-item><sp-menu-item>Stipple / 點描</sp-menu-item><sp-menu-item>Concentric / 同心圓</sp-menu-item><sp-menu-item>Sunburst / 放射</sp-menu-item><sp-menu-item>Crosshatch / 交叉線</sp-menu-item><sp-menu-item>Dither / 抖色</sp-menu-item><sp-menu-item>Threshold / 二階調</sp-menu-item><sp-menu-item>Continuous / 連續調</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div class="row"><div id="plateCopy" class="platePick preset" role="button" tabindex="0" aria-label="Copy Screen to All / 網版套用全部" aria-disabled="false">網版套用全部</div><div id="plateSolo" class="platePick preset" role="button" tabindex="0" aria-label="Solo / 單版預覽" aria-pressed="false">單版預覽</div></div>
+          <div id="moireNote" class="muted" aria-live="polite"></div>
+          <div id="moireFix" class="platePick preset" role="button" tabindex="0" aria-label="Spread Angles / 錯開網角">錯開網角</div>
+        </div>
+        <div id="shapeControls" class="param"><div class="line"><div class="paramLabel" title="Dot Shape / 網點形狀">網點形狀</div><sp-dropdown id="dotShape" placeholder="Round / 圓點"><sp-menu slot="options"><sp-menu-item selected>Round / 圓點</sp-menu-item><sp-menu-item>Square / 方點</sp-menu-item><sp-menu-item>Diamond / 菱形點</sp-menu-item><sp-menu-item>Ellipse / 橢圓點</sp-menu-item><sp-menu-item>Cross / 十字點</sp-menu-item><sp-menu-item>Euclidean / 歐幾里得點</sp-menu-item><sp-menu-item>Ring / 環形點</sp-menu-item><sp-menu-item>Hexagon / 六角點</sp-menu-item><sp-menu-item>Star / 星形點</sp-menu-item><sp-menu-item>Triangle / 三角點</sp-menu-item><sp-menu-item>Woven / 編織點</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="ellipseRow" class="param line"><div class="paramLabel" title="Ellipse Stretch / 橢圓拉長 %">橢圓拉長 %</div><div class="row paramControls"><sp-slider id="ellipseStretch" min="105" max="200" step="1" value="125" aria-label="Ellipse Stretch / 橢圓拉長 %"></sp-slider><sp-textfield id="ellipseStretchN" value="125" class="number" size="s"></sp-textfield></div></div>
+          <div id="ringRow" class="param line"><div class="paramLabel" title="Ring Size / 環徑 %">環徑 %</div><div class="row paramControls"><sp-slider id="ringSize" min="8" max="40" step="1" value="22" aria-label="Ring Size / 環徑 %"></sp-slider><sp-textfield id="ringSizeN" value="22" class="number" size="s"></sp-textfield></div></div>
+          <div id="crossRow" class="param line"><div class="paramLabel" title="Cross Thin / 十字細度">十字細度</div><div class="row paramControls"><sp-slider id="crossThin" min="2" max="8" step="1" value="3" aria-label="Cross Thin / 十字細度"></sp-slider><sp-textfield id="crossThinN" value="3" class="number" size="s"></sp-textfield></div></div>
+          <div id="starRow" class="param line"><div class="paramLabel" title="Star Points / 星芒銳度">星芒銳度</div><div class="row paramControls"><sp-slider id="starPoint" min="2" max="6" step="1" value="3" aria-label="Star Points / 星芒銳度"></sp-slider><sp-textfield id="starPointN" value="3" class="number" size="s"></sp-textfield></div></div>
+          <div id="squareRow" class="param line"><div class="paramLabel" title="Square Round / 方點圓角">方點圓角</div><div class="row paramControls"><sp-slider id="squareRound" min="0" max="100" step="1" value="0" aria-label="Square Round / 方點圓角"></sp-slider><sp-textfield id="squareRoundN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="diamondRow" class="param line"><div class="paramLabel" title="Diamond Round / 菱點圓角">菱點圓角</div><div class="row paramControls"><sp-slider id="diamondRound" min="0" max="100" step="1" value="0" aria-label="Diamond Round / 菱點圓角"></sp-slider><sp-textfield id="diamondRoundN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="hexRow" class="param line"><div class="paramLabel" title="Hex Round / 六角圓角">六角圓角</div><div class="row paramControls"><sp-slider id="hexRound" min="0" max="100" step="1" value="0" aria-label="Hex Round / 六角圓角"></sp-slider><sp-textfield id="hexRoundN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="triangleRow" class="row"><div id="triangleFlip" class="platePick preset" role="button" tabindex="0" aria-label="Alternate Triangles / 上下交錯" aria-pressed="false">⇅ 上下交錯</div><span class="muted">相鄰三角一上一下</span></div>
+        </div>
+        <div id="gridControls">
+          <div class="param" id="spacingRow"><div class="line"><div class="paramLabel" title="Spacing / 間距 (px)">間距 px</div><div class="row paramControls"><sp-slider id="spacing" min="0" max="1000" step="1" value="400" aria-label="Spacing / 間距 (px)"></sp-slider><sp-textfield id="spacingN" value="5" class="number" size="s"></sp-textfield></div></div><div id="lpiRow" class="line"><div class="paramLabel" title="LPI / 網線數">網線數 lpi</div><div id="rulingNote" class="muted" aria-live="polite"></div><sp-textfield id="lpiN" value="" class="number" aria-label="LPI / 網線數" size="s"></sp-textfield></div></div>
+          <div class="param line" id="angleRow"><div class="paramLabel" title="Angle / 角度">角度</div><div class="row paramControls"><sp-slider id="angle" min="0" max="180" step="1" value="45"></sp-slider><sp-textfield id="angleN" value="45" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="grainControls">
+          <div class="param line"><div class="paramLabel" title="Grain Size / 粒徑 (px)">粒徑 px</div><div class="row paramControls"><sp-slider id="grainSize" min="10" max="120" step="1" value="25" aria-label="Grain Size / 粒徑 (px)"></sp-slider><sp-textfield id="grainSizeN" value="2.5" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Seed / 排列種子">排列種子</div><div class="row paramControls"><sp-slider id="seed" min="1" max="999" step="1" value="1" aria-label="Seed / 排列種子"></sp-slider><sp-textfield id="seedN" value="1" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Stretch / 橫向拉長 ×">橫向拉長 ×</div><div class="row paramControls"><sp-slider id="grainStretch" min="1" max="12" step="1" value="1" aria-label="Stretch / 橫向拉長 ×"></sp-slider><sp-textfield id="grainStretchN" value="1" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="ditherControls">
+          <div class="param"><div class="line"><div class="paramLabel" title="Pattern / 抖色圖樣">抖色圖樣</div><sp-dropdown id="ditherPattern" placeholder="Bayer 8×8 / 有序"><sp-menu slot="options"><sp-menu-item selected>Bayer 8×8 / 有序</sp-menu-item><sp-menu-item>Blue Noise / 藍噪</sp-menu-item><sp-menu-item>Cluster 8×8 / 聚集點</sp-menu-item><sp-menu-item>Atkinson / 阿特金森</sp-menu-item><sp-menu-item>Floyd–Steinberg / 誤差擴散</sp-menu-item><sp-menu-item>Random / 隨機</sp-menu-item><sp-menu-item>Stucki / 斯圖基</sp-menu-item></sp-menu></sp-dropdown></div></div>
+          <div class="param line"><div class="paramLabel" title="Cell / 抖色格 (px)">抖色格 px</div><div class="row paramControls"><sp-slider id="ditherCell" min="1" max="8" step="1" value="1" aria-label="Cell / 抖色格 (px)"></sp-slider><sp-textfield id="ditherCellN" value="1" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="printControls">
+          <div class="param line"><div class="paramLabel" title="Levels / 色階">色階</div><div class="row paramControls"><sp-slider id="printLevels" min="2" max="5" step="1" value="2" aria-label="Levels / 色階"></sp-slider><sp-textfield id="printLevelsN" value="2" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Spread / 墨邊外擴 (px)">墨邊外擴 px</div><div class="row paramControls"><sp-slider id="printSpread" min="0" max="4" step="1" value="0" aria-label="Spread / 墨邊外擴 (px)"></sp-slider><sp-textfield id="printSpreadN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Rough / 邊緣毛邊 %">邊緣毛邊 %</div><div class="row paramControls"><sp-slider id="printRough" min="0" max="100" step="1" value="30" aria-label="Rough / 邊緣毛邊 %"></sp-slider><sp-textfield id="printRoughN" value="30" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Screen Seed / 網版種子">網版種子</div><div class="row paramControls"><sp-slider id="printSeed" min="1" max="999" step="1" value="1" aria-label="Screen Seed / 網版種子"></sp-slider><sp-textfield id="printSeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Mesh / 網紗 %">網紗 %</div><div class="row paramControls"><sp-slider id="printMesh" min="0" max="100" step="1" value="0" aria-label="Mesh / 網紗 %"></sp-slider><sp-textfield id="printMeshN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="stippleControls">
+          <div class="param line"><div class="paramLabel" title="Stipple Seed / 點描種子">點描種子</div><div class="row paramControls"><sp-slider id="stippleSeed" min="1" max="999" step="1" value="1" aria-label="Stipple Seed / 點描種子"></sp-slider><sp-textfield id="stippleSeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dot Size / 點徑 %">點徑 %</div><div class="row paramControls"><sp-slider id="stippleSize" min="100" max="200" step="1" value="100" aria-label="Dot Size / 點徑 %"></sp-slider><sp-textfield id="stippleSizeN" value="100" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="rayControls">
+          <div class="param line"><div class="paramLabel" title="Rays / 光芒數">光芒數</div><div class="row paramControls"><sp-slider id="rays" min="8" max="720" step="1" value="120" aria-label="Rays / 光芒數"></sp-slider><sp-textfield id="raysN" value="120" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="circleControls">
+          <div class="param line" id="armsRow"><div class="paramLabel" title="Spiral Arms / 螺旋臂">螺旋臂</div><div class="row paramControls"><sp-slider id="arms" min="0" max="8" step="1" value="0" aria-label="Spiral Arms / 螺旋臂"></sp-slider><sp-textfield id="armsN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Center X / 圓心水平 %">圓心水平 %</div><div class="row paramControls"><sp-slider id="centerX" min="0" max="100" step="1" value="50" aria-label="Center X / 圓心水平 %"></sp-slider><sp-textfield id="centerXN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Center Y / 圓心垂直 %">圓心垂直 %</div><div class="row paramControls"><sp-slider id="centerY" min="0" max="100" step="1" value="50" aria-label="Center Y / 圓心垂直 %"></sp-slider><sp-textfield id="centerYN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="hatchControls">
+          <div class="param line"><div class="paramLabel" title="Layers / 交叉層數">交叉層數</div><div class="row paramControls"><sp-slider id="hatchLayers" min="2" max="3" step="1" value="3" aria-label="Layers / 交叉層數"></sp-slider><sp-textfield id="hatchLayersN" value="3" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Cross Angle / 交叉角度">交叉角度</div><div class="row paramControls"><sp-slider id="hatchAngle" min="20" max="90" step="1" value="90" aria-label="Cross Angle / 交叉角度"></sp-slider><sp-textfield id="hatchAngleN" value="90" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="xeroxControls">
+          <div class="param line"><div class="paramLabel" title="Generation / 翻印次數">翻印次數</div><div class="row paramControls"><sp-slider id="copyGen" min="1" max="4" step="1" value="2" aria-label="Generation / 翻印次數"></sp-slider><sp-textfield id="copyGenN" value="2" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Darkness / 影印深淺 %">影印深淺 %</div><div class="row paramControls"><sp-slider id="copyDark" min="0" max="100" step="1" value="50" aria-label="Darkness / 影印深淺 %"></sp-slider><sp-textfield id="copyDarkN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Specks / 碳粉雜點 %">碳粉雜點 %</div><div class="row paramControls"><sp-slider id="copySpeck" min="0" max="100" step="1" value="20" aria-label="Specks / 碳粉雜點 %"></sp-slider><sp-textfield id="copySpeckN" value="20" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Copy Seed / 影印種子">影印種子</div><div class="row paramControls"><sp-slider id="copySeed" min="1" max="999" step="1" value="1" aria-label="Copy Seed / 影印種子"></sp-slider><sp-textfield id="copySeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="thermalControls">
+          <div class="param line"><div class="paramLabel" title="Fade / 褪色 %">褪色 %</div><div class="row paramControls"><sp-slider id="fade" min="0" max="100" step="1" value="0" aria-label="Fade / 褪色 %"></sp-slider><sp-textfield id="fadeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dead Dots / 斷點 %">斷點 %</div><div class="row paramControls"><sp-slider id="streaks" min="0" max="100" step="1" value="0" aria-label="Dead Dots / 斷點 %"></sp-slider><sp-textfield id="streaksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Head Seed / 列印頭種子">列印頭種子</div><div class="row paramControls"><sp-slider id="thermalSeed" min="1" max="999" step="1" value="1" aria-label="Head Seed / 列印頭種子"></sp-slider><sp-textfield id="thermalSeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="thresholdControls">
+          <div class="param line"><div class="paramLabel" title="Threshold / 門檻">門檻</div><div class="row paramControls"><sp-slider id="threshold" min="1" max="255" step="1" value="128" aria-label="Threshold / 門檻"></sp-slider><sp-textfield id="thresholdN" value="128" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Toner / 碳粉顆粒 %">碳粉顆粒 %</div><div class="row paramControls"><sp-slider id="toner" min="0" max="100" step="1" value="0" aria-label="Toner / 碳粉顆粒 %"></sp-slider><sp-textfield id="tonerN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="tonerSeedRow" class="param line"><div class="paramLabel" title="Toner Seed / 碳粉種子">碳粉種子</div><div class="row paramControls"><sp-slider id="tonerSeed" min="1" max="999" step="1" value="1" aria-label="Toner Seed / 碳粉種子"></sp-slider><sp-textfield id="tonerSeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="screenMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More screen / 更多網版" aria-expanded="false" aria-controls="screenMore">更多網版</div>
+        <div id="screenMore" class="moreBox">
+          <div id="jitterControls">
+            <div class="param line"><div class="paramLabel" title="Jitter / 網點不勻 %">網點不勻 %</div><div class="row paramControls"><sp-slider id="jitter" min="0" max="100" step="1" value="0" aria-label="Jitter / 網點不勻 %"></sp-slider><sp-textfield id="jitterN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Hybrid / 混合網點 %">混合網點 %</div><div class="row paramControls"><sp-slider id="hybrid" min="0" max="30" step="1" value="0" aria-label="Hybrid / 混合網點 %"></sp-slider><sp-textfield id="hybridN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Twist / 網點旋轉 %">網點旋轉 %</div><div class="row paramControls"><sp-slider id="twist" min="0" max="100" step="1" value="0" aria-label="Twist / 網點旋轉 %"></sp-slider><sp-textfield id="twistN" value="0" class="number" size="s"></sp-textfield></div></div>
+          </div>
+          <div id="waveControls">
+            <div class="param line"><div class="paramLabel" title="Wave / 波浪幅度 %">波浪幅度 %</div><div class="row paramControls"><sp-slider id="wave" min="0" max="100" step="1" value="0" aria-label="Wave / 波浪幅度 %"></sp-slider><sp-textfield id="waveN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div id="waveLengthRow" class="param line"><div class="paramLabel" title="Wavelength / 波長 (px)">波長 px</div><div class="row paramControls"><sp-slider id="waveLength" min="8" max="200" step="1" value="40" aria-label="Wavelength / 波長 (px)"></sp-slider><sp-textfield id="waveLengthN" value="40" class="number" size="s"></sp-textfield></div></div>
+          </div>
+          <div id="gradientControls">
+            <div class="param line"><div class="paramLabel" title="Gradient / 漸變 %">漸變 %</div><div class="row paramControls"><sp-slider id="gradient" min="0" max="100" step="1" value="0" aria-label="Gradient / 漸變 %"></sp-slider><sp-textfield id="gradientN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div id="gradientAngleRow" class="param line"><div class="paramLabel" title="Gradient Angle / 漸變方向 °">漸變方向 °</div><div class="row paramControls"><sp-slider id="gradientAngle" min="0" max="359" step="1" value="0" aria-label="Gradient Angle / 漸變方向 °"></sp-slider><sp-textfield id="gradientAngleN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Organic / 有機 %">有機 %</div><div class="row paramControls"><sp-slider id="organic" min="0" max="100" step="1" value="0" aria-label="Organic / 有機 %"></sp-slider><sp-textfield id="organicN" value="0" class="number" size="s"></sp-textfield></div></div>
+          </div>
+          <div id="dashControls">
+            <div class="param line"><div class="paramLabel" title="Dash / 虛線 %">虛線 %</div><div class="row paramControls"><sp-slider id="dash" min="0" max="100" step="1" value="0" aria-label="Dash / 虛線 %"></sp-slider><sp-textfield id="dashN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Relief / 浮雕位移 %">浮雕位移 %</div><div class="row paramControls"><sp-slider id="relief" min="0" max="100" step="1" value="0" aria-label="Relief / 浮雕位移 %"></sp-slider><sp-textfield id="reliefN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Engrave / 版畫隨形 %">版畫隨形 %</div><div class="row paramControls"><sp-slider id="engrave" min="0" max="100" step="1" value="0" aria-label="Engrave / 版畫隨形 %"></sp-slider><sp-textfield id="engraveN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Thread / 線材 %">線材 %</div><div class="row paramControls"><sp-slider id="thread" min="0" max="100" step="1" value="0" aria-label="Thread / 線材 %"></sp-slider><sp-textfield id="threadN" value="0" class="number" size="s"></sp-textfield></div></div>
+            <div class="param line"><div class="paramLabel" title="Contour / 輪廓線 %">輪廓線 %</div><div class="row paramControls"><sp-slider id="contour" min="0" max="100" step="1" value="0" aria-label="Contour / 輪廓線 %"></sp-slider><sp-textfield id="contourN" value="0" class="number" size="s"></sp-textfield></div></div>
+          </div>
+          <div id="edgeControls">
+            <div class="param line"><div class="paramLabel" title="Line Edge / 線條靠邊 %">線條靠邊 %</div><div class="row paramControls"><sp-slider id="lineEdge" min="0" max="100" step="1" value="0" aria-label="Line Edge / 線條靠邊 %"></sp-slider><sp-textfield id="lineEdgeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          </div>
+        </div>
+        <div id="patternRow" class="row hintRow"><div id="patternDice" class="platePick preset" role="button" tabindex="0" aria-label="New Pattern / 換排列">換排列</div><span id="patternName" class="muted"></span></div>
+      </div>
+    </div>
+      <div id="toneDetail" class="detailPanel">
+      <div id="mapTone">
+        <div class="param line"><div class="paramLabel" title="Black Point / 黑點">黑點</div><div class="row paramControls"><sp-slider id="mapblackPoint" min="0" max="250" step="1" value="0" aria-label="Black Point / 黑點"></sp-slider><sp-textfield id="mapblackPointN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="White Point / 白點">白點</div><div class="row paramControls"><sp-slider id="mapwhitePoint" min="5" max="255" step="1" value="255" aria-label="White Point / 白點"></sp-slider><sp-textfield id="mapwhitePointN" value="255" class="number" size="s"></sp-textfield></div></div>
+        <div class="row"><div id="mapAuto" class="platePick preset" role="button" tabindex="0" aria-label="Auto Levels / 自動色階">自動色階</div></div>
+        <div class="param line"><div class="paramLabel" title="Sharpen / 銳利化 %（負值柔化）">銳利化 %</div><div class="row paramControls"><sp-slider id="mapsharpen" min="-50" max="100" step="1" value="0" aria-label="Sharpen / 銳利化 %"></sp-slider><sp-textfield id="mapsharpenN" value="0" class="number" size="s"></sp-textfield></div></div>
+      </div>
+      <div id="thresholdTone">
+        <div class="param line"><div class="paramLabel" title="Local Contrast / 局部對比 %">局部對比 %</div><div class="row paramControls"><sp-slider id="localContrast" min="0" max="100" step="1" value="0" aria-label="Local Contrast / 局部對比 %"></sp-slider><sp-textfield id="localContrastN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="localRadiusRow" class="param line"><div class="paramLabel" title="Local Radius / 局部半徑 px">局部半徑 px</div><div class="row paramControls"><sp-slider id="localRadius" min="2" max="60" step="1" value="12" aria-label="Local Radius / 局部半徑 px"></sp-slider><sp-textfield id="localRadiusN" value="12" class="number" size="s"></sp-textfield></div></div>
+      </div>
+      <div id="toneControls">
+        <div class="param line"><div class="paramLabel" title="Black Point / 黑點">黑點</div><div class="row paramControls"><sp-slider id="blackPoint" min="0" max="250" step="1" value="0" aria-label="Black Point / 黑點"></sp-slider><sp-textfield id="blackPointN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="White Point / 白點">白點</div><div class="row paramControls"><sp-slider id="whitePoint" min="5" max="255" step="1" value="255" aria-label="White Point / 白點"></sp-slider><sp-textfield id="whitePointN" value="255" class="number" size="s"></sp-textfield></div></div>
+        <div id="toneTools" class="row"><div id="autoLevels" title="依原圖明暗設定黑點與白點" class="platePick preset" role="button" tabindex="0" aria-label="Auto Levels / 自動色階">自動色階</div><div id="negativeRow" class="row"><div id="negative" class="platePick preset" role="button" tabindex="0" aria-label="Negative / 反相" aria-pressed="false">反相</div></div><div id="toneCopyRow" class="row"><div id="toneCopy" class="platePick preset" role="button" tabindex="0" aria-label="Copy Tone to All / 色調套用全部">色調套用全部</div></div></div>
+        <div id="sharpenRow" class="param line"><div class="paramLabel" title="Sharpen / 銳利化 %（負值柔化）">銳利化 %</div><div class="row paramControls"><sp-slider id="sharpen" min="-50" max="100" step="1" value="0" aria-label="Sharpen / 銳利化 %"></sp-slider><sp-textfield id="sharpenN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Contrast / 對比">對比</div><div class="row paramControls"><sp-slider id="contrast" min="-50" max="80" step="1" value="20"></sp-slider><sp-textfield id="contrastN" value="20" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Density / 濃度 %">濃度 %</div><div class="row paramControls"><sp-slider id="density" min="0" max="150" step="1" value="100"></sp-slider><sp-textfield id="densityN" value="100" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Gamma ×100 / 中間調">中間調 ×100</div><div class="row paramControls"><sp-slider id="gamma" min="40" max="200" step="1" value="100"></sp-slider><sp-textfield id="gammaN" value="100" class="number" size="s"></sp-textfield></div></div>
+        <div id="toneMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More tone / 更多色調" aria-expanded="false" aria-controls="toneMore">更多色調</div>
+        <div id="toneMore" class="moreBox">
+          <div id="filmRow" class="param line"><div class="paramLabel" title="Film Grain / 底片顆粒 %">底片顆粒 %</div><div class="row paramControls"><sp-slider id="film" min="0" max="100" step="1" value="0" aria-label="Film Grain / 底片顆粒 %"></sp-slider><sp-textfield id="filmN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="simplifyRow" class="param line"><div class="paramLabel" title="Simplify / 簡化色塊 %">簡化色塊 %</div><div class="row paramControls"><sp-slider id="simplify" min="0" max="100" step="1" value="0" aria-label="Simplify / 簡化色塊 %"></sp-slider><sp-textfield id="simplifyN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dot Gain / 網點擴張 %">網點擴張 %</div><div class="row paramControls"><sp-slider id="dotGain" min="0" max="25" step="1" value="0" aria-label="Dot Gain / 網點擴張 %"></sp-slider><sp-textfield id="dotGainN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Min Dot / 最小網點 %">最小網點 %</div><div class="row paramControls"><sp-slider id="minDot" min="0" max="20" step="1" value="0" aria-label="Min Dot / 最小網點 %"></sp-slider><sp-textfield id="minDotN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Posterize / 色調分離 階">色調分離 階</div><div class="row paramControls"><sp-slider id="posterize" min="0" max="16" step="1" value="0" aria-label="Posterize / 色調分離 階"></sp-slider><sp-textfield id="posterizeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Max Ink / 最大墨量 %">最大墨量 %</div><div class="row paramControls"><sp-slider id="maxInk" min="50" max="100" step="1" value="100" aria-label="Max Ink / 最大墨量 %"></sp-slider><sp-textfield id="maxInkN" value="100" class="number" size="s"></sp-textfield></div></div>
+        </div>
+      </div>
+    </div>
+      <div id="colorDetail" class="detailPanel">
+      <div id="inkRow" class="row colors"><div id="inkLabel" class="paramLabel">油墨</div><div id="inkSwatch" class="swatch" role="button" tabindex="0" aria-label="印刷色票" aria-controls="inkPalette" aria-expanded="false" title="開啟或收合印刷色票">▾</div><sp-textfield id="ink" value="#171717" aria-label="油墨色碼" size="s"></sp-textfield></div>
+      <div id="inkPalette">
+      <div class="row paletteLabel"><span>CMYK / 四色與疊色</span><span>RGB 近似色</span></div>
+      <div class="inkRow">
+        <div id="inkPreset0" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset1" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset2" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset3" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset4" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset5" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset6" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset7" class="inkChip" role="button" tabindex="0"></div>
+      </div>
+      <div class="row paletteLabel"><span>RISO / 孔版墨色</span></div>
+      <div class="inkRow">
+        <div id="inkPreset8" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset9" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset10" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset11" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset12" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset13" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset14" class="inkChip" role="button" tabindex="0"></div>
+        <div id="inkPreset15" class="inkChip" role="button" tabindex="0"></div>
+      </div>
+      <div class="row">
+        <span id="inkName"></span>
+        <sp-button id="inkRGBToggle" size="s" variant="secondary" aria-controls="inkRGB" aria-expanded="false">RGB 微調</sp-button>
+        <sp-button id="inkDone" size="s" variant="secondary">完成</sp-button>
+      </div>
+      <div id="inkRGB">
+        <div class="row inkChannel"><span>R</span><sp-slider id="inkR" min="0" max="255" step="1" value="23" aria-label="紅色通道"></sp-slider><span id="inkRValue"></span></div>
+        <div class="row inkChannel"><span>G</span><sp-slider id="inkG" min="0" max="255" step="1" value="23" aria-label="綠色通道"></sp-slider><span id="inkGValue"></span></div>
+        <div class="row inkChannel"><span>B</span><sp-slider id="inkB" min="0" max="255" step="1" value="23" aria-label="藍色通道"></sp-slider><span id="inkBValue"></span></div>
+      </div>
+    </div>
+      <div id="colorRow" class="row"><div id="randomColor" class="platePick preset" role="button" tabindex="0" aria-label="Random Color / 隨機配色">🎨 隨機配色</div><div id="paperLink" class="platePick preset" role="button" tabindex="0" aria-label="Change Paper Too / 連動紙色" aria-pressed="false">連動紙色</div></div>
+      <div class="muted">墨色與紙色一起換，再按一次換另一組</div>
+      <div id="toneRow" class="row" role="group" aria-label="Tones / 色調"><div id="tone0" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Classic Riso / 色調：經典孔版"><div class="toneBar"><div style="background:#2F4FA8"></div><div style="background:#F2583E"></div><div style="background:#1F2A44"></div><div style="background:#F4EFE3"></div></div><span>經典孔版</span></div><div id="tone1" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Japanese Retro / 色調：日系復古"><div class="toneBar"><div style="background:#2E5A47"></div><div style="background:#D9A21B"></div><div style="background:#3B3A36"></div><div style="background:#EDE3CF"></div></div><span>日系復古</span></div><div id="tone2" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Pop Poster / 色調：流行海報"><div class="toneBar"><div style="background:#FF4F9A"></div><div style="background:#1F57C3"></div><div style="background:#121212"></div><div style="background:#FFFFFF"></div></div><span>流行海報</span></div><div id="tone3" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Vintage Print / 色調：老式印刷"><div class="toneBar"><div style="background:#4A3326"></div><div style="background:#B6452F"></div><div style="background:#7A6A4F"></div><div style="background:#EADCBF"></div></div><span>老式印刷</span></div><div id="tone4" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Independent Zine / 色調：獨立刊物"><div class="toneBar"><div style="background:#1E1E1E"></div><div style="background:#38D66B"></div><div style="background:#8C8C88"></div><div style="background:#E6E3DA"></div></div><span>獨立刊物</span></div><div id="tone5" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Soft Illustration / 色調：柔和插畫"><div class="toneBar"><div style="background:#7B6E8F"></div><div style="background:#F29A6B"></div><div style="background:#5B6F86"></div><div style="background:#FBF4E6"></div></div><span>柔和插畫</span></div><div id="tone6" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Newspaper / 色調：復古新聞紙"><div class="toneBar"><div style="background:#3A3A3A"></div><div style="background:#8E2F2A"></div><div style="background:#585450"></div><div style="background:#E3DED2"></div></div><span>復古新聞紙</span></div><div id="tone7" class="platePick preset toneChip" role="button" tabindex="0" aria-label="Tone: Experimental / 色調：實驗配色"><div class="toneBar"><div style="background:#5B2A86"></div><div style="background:#F2C230"></div><div style="background:#1A9E8F"></div><div style="background:#F3F1EA"></div></div><span>實驗配色</span></div></div>
+    </div>
+      <div id="transferControls">
+      <div id="texturePresets" class="row" role="group" aria-label="Texture Presets / 質感預設">
+        <div id="textureWorn" class="platePick preset" role="button" tabindex="0" aria-label="Worn / 磨損" aria-pressed="false">磨損</div>
+        <div id="textureWet" class="platePick preset" role="button" tabindex="0" aria-label="Wet / 濕墨" aria-pressed="false">濕墨</div>
+        <div id="textureCheap" class="platePick preset" role="button" tabindex="0" aria-label="Cheap / 廉價" aria-pressed="false">廉價</div>
+        <div id="textureStencil" class="platePick preset" role="button" tabindex="0" aria-label="Stencil / 孔版" aria-pressed="false">孔版</div>
+        <div id="texturePoster" class="platePick preset" role="button" tabindex="0" aria-label="Poster / 舊海報" aria-pressed="false">舊海報</div>
+        <div id="textureFaded" class="platePick preset" role="button" tabindex="0" aria-label="Faded / 日曬" aria-pressed="false">日曬</div>
+      </div>
+      <div id="dropoutRow" class="param line"><div class="paramLabel" title="Dropout / 缺墨 %">缺墨 %</div><div class="row paramControls"><sp-slider id="dropout" min="0" max="100" step="1" value="0" aria-label="Dropout / 缺墨 %"></sp-slider><sp-textfield id="dropoutN" value="0" class="number" size="s"></sp-textfield></div></div>
+      <div id="mottleRow" class="param line"><div class="paramLabel" title="Mottle / 墨色不均 %">墨色不均 %</div><div class="row paramControls"><sp-slider id="mottle" min="0" max="100" step="1" value="0" aria-label="Mottle / 墨色不均 %"></sp-slider><sp-textfield id="mottleN" value="0" class="number" size="s"></sp-textfield></div></div>
+      <div class="param line"><div class="paramLabel" title="Bleed / 邊緣暈染 %">邊緣暈染 %</div><div class="row paramControls"><sp-slider id="bleed" min="0" max="100" step="1" value="0" aria-label="Bleed / 邊緣暈染 %"></sp-slider><sp-textfield id="bleedN" value="0" class="number" size="s"></sp-textfield></div></div>
+      <div class="param line"><div class="paramLabel" title="Doubling / 重影 %">重影 %</div><div class="row paramControls"><sp-slider id="ghost" min="0" max="100" step="1" value="0" aria-label="Doubling / 重影 %"></sp-slider><sp-textfield id="ghostN" value="0" class="number" size="s"></sp-textfield></div></div>
+      <div id="ghostShiftRow" class="param line"><div class="paramLabel" title="Ghost Shift / 重影距離 (px)">重影距離 px</div><div class="row paramControls"><sp-slider id="ghostShift" min="1" max="8" step="1" value="3" aria-label="Ghost Shift / 重影距離 (px)"></sp-slider><sp-textfield id="ghostShiftN" value="3" class="number" size="s"></sp-textfield></div></div>
+      <div id="scratchRow" class="param line"><div class="paramLabel" title="Scratches / 刮痕 %">刮痕 %</div><div class="row paramControls"><sp-slider id="scratch" min="0" max="100" step="1" value="0" aria-label="Scratches / 刮痕 %"></sp-slider><sp-textfield id="scratchN" value="0" class="number" size="s"></sp-textfield></div></div>
+      <div id="textureMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More texture / 更多質感" aria-expanded="false" aria-controls="textureMore">更多質感</div>
+      <div id="textureMore" class="moreBox">
+        <div class="param line"><div class="paramLabel" title="Slur / 拖墨 %">拖墨 %</div><div class="row paramControls"><sp-slider id="slur" min="0" max="100" step="1" value="0" aria-label="Slur / 拖墨 %"></sp-slider><sp-textfield id="slurN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="hickeyRow" class="param line"><div class="paramLabel" title="Hickeys / 污點 %">污點 %</div><div class="row paramControls"><sp-slider id="hickey" min="0" max="100" step="1" value="0" aria-label="Hickeys / 污點 %"></sp-slider><sp-textfield id="hickeyN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="scumRow" class="param line"><div class="paramLabel" title="Scumming / 起髒 %">起髒 %</div><div class="row paramControls"><sp-slider id="scum" min="0" max="100" step="1" value="0" aria-label="Scumming / 起髒 %"></sp-slider><sp-textfield id="scumN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="hollowRow" class="param line"><div class="paramLabel" title="Hollow Solids / 實地中空 %">實地中空 %</div><div class="row paramControls"><sp-slider id="hollow" min="0" max="100" step="1" value="0" aria-label="Hollow Solids / 實地中空 %"></sp-slider><sp-textfield id="hollowN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="edgeLossRow" class="param line"><div class="paramLabel" title="Edge Loss / 邊緣缺墨 %">邊緣缺墨 %</div><div class="row paramControls"><sp-slider id="edgeLoss" min="0" max="100" step="1" value="0" aria-label="Edge Loss / 邊緣缺墨 %"></sp-slider><sp-textfield id="edgeLossN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="fabricRow" class="param line"><div class="paramLabel" title="Fabric / 布紋 %">布紋 %</div><div class="row paramControls"><sp-slider id="fabric" min="0" max="100" step="1" value="0" aria-label="Fabric / 布紋 %"></sp-slider><sp-textfield id="fabricN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="impressRow" class="param line"><div class="paramLabel" title="Impression / 壓印 %">壓印 %</div><div class="row paramControls"><sp-slider id="impress" min="0" max="100" step="1" value="0" aria-label="Impression / 壓印 %"></sp-slider><sp-textfield id="impressN" value="0" class="number" size="s"></sp-textfield></div></div>
+      </div>
+      <div id="wearSizeRow" class="param line"><div class="paramLabel" title="Texture Size / 質感大小 %">質感大小 %</div><div class="row paramControls"><sp-slider id="wearSize" min="100" max="600" step="1" value="100" aria-label="Texture Size / 質感大小 %"></sp-slider><sp-textfield id="wearSizeN" value="100" class="number" size="s"></sp-textfield></div></div>
+      <div id="inkSeedRow" class="param line"><div class="paramLabel" title="Ink Seed / 墨紋種子">墨紋種子</div><div class="row paramControls"><sp-slider id="inkSeed" min="1" max="999" step="1" value="1" aria-label="Ink Seed / 墨紋種子"></sp-slider><sp-textfield id="inkSeedN" value="1" class="number" size="s"></sp-textfield></div></div>
+      <div id="textureCopyRow" class="row"><div id="textureCopy" class="platePick preset" role="button" tabindex="0" aria-label="Texture to Other Plate / 質感套用另一版">質感套用另一版</div></div>
+      <div id="inkSeedDiceRow" class="row hintRow"><div id="inkSeedDice" class="platePick preset" role="button" tabindex="0" aria-label="New Seed / 換墨紋">換墨紋</div><span class="muted">隨機換一組墨紋位置</span></div>
+      <div id="pressRow" class="row hintRow"><div id="pressDown" class="platePick preset" role="button" tabindex="0" aria-label="Vertical Press / 直向送紙" aria-pressed="false">直向送紙</div><span class="muted">重影與拖墨改往下</span></div>
+      <div class="row"><span id="transferState" class="muted">關閉</span><span id="bleedHint" class="muted">暈染向外最多 2 px</span><sp-button id="transferClear" size="s" variant="secondary">清除質感</sp-button></div>
+    </div>
+      <div id="effectDetail" class="detailPanel">
+        <!-- effects -->
+        <div id="fxTabs" class="row" role="group" aria-label="Effects / 特效"><div id="fxTab_base" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 整體" aria-pressed="false">整體</div><div id="fxTab_shift" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 色散" aria-pressed="false">色散</div><div id="fxTab_smear" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 拖影" aria-pressed="false">拖影</div><div id="fxTab_prism" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 稜鏡" aria-pressed="false">稜鏡</div><div id="fxTab_glass" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 玻璃" aria-pressed="false">玻璃</div><div id="fxTab_warp" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 扭曲" aria-pressed="false">扭曲</div><div id="fxTab_glow" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 光暈" aria-pressed="false">光暈</div><div id="fxTab_paint" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 手繪" aria-pressed="false">手繪</div><div id="fxTab_cut" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 拼貼" aria-pressed="false">拼貼</div><div id="fxTab_lens" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 鏡頭" aria-pressed="false">鏡頭</div><div id="fxTab_tones" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 色階" aria-pressed="false">色階</div><div id="fxTab_lite" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 光點" aria-pressed="false">光點</div><div id="fxTab_echo" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 疊影" aria-pressed="false">疊影</div><div id="fxTab_frame" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 外框" aria-pressed="false">外框</div><div id="fxTab_glitch" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 故障" aria-pressed="false">故障</div><div id="fxTab_vhs" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 錄影" aria-pressed="false">錄影</div><div id="fxTab_air" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 天線" aria-pressed="false">天線</div><div id="fxTab_cam" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 監視" aria-pressed="false">監視</div><div id="fxTab_crt" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 螢幕" aria-pressed="false">螢幕</div><div id="fxTab_copy" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 影印" aria-pressed="false">影印</div><div id="fxTab_text" class="platePick preset" role="button" tabindex="0" aria-label="Effect: 文字" aria-pressed="false">文字</div><div id="fxMore" class="platePick preset" role="button" tabindex="0" aria-label="More effects / 其他特效" aria-expanded="false">其他特效</div></div>
+        <div id="fxGroup_base" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Effect Size 特效大小 %">特效大小 %</div><div class="row paramControls"><sp-slider id="fx_size" min="25" max="600" step="1" value="100" aria-label="Effect Size 特效大小 %"></sp-slider><sp-textfield id="fx_sizeN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Effect Seed 特效種子">特效種子</div><div class="row paramControls"><sp-slider id="fx_seed" min="1" max="999" step="1" value="1" aria-label="Effect Seed 特效種子"></sp-slider><sp-textfield id="fx_seedN" value="1" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Contrast 畫面對比">畫面對比</div><div class="row paramControls"><sp-slider id="fx_fxContrast" min="-50" max="80" step="1" value="0" aria-label="Contrast 畫面對比"></sp-slider><sp-textfield id="fx_fxContrastN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Saturation 飽和度 %">飽和度 %</div><div class="row paramControls"><sp-slider id="fx_fxSat" min="0" max="250" step="1" value="100" aria-label="Saturation 飽和度 %"></sp-slider><sp-textfield id="fx_fxSatN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Brightness 亮度 Gamma ×100">亮度</div><div class="row paramControls"><sp-slider id="fx_fxGamma" min="40" max="200" step="1" value="100" aria-label="Brightness 亮度 Gamma ×100"></sp-slider><sp-textfield id="fx_fxGammaN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Black Point 黑點">黑點</div><div class="row paramControls"><sp-slider id="fx_fxBlack" min="0" max="200" step="1" value="0" aria-label="Black Point 黑點"></sp-slider><sp-textfield id="fx_fxBlackN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="White Point 白點">白點</div><div class="row paramControls"><sp-slider id="fx_fxWhite" min="40" max="255" step="1" value="255" aria-label="White Point 白點"></sp-slider><sp-textfield id="fx_fxWhiteN" value="255" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_shift" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Channels 通道">通道</div><div class="row fxChoices" role="group" aria-label="Channels 通道"><div id="fx_shiftMode_rgb" class="platePick preset" role="button" tabindex="0" aria-label="Channels 通道：RGB 光色" aria-pressed="false">RGB 光色</div><div id="fx_shiftMode_cmyk" class="platePick preset" role="button" tabindex="0" aria-label="Channels 通道：CMYK 墨色" aria-pressed="false">CMYK 墨色</div></div></div>
+          <div class="param line"><div class="paramLabel" title="Channel Shift 偏移量 px">偏移量 px</div><div class="row paramControls"><sp-slider id="fx_shift" min="0" max="60" step="1" value="0" aria-label="Channel Shift 偏移量 px"></sp-slider><sp-textfield id="fx_shiftN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_shiftAngle" class="param line"><div class="paramLabel" title="Direction 方向 °">方向 °</div><div class="row paramControls"><sp-slider id="fx_shiftAngle" min="0" max="359" step="1" value="0" aria-label="Direction 方向 °"></sp-slider><sp-textfield id="fx_shiftAngleN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_shiftSoft" class="param line"><div class="paramLabel" title="Dispersion 邊緣色散 %">邊緣色散 %</div><div class="row paramControls"><sp-slider id="fx_shiftSoft" min="0" max="100" step="1" value="30" aria-label="Dispersion 邊緣色散 %"></sp-slider><sp-textfield id="fx_shiftSoftN" value="30" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_smear" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Smear 拖影長度 px">拖影長度 px</div><div class="row paramControls"><sp-slider id="fx_smear" min="0" max="240" step="1" value="0" aria-label="Smear 拖影長度 px"></sp-slider><sp-textfield id="fx_smearN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_smearAngle" class="param line"><div class="paramLabel" title="Direction 方向 °">方向 °</div><div class="row paramControls"><sp-slider id="fx_smearAngle" min="0" max="359" step="1" value="0" aria-label="Direction 方向 °"></sp-slider><sp-textfield id="fx_smearAngleN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_smearGhost" class="param line"><div class="paramLabel" title="Echo 殘影 %">殘影 %</div><div class="row paramControls"><sp-slider id="fx_smearGhost" min="0" max="100" step="1" value="0" aria-label="Echo 殘影 %"></sp-slider><sp-textfield id="fx_smearGhostN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_smearKeep" class="param line"><div class="paramLabel" title="Keep Subject 保留主體 %">保留主體 %</div><div class="row paramControls"><sp-slider id="fx_smearKeep" min="0" max="100" step="1" value="35" aria-label="Keep Subject 保留主體 %"></sp-slider><sp-textfield id="fx_smearKeepN" value="35" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_prism" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Prism 徑向色散 %">徑向色散 %</div><div class="row paramControls"><sp-slider id="fx_prism" min="0" max="100" step="1" value="0" aria-label="Prism 徑向色散 %"></sp-slider><sp-textfield id="fx_prismN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Facets 折射分身 %">折射分身 %</div><div class="row paramControls"><sp-slider id="fx_prismGhost" min="0" max="100" step="1" value="0" aria-label="Facets 折射分身 %"></sp-slider><sp-textfield id="fx_prismGhostN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Rainbow Halo 彩虹光暈 %">彩虹光暈 %</div><div class="row paramControls"><sp-slider id="fx_prismHalo" min="0" max="100" step="1" value="0" aria-label="Rainbow Halo 彩虹光暈 %"></sp-slider><sp-textfield id="fx_prismHaloN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_prismX" class="param line"><div class="paramLabel" title="Center X 中心 X %">中心 X %</div><div class="row paramControls"><sp-slider id="fx_prismX" min="0" max="100" step="1" value="50" aria-label="Center X 中心 X %"></sp-slider><sp-textfield id="fx_prismXN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_prismY" class="param line"><div class="paramLabel" title="Center Y 中心 Y %">中心 Y %</div><div class="row paramControls"><sp-slider id="fx_prismY" min="0" max="100" step="1" value="50" aria-label="Center Y 中心 Y %"></sp-slider><sp-textfield id="fx_prismYN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_glass" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Glass 玻璃種類">玻璃種類</div><div class="row fxChoices" role="group" aria-label="Glass 玻璃種類"><div id="fx_glassType_reed" class="platePick preset" role="button" tabindex="0" aria-label="Glass 玻璃種類：條紋" aria-pressed="false">條紋</div><div id="fx_glassType_block" class="platePick preset" role="button" tabindex="0" aria-label="Glass 玻璃種類：方格" aria-pressed="false">方格</div><div id="fx_glassType_frost" class="platePick preset" role="button" tabindex="0" aria-label="Glass 玻璃種類：霧面" aria-pressed="false">霧面</div></div></div>
+          <div class="param line"><div class="paramLabel" title="Refraction 折射強度 %">折射強度 %</div><div class="row paramControls"><sp-slider id="fx_glass" min="0" max="100" step="1" value="0" aria-label="Refraction 折射強度 %"></sp-slider><sp-textfield id="fx_glassN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glassPitch" class="param line"><div class="paramLabel" title="Pattern Pitch 紋路間距 px">紋路間距 px</div><div class="row paramControls"><sp-slider id="fx_glassPitch" min="4" max="160" step="1" value="36" aria-label="Pattern Pitch 紋路間距 px"></sp-slider><sp-textfield id="fx_glassPitchN" value="36" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glassAngle" class="param line"><div class="paramLabel" title="Angle 角度 °">角度 °</div><div class="row paramControls"><sp-slider id="fx_glassAngle" min="0" max="179" step="1" value="0" aria-label="Angle 角度 °"></sp-slider><sp-textfield id="fx_glassAngleN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glassLight" class="param line"><div class="paramLabel" title="Highlights 玻璃反光 %">玻璃反光 %</div><div class="row paramControls"><sp-slider id="fx_glassLight" min="0" max="100" step="1" value="40" aria-label="Highlights 玻璃反光 %"></sp-slider><sp-textfield id="fx_glassLightN" value="40" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_warp" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Warp 扭曲種類">扭曲種類</div><div class="row fxChoices" role="group" aria-label="Warp 扭曲種類"><div id="fx_warpType_wave" class="platePick preset" role="button" tabindex="0" aria-label="Warp 扭曲種類：波浪" aria-pressed="false">波浪</div><div id="fx_warpType_swirl" class="platePick preset" role="button" tabindex="0" aria-label="Warp 扭曲種類：漩渦" aria-pressed="false">漩渦</div><div id="fx_warpType_liquid" class="platePick preset" role="button" tabindex="0" aria-label="Warp 扭曲種類：液化" aria-pressed="false">液化</div></div></div>
+          <div class="param line"><div class="paramLabel" title="Strength 扭曲強度 %">扭曲強度 %</div><div class="row paramControls"><sp-slider id="fx_warp" min="0" max="100" step="1" value="0" aria-label="Strength 扭曲強度 %"></sp-slider><sp-textfield id="fx_warpN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_warpScale" class="param line"><div class="paramLabel" title="Scale 扭曲尺度 px">扭曲尺度 px</div><div class="row paramControls"><sp-slider id="fx_warpScale" min="20" max="600" step="1" value="180" aria-label="Scale 扭曲尺度 px"></sp-slider><sp-textfield id="fx_warpScaleN" value="180" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_warpAngle" class="param line"><div class="paramLabel" title="Angle 角度 °">角度 °</div><div class="row paramControls"><sp-slider id="fx_warpAngle" min="0" max="179" step="1" value="0" aria-label="Angle 角度 °"></sp-slider><sp-textfield id="fx_warpAngleN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_glow" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Glow 光暈強度 %">光暈強度 %</div><div class="row paramControls"><sp-slider id="fx_glow" min="0" max="100" step="1" value="0" aria-label="Glow 光暈強度 %"></sp-slider><sp-textfield id="fx_glowN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glowLevel" class="param line"><div class="paramLabel" title="Threshold 起始亮度">起始亮度</div><div class="row paramControls"><sp-slider id="fx_glowLevel" min="0" max="250" step="1" value="150" aria-label="Threshold 起始亮度"></sp-slider><sp-textfield id="fx_glowLevelN" value="150" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glowRadius" class="param line"><div class="paramLabel" title="Radius 光暈半徑 px">光暈半徑 px</div><div class="row paramControls"><sp-slider id="fx_glowRadius" min="2" max="120" step="1" value="28" aria-label="Radius 光暈半徑 px"></sp-slider><sp-textfield id="fx_glowRadiusN" value="28" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Neon Edges 霓虹輪廓 %">霓虹輪廓 %</div><div class="row paramControls"><sp-slider id="fx_neon" min="0" max="100" step="1" value="0" aria-label="Neon Edges 霓虹輪廓 %"></sp-slider><sp-textfield id="fx_neonN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_neonLines" class="param line"><div class="paramLabel" title="Neon Lines 線條多寡 %">線條多寡 %</div><div class="row paramControls"><sp-slider id="fx_neonLines" min="10" max="100" step="1" value="50" aria-label="Neon Lines 線條多寡 %"></sp-slider><sp-textfield id="fx_neonLinesN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_neonColor" class="param line"><div class="paramLabel" title="Neon Colour 霓虹顏色">霓虹顏色</div><div class="row fxChoices" role="group" aria-label="Neon Colour 霓虹顏色"><div id="fx_neonColor_sign" class="platePick preset" role="button" tabindex="0" aria-label="Neon Colour 霓虹顏色：招牌彩色" aria-pressed="false">招牌彩色</div><div id="fx_neonColor_own" class="platePick preset" role="button" tabindex="0" aria-label="Neon Colour 霓虹顏色：原圖色彩" aria-pressed="false">原圖色彩</div></div></div>
+        </div>
+        <div id="fxGroup_paint" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Hand-made 畫法">畫法</div><sp-dropdown id="fx_art" placeholder="關" aria-label="Hand-made 畫法"><sp-menu slot="options"><sp-menu-item>關</sp-menu-item><sp-menu-item>油畫</sp-menu-item><sp-menu-item>水彩</sp-menu-item><sp-menu-item>水墨</sp-menu-item><sp-menu-item>蠟筆</sp-menu-item><sp-menu-item>鉛筆</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_artSize" class="param line"><div class="paramLabel" title="Brush Size 筆觸大小 %">筆觸大小 %</div><div class="row paramControls"><sp-slider id="fx_artSize" min="30" max="300" step="1" value="100" aria-label="Brush Size 筆觸大小 %"></sp-slider><sp-textfield id="fx_artSizeN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_artDetail" class="param line"><div class="paramLabel" title="Detail 細節 %">細節 %</div><div class="row paramControls"><sp-slider id="fx_artDetail" min="0" max="100" step="1" value="50" aria-label="Detail 細節 %"></sp-slider><sp-textfield id="fx_artDetailN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_artDepth" class="param line"><div class="paramLabel" title="Depth 顏料厚薄 %">顏料厚薄 %</div><div class="row paramControls"><sp-slider id="fx_artDepth" min="0" max="100" step="1" value="50" aria-label="Depth 顏料厚薄 %"></sp-slider><sp-textfield id="fx_artDepthN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_artEdge" class="param line"><div class="paramLabel" title="Bare Rim 畫紙留白 %">畫紙留白 %</div><div class="row paramControls"><sp-slider id="fx_artEdge" min="0" max="100" step="1" value="50" aria-label="Bare Rim 畫紙留白 %"></sp-slider><sp-textfield id="fx_artEdgeN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_artColor" class="param line"><div class="paramLabel" title="Pencil Colour 筆色">筆色</div><div class="row fxChoices" role="group" aria-label="Pencil Colour 筆色"><div id="fx_artColor_lead" class="platePick preset" role="button" tabindex="0" aria-label="Pencil Colour 筆色：鉛筆灰" aria-pressed="false">鉛筆灰</div><div id="fx_artColor_own" class="platePick preset" role="button" tabindex="0" aria-label="Pencil Colour 筆色：色鉛筆" aria-pressed="false">色鉛筆</div></div></div>
+        </div>
+        <div id="fxGroup_cut" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Pieces 拼貼種類">拼貼種類</div><sp-dropdown id="fx_cut" placeholder="關" aria-label="Pieces 拼貼種類"><sp-menu slot="options"><sp-menu-item>關</sp-menu-item><sp-menu-item>磁磚</sp-menu-item><sp-menu-item>彩繪玻璃</sp-menu-item><sp-menu-item>碎玻璃</sp-menu-item><sp-menu-item>剪紙</sp-menu-item><sp-menu-item>撕紙</sp-menu-item><sp-menu-item>編織</sp-menu-item><sp-menu-item>切條</sp-menu-item><sp-menu-item>拼豆</sp-menu-item><sp-menu-item>十字繡</sp-menu-item><sp-menu-item>針織</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_cutSize" class="param line"><div class="paramLabel" title="Piece Size 每片大小 px">每片大小 px</div><div class="row paramControls"><sp-slider id="fx_cutSize" min="10" max="240" step="1" value="48" aria-label="Piece Size 每片大小 px"></sp-slider><sp-textfield id="fx_cutSizeN" value="48" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_cutGap" class="param line"><div class="paramLabel" title="Seam 接縫粗細 %">接縫粗細 %</div><div class="row paramControls"><sp-slider id="fx_cutGap" min="0" max="100" step="1" value="40" aria-label="Seam 接縫粗細 %"></sp-slider><sp-textfield id="fx_cutGapN" value="40" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_cutMove" class="param line"><div class="paramLabel" title="Shift 錯位 %">錯位 %</div><div class="row paramControls"><sp-slider id="fx_cutMove" min="0" max="100" step="1" value="50" aria-label="Shift 錯位 %"></sp-slider><sp-textfield id="fx_cutMoveN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_cutThick" class="param line"><div class="paramLabel" title="Thickness 厚度與光影 %">厚度與光影 %</div><div class="row paramControls"><sp-slider id="fx_cutThick" min="0" max="100" step="1" value="50" aria-label="Thickness 厚度與光影 %"></sp-slider><sp-textfield id="fx_cutThickN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_lens" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Light Leak 漏光 %">漏光 %</div><div class="row paramControls"><sp-slider id="fx_leak" min="0" max="100" step="1" value="0" aria-label="Light Leak 漏光 %"></sp-slider><sp-textfield id="fx_leakN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_leakTone" class="param line"><div class="paramLabel" title="Leak Colour 漏光顏色">漏光顏色</div><div class="row fxChoices" role="group" aria-label="Leak Colour 漏光顏色"><div id="fx_leakTone_warm" class="platePick preset" role="button" tabindex="0" aria-label="Leak Colour 漏光顏色：橙黃" aria-pressed="false">橙黃</div><div id="fx_leakTone_rose" class="platePick preset" role="button" tabindex="0" aria-label="Leak Colour 漏光顏色：粉紫" aria-pressed="false">粉紫</div><div id="fx_leakTone_blue" class="platePick preset" role="button" tabindex="0" aria-label="Leak Colour 漏光顏色：藍綠" aria-pressed="false">藍綠</div></div></div>
+          <div class="param line"><div class="paramLabel" title="Dust and Scratches 灰塵刮痕 %">灰塵刮痕 %</div><div class="row paramControls"><sp-slider id="fx_dust" min="0" max="100" step="1" value="0" aria-label="Dust and Scratches 灰塵刮痕 %"></sp-slider><sp-textfield id="fx_dustN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Bokeh 散景光點 %">散景光點 %</div><div class="row paramControls"><sp-slider id="fx_bokeh" min="0" max="100" step="1" value="0" aria-label="Bokeh 散景光點 %"></sp-slider><sp-textfield id="fx_bokehN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Raindrops 雨滴 %">雨滴 %</div><div class="row paramControls"><sp-slider id="fx_drops" min="0" max="100" step="1" value="0" aria-label="Raindrops 雨滴 %"></sp-slider><sp-textfield id="fx_dropsN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Zoom Burst 放射模糊 %">放射模糊 %</div><div class="row paramControls"><sp-slider id="fx_zoom" min="0" max="100" step="1" value="0" aria-label="Zoom Burst 放射模糊 %"></sp-slider><sp-textfield id="fx_zoomN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Focus Lines 集中線 %">集中線 %</div><div class="row paramControls"><sp-slider id="fx_focus" min="0" max="100" step="1" value="0" aria-label="Focus Lines 集中線 %"></sp-slider><sp-textfield id="fx_focusN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_lensX" class="param line"><div class="paramLabel" title="Center X 中心 X %">中心 X %</div><div class="row paramControls"><sp-slider id="fx_lensX" min="0" max="100" step="1" value="50" aria-label="Center X 中心 X %"></sp-slider><sp-textfield id="fx_lensXN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_lensY" class="param line"><div class="paramLabel" title="Center Y 中心 Y %">中心 Y %</div><div class="row paramControls"><sp-slider id="fx_lensY" min="0" max="100" step="1" value="50" aria-label="Center Y 中心 Y %"></sp-slider><sp-textfield id="fx_lensYN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Progressive Blur 漸層模糊 %">漸層模糊 %</div><div class="row paramControls"><sp-slider id="fx_fade" min="0" max="100" step="1" value="0" aria-label="Progressive Blur 漸層模糊 %"></sp-slider><sp-textfield id="fx_fadeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_fadeAngle" class="param line"><div class="paramLabel" title="Blur Direction 模糊方向 °">模糊方向 °</div><div class="row paramControls"><sp-slider id="fx_fadeAngle" min="0" max="359" step="1" value="90" aria-label="Blur Direction 模糊方向 °"></sp-slider><sp-textfield id="fx_fadeAngleN" value="90" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_tones" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Tone Map 色階效果">色階效果</div><sp-dropdown id="fx_map" placeholder="關" aria-label="Tone Map 色階效果"><sp-menu slot="options"><sp-menu-item>關</sp-menu-item><sp-menu-item>熱感應</sp-menu-item><sp-menu-item>鐳射箔</sp-menu-item><sp-menu-item>掌機</sp-menu-item><sp-menu-item>迷幻色帶</sp-menu-item><sp-menu-item>蠟染</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_mapMix" class="param line"><div class="paramLabel" title="Mix 混合 %">混合 %</div><div class="row paramControls"><sp-slider id="fx_mapMix" min="10" max="100" step="1" value="100" aria-label="Mix 混合 %"></sp-slider><sp-textfield id="fx_mapMixN" value="100" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_lite" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Light Dots 光點種類">光點種類</div><sp-dropdown id="fx_lite" placeholder="關" aria-label="Light Dots 光點種類"><sp-menu slot="options"><sp-menu-item>關</sp-menu-item><sp-menu-item>聲波線</sp-menu-item><sp-menu-item>脈衝線</sp-menu-item><sp-menu-item>波線雙色</sp-menu-item><sp-menu-item>黑白波紋</sp-menu-item><sp-menu-item>熾熱脊線</sp-menu-item><sp-menu-item>燈點</sp-menu-item><sp-menu-item>方點</sp-menu-item><sp-menu-item>碎點</sp-menu-item><sp-menu-item>斜紋</sp-menu-item><sp-menu-item>夜色</sp-menu-item><sp-menu-item>光瀑</sp-menu-item><sp-menu-item>像素融流</sp-menu-item><sp-menu-item>暗調方塊</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_liteInk" class="param line"><div class="paramLabel" title="Light Colour 光的顏色">光的顏色</div><sp-dropdown id="fx_liteInk" placeholder="原配色" aria-label="Light Colour 光的顏色"><sp-menu slot="options"><sp-menu-item>原配色</sp-menu-item><sp-menu-item>圖片色</sp-menu-item><sp-menu-item>螢光</sp-menu-item><sp-menu-item>火紅</sp-menu-item><sp-menu-item>綠</sp-menu-item><sp-menu-item>冰藍</sp-menu-item><sp-menu-item>桃紅</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_liteSize" class="param line"><div class="paramLabel" title="Mark Size 光點大小 %">光點大小 %</div><div class="row paramControls"><sp-slider id="fx_liteSize" min="40" max="300" step="1" value="100" aria-label="Mark Size 光點大小 %"></sp-slider><sp-textfield id="fx_liteSizeN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_litePower" class="param line"><div class="paramLabel" title="Strength 起伏與強度 %">起伏與強度 %</div><div class="row paramControls"><sp-slider id="fx_litePower" min="0" max="100" step="1" value="50" aria-label="Strength 起伏與強度 %"></sp-slider><sp-textfield id="fx_litePowerN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_echo" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Three-Ink Echo 三色疊影 %">三色疊影 %</div><div class="row paramControls"><sp-slider id="fx_echo" min="0" max="100" step="1" value="0" aria-label="Three-Ink Echo 三色疊影 %"></sp-slider><sp-textfield id="fx_echoN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_echoAngle" class="param line"><div class="paramLabel" title="Direction 方向 °">方向 °</div><div class="row paramControls"><sp-slider id="fx_echoAngle" min="0" max="359" step="1" value="20" aria-label="Direction 方向 °"></sp-slider><sp-textfield id="fx_echoAngleN" value="20" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_frame" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Frame 外框">外框</div><div class="row fxChoices" role="group" aria-label="Frame 外框"><div id="fx_frame_none" class="platePick preset" role="button" tabindex="0" aria-label="Frame 外框：關" aria-pressed="false">關</div><div id="fx_frame_instant" class="platePick preset" role="button" tabindex="0" aria-label="Frame 外框：拍立得" aria-pressed="false">拍立得</div><div id="fx_frame_stamp" class="platePick preset" role="button" tabindex="0" aria-label="Frame 外框：郵票" aria-pressed="false">郵票</div><div id="fx_frame_film" class="platePick preset" role="button" tabindex="0" aria-label="Frame 外框：底片" aria-pressed="false">底片</div></div></div>
+          <div id="fxRow_frameSize" class="param line"><div class="paramLabel" title="Frame Width 邊框寬度 %">邊框寬度 %</div><div class="row paramControls"><sp-slider id="fx_frameSize" min="0" max="100" step="1" value="50" aria-label="Frame Width 邊框寬度 %"></sp-slider><sp-textfield id="fx_frameSizeN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_glitch" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Slices 水平切片 %">水平切片 %</div><div class="row paramControls"><sp-slider id="fx_glitch" min="0" max="100" step="1" value="0" aria-label="Slices 水平切片 %"></sp-slider><sp-textfield id="fx_glitchN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glitchBand" class="param line"><div class="paramLabel" title="Slice Height 切片高度 px">切片高度 px</div><div class="row paramControls"><sp-slider id="fx_glitchBand" min="4" max="120" step="1" value="34" aria-label="Slice Height 切片高度 px"></sp-slider><sp-textfield id="fx_glitchBandN" value="34" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Blocks 區塊錯位 %">區塊錯位 %</div><div class="row paramControls"><sp-slider id="fx_glitchBlocks" min="0" max="100" step="1" value="0" aria-label="Blocks 區塊錯位 %"></sp-slider><sp-textfield id="fx_glitchBlocksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glitchColor" class="param line"><div class="paramLabel" title="Colour Split 切片色散 %">切片色散 %</div><div class="row paramControls"><sp-slider id="fx_glitchColor" min="0" max="100" step="1" value="50" aria-label="Colour Split 切片色散 %"></sp-slider><sp-textfield id="fx_glitchColorN" value="50" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_vhs" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Colour Bleed 色彩抹開 %">色彩抹開 %</div><div class="row paramControls"><sp-slider id="fx_vhsChroma" min="0" max="100" step="1" value="0" aria-label="Colour Bleed 色彩抹開 %"></sp-slider><sp-textfield id="fx_vhsChromaN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Edge Halo 銳化光暈 %">銳化光暈 %</div><div class="row paramControls"><sp-slider id="fx_vhsEdge" min="0" max="100" step="1" value="0" aria-label="Edge Halo 銳化光暈 %"></sp-slider><sp-textfield id="fx_vhsEdgeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Line Jitter 掃描線抖動 %">掃描線抖動 %</div><div class="row paramControls"><sp-slider id="fx_vhsJitter" min="0" max="100" step="1" value="0" aria-label="Line Jitter 掃描線抖動 %"></sp-slider><sp-textfield id="fx_vhsJitterN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Tracking 追蹤噪聲帶 %">追蹤噪聲帶 %</div><div class="row paramControls"><sp-slider id="fx_vhsTrack" min="0" max="100" step="1" value="0" aria-label="Tracking 追蹤噪聲帶 %"></sp-slider><sp-textfield id="fx_vhsTrackN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Head Switch 底部切換帶 %">底部切換帶 %</div><div class="row paramControls"><sp-slider id="fx_vhsHead" min="0" max="100" step="1" value="0" aria-label="Head Switch 底部切換帶 %"></sp-slider><sp-textfield id="fx_vhsHeadN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dropouts 掉幀斑點 %">掉幀斑點 %</div><div class="row paramControls"><sp-slider id="fx_vhsDrop" min="0" max="100" step="1" value="0" aria-label="Dropouts 掉幀斑點 %"></sp-slider><sp-textfield id="fx_vhsDropN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_air" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Snow 雪花 %">雪花 %</div><div class="row paramControls"><sp-slider id="fx_snow" min="0" max="100" step="1" value="0" aria-label="Snow 雪花 %"></sp-slider><sp-textfield id="fx_snowN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Ghosting 重影距離 px">重影距離 px</div><div class="row paramControls"><sp-slider id="fx_airGhost" min="0" max="120" step="1" value="0" aria-label="Ghosting 重影距離 px"></sp-slider><sp-textfield id="fx_airGhostN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Vertical Roll 垂直滾動 %">垂直滾動 %</div><div class="row paramControls"><sp-slider id="fx_airRoll" min="0" max="100" step="1" value="0" aria-label="Vertical Roll 垂直滾動 %"></sp-slider><sp-textfield id="fx_airRollN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Hum Bar 滾動橫條 %">滾動橫條 %</div><div class="row paramControls"><sp-slider id="fx_airHum" min="0" max="100" step="1" value="0" aria-label="Hum Bar 滾動橫條 %"></sp-slider><sp-textfield id="fx_airHumN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_cam" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Low Resolution 低解析 px">低解析 px</div><div class="row paramControls"><sp-slider id="fx_camCell" min="0" max="16" step="1" value="0" aria-label="Low Resolution 低解析 px"></sp-slider><sp-textfield id="fx_camCellN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Interlace 隔行錯位 px">隔行錯位 px</div><div class="row paramControls"><sp-slider id="fx_camLace" min="0" max="40" step="1" value="0" aria-label="Interlace 隔行錯位 px"></sp-slider><sp-textfield id="fx_camLaceN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Stamp Area 時間戳底框 %">時間戳底框 %</div><div class="row paramControls"><sp-slider id="fx_camStamp" min="0" max="100" step="1" value="0" aria-label="Stamp Area 時間戳底框 %"></sp-slider><sp-textfield id="fx_camStampN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_crt" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Scanlines 掃描線 %">掃描線 %</div><div class="row paramControls"><sp-slider id="fx_scan" min="0" max="100" step="1" value="0" aria-label="Scanlines 掃描線 %"></sp-slider><sp-textfield id="fx_scanN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_scanPitch" class="param line"><div class="paramLabel" title="Line Pitch 掃描線間距 px">掃描線間距 px</div><div class="row paramControls"><sp-slider id="fx_scanPitch" min="2" max="24" step="1" value="5" aria-label="Line Pitch 掃描線間距 px"></sp-slider><sp-textfield id="fx_scanPitchN" value="5" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Mask 螢光罩形狀">螢光罩形狀</div><div class="row fxChoices" role="group" aria-label="Mask 螢光罩形狀"><div id="fx_maskType_grille" class="platePick preset" role="button" tabindex="0" aria-label="Mask 螢光罩形狀：直條" aria-pressed="false">直條</div><div id="fx_maskType_dot" class="platePick preset" role="button" tabindex="0" aria-label="Mask 螢光罩形狀：圓點" aria-pressed="false">圓點</div><div id="fx_maskType_slot" class="platePick preset" role="button" tabindex="0" aria-label="Mask 螢光罩形狀：長孔" aria-pressed="false">長孔</div></div></div>
+          <div class="param line"><div class="paramLabel" title="RGB Mask 螢光罩強度 %">螢光罩強度 %</div><div class="row paramControls"><sp-slider id="fx_mask" min="0" max="100" step="1" value="0" aria-label="RGB Mask 螢光罩強度 %"></sp-slider><sp-textfield id="fx_maskN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_maskPitch" class="param line"><div class="paramLabel" title="Mask Pitch 螢光罩間距 px">螢光罩間距 px</div><div class="row paramControls"><sp-slider id="fx_maskPitch" min="3" max="24" step="1" value="6" aria-label="Mask Pitch 螢光罩間距 px"></sp-slider><sp-textfield id="fx_maskPitchN" value="6" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Phosphor Glow 螢光暈開 %">螢光暈開 %</div><div class="row paramControls"><sp-slider id="fx_bloom" min="0" max="100" step="1" value="0" aria-label="Phosphor Glow 螢光暈開 %"></sp-slider><sp-textfield id="fx_bloomN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Phosphor Decay 螢光衰減 %">螢光衰減 %</div><div class="row paramControls"><sp-slider id="fx_decay" min="0" max="100" step="1" value="0" aria-label="Phosphor Decay 螢光衰減 %"></sp-slider><sp-textfield id="fx_decayN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Curvature 螢幕弧度 %">螢幕弧度 %</div><div class="row paramControls"><sp-slider id="fx_bend" min="0" max="100" step="1" value="0" aria-label="Curvature 螢幕弧度 %"></sp-slider><sp-textfield id="fx_bendN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Vignette 暗角 %">暗角 %</div><div class="row paramControls"><sp-slider id="fx_vignette" min="0" max="100" step="1" value="0" aria-label="Vignette 暗角 %"></sp-slider><sp-textfield id="fx_vignetteN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Phosphor 螢光色">螢光色</div><div class="row fxChoices" role="group" aria-label="Phosphor 螢光色"><div id="fx_phosphor_none" class="platePick preset" role="button" tabindex="0" aria-label="Phosphor 螢光色：彩色" aria-pressed="false">彩色</div><div id="fx_phosphor_green" class="platePick preset" role="button" tabindex="0" aria-label="Phosphor 螢光色：綠光" aria-pressed="false">綠光</div><div id="fx_phosphor_amber" class="platePick preset" role="button" tabindex="0" aria-label="Phosphor 螢光色：琥珀" aria-pressed="false">琥珀</div><div id="fx_phosphor_white" class="platePick preset" role="button" tabindex="0" aria-label="Phosphor 螢光色：藍白" aria-pressed="false">藍白</div></div></div>
+          <div class="param line"><div class="paramLabel" title="Afterglow 餘暉 %">餘暉 %</div><div class="row paramControls"><sp-slider id="fx_trail" min="0" max="100" step="1" value="0" aria-label="Afterglow 餘暉 %"></sp-slider><sp-textfield id="fx_trailN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Convergence 紅藍會聚偏移 px">紅藍會聚偏移 px</div><div class="row paramControls"><sp-slider id="fx_converge" min="0" max="24" step="1" value="0" aria-label="Convergence 紅藍會聚偏移 px"></sp-slider><sp-textfield id="fx_convergeN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_copy" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Toner Specks 碳粉斑 %">碳粉斑 %</div><div class="row paramControls"><sp-slider id="fx_copySpecks" min="0" max="100" step="1" value="0" aria-label="Toner Specks 碳粉斑 %"></sp-slider><sp-textfield id="fx_copySpecksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Streaks 掃描條紋 %">掃描條紋 %</div><div class="row paramControls"><sp-slider id="fx_copyStreak" min="0" max="100" step="1" value="0" aria-label="Streaks 掃描條紋 %"></sp-slider><sp-textfield id="fx_copyStreakN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Banding 濃淡橫帶 %">濃淡橫帶 %</div><div class="row paramControls"><sp-slider id="fx_copyBand" min="0" max="100" step="1" value="0" aria-label="Banding 濃淡橫帶 %"></sp-slider><sp-textfield id="fx_copyBandN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Black Edge 邊緣黑邊 %">邊緣黑邊 %</div><div class="row paramControls"><sp-slider id="fx_copyEdge" min="0" max="100" step="1" value="0" aria-label="Black Edge 邊緣黑邊 %"></sp-slider><sp-textfield id="fx_copyEdgeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Page Slip 走紙抖動 %">走紙抖動 %</div><div class="row paramControls"><sp-slider id="fx_copySlip" min="0" max="100" step="1" value="0" aria-label="Page Slip 走紙抖動 %"></sp-slider><sp-textfield id="fx_copySlipN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Sensor Noise 掃描雜訊 %">掃描雜訊 %</div><div class="row paramControls"><sp-slider id="fx_copyNoise" min="0" max="100" step="1" value="0" aria-label="Sensor Noise 掃描雜訊 %"></sp-slider><sp-textfield id="fx_copyNoiseN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <div id="fxGroup_text" class="fxGroup">
+          <div class="param line"><div class="paramLabel" title="Characters 字元">字元</div><sp-dropdown id="fx_glyph" placeholder="關" aria-label="Characters 字元"><sp-menu slot="options"><sp-menu-item>關</sp-menu-item><sp-menu-item>ASCII</sp-menu-item><sp-menu-item>點字</sp-menu-item><sp-menu-item>方塊字</sp-menu-item><sp-menu-item>數字雨</sp-menu-item><sp-menu-item>自訂文字</sp-menu-item></sp-menu></sp-dropdown></div>
+          <div id="fxRow_glyphText" class="param"><div class="line"><div class="paramLabel" title="Words 自訂文字">自訂文字</div><div class="row paramControls"><sp-textfield id="fx_glyphText" value="" aria-label="Words 自訂文字" size="s"></sp-textfield></div></div><div id="fx_glyphTextNote" class="muted" role="status"></div></div>
+          <div id="fxRow_glyphOrder" class="param line"><div class="paramLabel" title="Fill 填字方式">填字方式</div><div class="row fxChoices" role="group" aria-label="Fill 填字方式"><div id="fx_glyphOrder_run" class="platePick preset" role="button" tabindex="0" aria-label="Fill 填字方式：循環填滿" aria-pressed="false">循環填滿</div><div id="fx_glyphOrder_tone" class="platePick preset" role="button" tabindex="0" aria-label="Fill 填字方式：依亮度選字" aria-pressed="false">依亮度選字</div></div></div>
+          <div id="fxRow_glyphCell" class="param line"><div class="paramLabel" title="Character Size 字元高度 px">字元高度 px</div><div class="row paramControls"><sp-slider id="fx_glyphCell" min="6" max="80" step="1" value="14" aria-label="Character Size 字元高度 px"></sp-slider><sp-textfield id="fx_glyphCellN" value="14" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glyphWide" class="param line"><div class="paramLabel" title="Column Width 欄寬（字高的 %）">欄寬 %</div><div class="row paramControls"><sp-slider id="fx_glyphWide" min="35" max="100" step="1" value="50" aria-label="Column Width 欄寬（字高的 %）"></sp-slider><sp-textfield id="fx_glyphWideN" value="50" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glyphPen" class="param line"><div class="paramLabel" title="Stroke 筆畫粗細 %">筆畫粗細 %</div><div class="row paramControls"><sp-slider id="fx_glyphPen" min="50" max="200" step="1" value="100" aria-label="Stroke 筆畫粗細 %"></sp-slider><sp-textfield id="fx_glyphPenN" value="100" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glyphRamp" class="param line"><div class="paramLabel" title="Ramp 字元階梯">字元階梯</div><div class="row fxChoices" role="group" aria-label="Ramp 字元階梯"><div id="fx_glyphRamp_fine" class="platePick preset" role="button" tabindex="0" aria-label="Ramp 字元階梯：全部 95 字" aria-pressed="false">全部 95 字</div><div id="fx_glyphRamp_short" class="platePick preset" role="button" tabindex="0" aria-label="Ramp 字元階梯：十階" aria-pressed="false">十階</div><div id="fx_glyphRamp_digits" class="platePick preset" role="button" tabindex="0" aria-label="Ramp 字元階梯：數字" aria-pressed="false">數字</div><div id="fx_glyphRamp_marks" class="platePick preset" role="button" tabindex="0" aria-label="Ramp 字元階梯：符號" aria-pressed="false">符號</div></div></div>
+          <div id="fxRow_glyphFollow" class="param line"><div class="paramLabel" title="Follow Edges 貼合輪廓 %">貼合輪廓 %</div><div class="row paramControls"><sp-slider id="fx_glyphFollow" min="0" max="100" step="1" value="60" aria-label="Follow Edges 貼合輪廓 %"></sp-slider><sp-textfield id="fx_glyphFollowN" value="60" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glyphGround" class="param line"><div class="paramLabel" title="Ground 底色">底色</div><div class="row fxChoices" role="group" aria-label="Ground 底色"><div id="fx_glyphGround_dark" class="platePick preset" role="button" tabindex="0" aria-label="Ground 底色：深底亮字" aria-pressed="false">深底亮字</div><div id="fx_glyphGround_paper" class="platePick preset" role="button" tabindex="0" aria-label="Ground 底色：紙底墨字" aria-pressed="false">紙底墨字</div></div></div>
+          <div id="fxRow_glyphDither" class="param line"><div class="paramLabel" title="Dither 誤差擴散 %">誤差擴散 %</div><div class="row paramControls"><sp-slider id="fx_glyphDither" min="0" max="100" step="1" value="90" aria-label="Dither 誤差擴散 %"></sp-slider><sp-textfield id="fx_glyphDitherN" value="90" class="number" size="s"></sp-textfield></div></div>
+          <div id="fxRow_glyphInk" class="param line"><div class="paramLabel" title="Letter Colour 字元色彩">字元色彩</div><div class="row fxChoices" role="group" aria-label="Letter Colour 字元色彩"><div id="fx_glyphInk_mono" class="platePick preset" role="button" tabindex="0" aria-label="Letter Colour 字元色彩：單色" aria-pressed="false">單色</div><div id="fx_glyphInk_ansi" class="platePick preset" role="button" tabindex="0" aria-label="Letter Colour 字元色彩：16 色" aria-pressed="false">16 色</div><div id="fx_glyphInk_own" class="platePick preset" role="button" tabindex="0" aria-label="Letter Colour 字元色彩：原圖色彩" aria-pressed="false">原圖色彩</div></div></div>
+          <div id="fxRow_rainSet" class="param line"><div class="paramLabel" title="Rain Letters 雨的字元">雨的字元</div><div class="row fxChoices" role="group" aria-label="Rain Letters 雨的字元"><div id="fx_rainSet_kana" class="platePick preset" role="button" tabindex="0" aria-label="Rain Letters 雨的字元：片假名" aria-pressed="false">片假名</div><div id="fx_rainSet_binary" class="platePick preset" role="button" tabindex="0" aria-label="Rain Letters 雨的字元：二進位" aria-pressed="false">二進位</div></div></div>
+          <div id="fxRow_rain" class="param line"><div class="paramLabel" title="Rain 雨絲明暗 %">雨絲明暗 %</div><div class="row paramControls"><sp-slider id="fx_rain" min="0" max="100" step="1" value="75" aria-label="Rain 雨絲明暗 %"></sp-slider><sp-textfield id="fx_rainN" value="75" class="number" size="s"></sp-textfield></div></div>
+        </div>
+        <!-- /effects -->
+        <div id="fxTools" class="row"><div id="fxDice" class="platePick preset" role="button" tabindex="0" aria-label="New effect seed / 特效換一種">🎲 換一種</div><div id="fxClear" class="platePick preset" role="button" tabindex="0" aria-label="Clear effects / 清除特效">清除特效</div></div>
+        <div id="fxState" class="muted">特效先改畫面，再照目前的網版製版。</div>
+    </div>
+      <div id="sheetDetail" class="detailPanel">
+      <div id="paperRow" class="row colors"><div class="paramLabel">紙張</div><div id="paperSwatch" class="swatch" role="button" tabindex="0" aria-label="選擇紙材與紙色" aria-controls="paperPalette" aria-expanded="false">▾</div><sp-textfield id="paper" value="#FFFFFF" aria-label="紙張色碼" size="s"></sp-textfield></div>
+      <div id="paperSection">
+      <div id="paperPalette">
+        <div class="row" id="paperRange" role="group" aria-label="Paper area / 紙張範圍">
+          <span class="muted">紙張範圍</span>
+          <div id="paperCanvas" class="platePick" role="button" tabindex="0" aria-pressed="true">✓ 整張畫布</div>
+          <div id="paperLayer" class="platePick" role="button" tabindex="0" aria-pressed="false">圖層邊界</div>
+        </div>
+        <div class="stockRow">
+          <div id="stock0" class="stock" role="button" tabindex="0"><div class="plainStock"></div><span>純色</span></div>
+          <div id="stock1" class="stock" role="button" tabindex="0"><img src="assets/paper/offset.png" alt="" draggable="false"><span>非塗佈</span></div>
+          <div id="stock2" class="stock" role="button" tabindex="0"><img src="assets/paper/news.png" alt="" draggable="false"><span>新聞紙</span></div>
+          <div id="stock3" class="stock" role="button" tabindex="0"><img src="assets/paper/cold.png" alt="" draggable="false"><span>冷壓水彩</span></div>
+        </div>
+        <div class="stockRow">
+          <div id="stock4" class="stock" role="button" tabindex="0"><img src="assets/paper/woodfree.png" alt="" draggable="false"><span>霧面模造</span></div>
+          <div id="stock5" class="stock" role="button" tabindex="0"><img src="assets/paper/ivory.png" alt="" draggable="false"><span>象牙卡紙</span></div>
+          <div id="stock6" class="stock" role="button" tabindex="0"><img src="assets/paper/handmade.png" alt="" draggable="false"><span>手工紙</span></div>
+          <div id="stock7" class="stock" role="button" tabindex="0"><img src="assets/paper/fine.png" alt="" draggable="false"><span>細紋素描</span></div>
+        </div>
+        <div class="stockRow">
+          <div id="stock8" class="stock" role="button" tabindex="0"><img src="assets/paper/school.png" alt="" draggable="false"><span>圖畫紙</span></div>
+          <div id="stock9" class="stock" role="button" tabindex="0"><img src="assets/paper/hot.png" alt="" draggable="false"><span>熱壓水彩</span></div>
+          <div id="stock10" class="stock" role="button" tabindex="0"><img src="assets/paper/rough.png" alt="" draggable="false"><span>粗紋水彩</span></div>
+          <div id="stock11" class="stock" role="button" tabindex="0"><img src="assets/paper/honeycomb.png" alt="" draggable="false"><span>蜂巢粉彩</span></div>
+        </div>
+        <div class="stockRow">
+          <div id="stock12" class="stock" role="button" tabindex="0"><img src="assets/paper/flute.png" alt="" draggable="false"><span>瓦楞紙</span></div>
+          <div id="stock13" class="stock" role="button" tabindex="0"><img src="assets/paper/kraft.png" alt="" draggable="false"><span>牛皮紙板</span></div>
+          <div id="stock14" class="stock" role="button" tabindex="0"><img src="assets/paper/worn.png" alt="" draggable="false"><span>磨舊紙箱</span></div>
+          <div id="stock15" class="stock" role="button" tabindex="0"><img src="assets/paper/canvas.png" alt="" draggable="false"><span>帆布</span></div>
+        </div>
+        <div id="textureControls">
+          <div class="row inkChannel"><span>紙紋強度</span><sp-slider id="textureStrength" min="0" max="100" step="1" value="50" aria-label="Texture / 紙紋強度"></sp-slider><span id="strengthValue"></span></div>
+          <div class="row inkChannel"><span>紙紋尺寸</span><sp-slider id="textureScale" min="50" max="200" step="1" value="100" aria-label="Scale / 紙紋尺寸"></sp-slider><span id="scaleValue"></span></div>
+        </div>
+        <div class="row paletteLabel"><span id="stockName"></span><span id="paperName"></span></div>
+        <div class="inkRow">
+          <div id="paperPreset0" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset1" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset2" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset3" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset4" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset5" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset6" class="inkChip" role="button" tabindex="0"></div>
+          <div id="paperPreset7" class="inkChip" role="button" tabindex="0"></div>
+        </div>
+        <div class="row">
+          <div id="paperHint" class="muted"></div>
+          <sp-button id="paperDone" size="s" variant="secondary">收合</sp-button>
+        </div>
+      </div>
+      <div class="row">
+        <div id="paperState" class="muted" aria-live="polite"></div>
+        <sp-button id="clearPaper" size="s" variant="secondary" aria-pressed="false">透明底</sp-button>
+      </div>
+    </div>
+      <div id="singleSheet" style="display:none">
+        <div class="row"><div id="singleSheetDice" class="platePick preset" role="button" tabindex="0" aria-label="Random Sheet / 隨機舊紙">🎲 隨機舊紙</div></div>
+        <div class="param line"><div class="paramLabel" title="Fold / 摺痕 %">摺痕 %</div><div class="row paramControls"><sp-slider id="fold" min="0" max="100" step="1" value="0" aria-label="Fold / 摺痕 %"></sp-slider><sp-textfield id="foldN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="foldRow" class="row" role="group" aria-label="Fold Layout / 摺法">
+          <div id="foldCross" class="platePick preset" role="button" tabindex="0" aria-label="Fold in four / 十字摺">十字</div>
+          <div id="foldVertical" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, vertical crease / 直摺">直摺</div>
+          <div id="foldHorizontal" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, horizontal crease / 橫摺">橫摺</div>
+          <div id="foldThirds" class="platePick preset" role="button" tabindex="0" aria-label="Fold in thirds / 三摺">三摺</div>
+          <div id="foldCrumple" class="platePick preset" role="button" tabindex="0" aria-label="Crumpled and smoothed out / 揉皺">揉皺</div>
+        </div>
+        <div id="foldShiftRow" class="param line"><div class="paramLabel" title="Fold Shift / 摺線偏移 %">摺線偏移 %</div><div class="row paramControls"><sp-slider id="foldShift" min="-25" max="25" step="1" value="0" aria-label="Fold Shift / 摺線偏移 %"></sp-slider><sp-textfield id="foldShiftN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Torn Edge / 撕邊 %">撕邊 %</div><div class="row paramControls"><sp-slider id="torn" min="0" max="100" step="1" value="0" aria-label="Torn Edge / 撕邊 %"></sp-slider><sp-textfield id="tornN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Sun Fade / 日曬褪色 %">日曬褪色 %</div><div class="row paramControls"><sp-slider id="sun" min="0" max="100" step="1" value="0" aria-label="Sun Fade / 日曬褪色 %"></sp-slider><sp-textfield id="sunN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Water Stain / 水漬 %">水漬 %</div><div class="row paramControls"><sp-slider id="stain" min="0" max="100" step="1" value="0" aria-label="Water Stain / 水漬 %"></sp-slider><sp-textfield id="stainN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="sheetMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More sheet / 更多舊紙" aria-expanded="false" aria-controls="sheetMore">更多舊紙</div>
+        <div id="sheetMore" class="moreBox">
+          <div class="param line"><div class="paramLabel" title="Pin Holes / 圖釘孔 %">圖釘孔 %</div><div class="row paramControls"><sp-slider id="pins" min="0" max="100" step="1" value="0" aria-label="Pin Holes / 圖釘孔 %"></sp-slider><sp-textfield id="pinsN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Punch Holes / 活頁孔 %">活頁孔 %</div><div class="row paramControls"><sp-slider id="punch" min="0" max="100" step="1" value="0" aria-label="Punch Holes / 活頁孔 %"></sp-slider><sp-textfield id="punchN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dog Ear / 摺角 %">摺角 %</div><div class="row paramControls"><sp-slider id="dogEar" min="0" max="100" step="1" value="0" aria-label="Dog Ear / 摺角 %"></sp-slider><sp-textfield id="dogEarN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Tape Pull / 膠帶撕痕 %">膠帶撕痕 %</div><div class="row paramControls"><sp-slider id="tape" min="0" max="100" step="1" value="0" aria-label="Tape Pull / 膠帶撕痕 %"></sp-slider><sp-textfield id="tapeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Proof Marks / 樣張標記 %">樣張標記 %</div><div class="row paramControls"><sp-slider id="marks" min="0" max="100" step="1" value="0" aria-label="Proof Marks / 樣張標記 %"></sp-slider><sp-textfield id="marksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Thumbprint / 指紋 %">指紋 %</div><div class="row paramControls"><sp-slider id="thumb" min="0" max="100" step="1" value="0" aria-label="Thumbprint / 指紋 %"></sp-slider><sp-textfield id="thumbN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+      </div>
+      <div id="cmykSheet" style="display:none">
+        <div class="row"><div id="cmykPoster" class="platePick preset" role="button" tabindex="0" aria-label="Poster / 舊海報" aria-pressed="false">舊海報</div><div id="cmykFaded" class="platePick preset" role="button" tabindex="0" aria-label="Faded / 日曬" aria-pressed="false">日曬</div><div id="cmykSheetDice" class="platePick preset" role="button" tabindex="0" aria-label="Random Sheet / 隨機舊紙">🎲 隨機</div></div>
+        <div class="param line"><div class="paramLabel" title="Fold / 摺痕 %">摺痕 %</div><div class="row paramControls"><sp-slider id="cmykFold" min="0" max="100" step="1" value="0" aria-label="Fold / 摺痕 %"></sp-slider><sp-textfield id="cmykFoldN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="cmykFoldRow" class="row" role="group" aria-label="Fold Layout / 摺法">
+          <div id="cmykFoldCross" class="platePick preset" role="button" tabindex="0" aria-label="Fold in four / 十字摺">十字</div>
+          <div id="cmykFoldVertical" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, vertical crease / 直摺">直摺</div>
+          <div id="cmykFoldHorizontal" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, horizontal crease / 橫摺">橫摺</div>
+          <div id="cmykFoldThirds" class="platePick preset" role="button" tabindex="0" aria-label="Fold in thirds / 三摺">三摺</div>
+          <div id="cmykFoldCrumple" class="platePick preset" role="button" tabindex="0" aria-label="Crumpled and smoothed out / 揉皺">揉皺</div>
+        </div>
+        <div id="cmykFoldShiftRow" class="param line"><div class="paramLabel" title="Fold Shift / 摺線偏移 %">摺線偏移 %</div><div class="row paramControls"><sp-slider id="cmykFoldShift" min="-25" max="25" step="1" value="0" aria-label="Fold Shift / 摺線偏移 %"></sp-slider><sp-textfield id="cmykFoldShiftN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Torn Edge / 撕邊 %">撕邊 %</div><div class="row paramControls"><sp-slider id="cmykTorn" min="0" max="100" step="1" value="0" aria-label="Torn Edge / 撕邊 %"></sp-slider><sp-textfield id="cmykTornN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Sun Fade / 日曬褪色 %">日曬褪色 %</div><div class="row paramControls"><sp-slider id="cmykSun" min="0" max="100" step="1" value="0" aria-label="Sun Fade / 日曬褪色 %"></sp-slider><sp-textfield id="cmykSunN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Water Stain / 水漬 %">水漬 %</div><div class="row paramControls"><sp-slider id="cmykStain" min="0" max="100" step="1" value="0" aria-label="Water Stain / 水漬 %"></sp-slider><sp-textfield id="cmykStainN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Mottle / 墨色不均 %">墨色不均 %</div><div class="row paramControls"><sp-slider id="cmykMottle" min="0" max="100" step="1" value="0" aria-label="Mottle / 墨色不均 %"></sp-slider><sp-textfield id="cmykMottleN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Dropout / 缺墨 %">缺墨 %</div><div class="row paramControls"><sp-slider id="cmykDropout" min="0" max="100" step="1" value="0" aria-label="Dropout / 缺墨 %"></sp-slider><sp-textfield id="cmykDropoutN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="cmykSheetMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More sheet / 更多舊紙" aria-expanded="false" aria-controls="cmykSheetMore">更多舊紙</div>
+        <div id="cmykSheetMore" class="moreBox">
+          <div class="param line"><div class="paramLabel" title="Pin Holes / 圖釘孔 %">圖釘孔 %</div><div class="row paramControls"><sp-slider id="cmykPins" min="0" max="100" step="1" value="0" aria-label="Pin Holes / 圖釘孔 %"></sp-slider><sp-textfield id="cmykPinsN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Punch Holes / 活頁孔 %">活頁孔 %</div><div class="row paramControls"><sp-slider id="cmykPunch" min="0" max="100" step="1" value="0" aria-label="Punch Holes / 活頁孔 %"></sp-slider><sp-textfield id="cmykPunchN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dog Ear / 摺角 %">摺角 %</div><div class="row paramControls"><sp-slider id="cmykDogEar" min="0" max="100" step="1" value="0" aria-label="Dog Ear / 摺角 %"></sp-slider><sp-textfield id="cmykDogEarN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Tape Pull / 膠帶撕痕 %">膠帶撕痕 %</div><div class="row paramControls"><sp-slider id="cmykTape" min="0" max="100" step="1" value="0" aria-label="Tape Pull / 膠帶撕痕 %"></sp-slider><sp-textfield id="cmykTapeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Proof Marks / 樣張標記 %">樣張標記 %</div><div class="row paramControls"><sp-slider id="cmykMarks" min="0" max="100" step="1" value="0" aria-label="Proof Marks / 樣張標記 %"></sp-slider><sp-textfield id="cmykMarksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Thumbprint / 指紋 %">指紋 %</div><div class="row paramControls"><sp-slider id="cmykThumb" min="0" max="100" step="1" value="0" aria-label="Thumbprint / 指紋 %"></sp-slider><sp-textfield id="cmykThumbN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+      </div>
+      <div id="mapSheet" style="display:none">
+        <div class="row"><div id="mapPoster" class="platePick preset" role="button" tabindex="0" aria-label="Poster / 舊海報" aria-pressed="false">舊海報</div><div id="mapFaded" class="platePick preset" role="button" tabindex="0" aria-label="Faded / 日曬" aria-pressed="false">日曬</div><div id="mapSheetDice" class="platePick preset" role="button" tabindex="0" aria-label="Random Sheet / 隨機舊紙">🎲 隨機</div></div>
+        <div class="param line"><div class="paramLabel" title="Fold / 摺痕 %">摺痕 %</div><div class="row paramControls"><sp-slider id="mapfold" min="0" max="100" step="1" value="0" aria-label="Fold / 摺痕 %"></sp-slider><sp-textfield id="mapfoldN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="mapFoldRow" class="row" role="group" aria-label="Fold Layout / 摺法">
+          <div id="mapFoldCross" class="platePick preset" role="button" tabindex="0" aria-label="Fold in four / 十字摺">十字</div>
+          <div id="mapFoldVertical" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, vertical crease / 直摺">直摺</div>
+          <div id="mapFoldHorizontal" class="platePick preset" role="button" tabindex="0" aria-label="Fold once, horizontal crease / 橫摺">橫摺</div>
+          <div id="mapFoldThirds" class="platePick preset" role="button" tabindex="0" aria-label="Fold in thirds / 三摺">三摺</div>
+          <div id="mapFoldCrumple" class="platePick preset" role="button" tabindex="0" aria-label="Crumpled and smoothed out / 揉皺">揉皺</div>
+        </div>
+        <div id="mapFoldShiftRow" class="param line"><div class="paramLabel" title="Fold Shift / 摺線偏移 %">摺線偏移 %</div><div class="row paramControls"><sp-slider id="mapfoldShift" min="-25" max="25" step="1" value="0" aria-label="Fold Shift / 摺線偏移 %"></sp-slider><sp-textfield id="mapfoldShiftN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Torn Edge / 撕邊 %">撕邊 %</div><div class="row paramControls"><sp-slider id="maptorn" min="0" max="100" step="1" value="0" aria-label="Torn Edge / 撕邊 %"></sp-slider><sp-textfield id="maptornN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Sun Fade / 日曬褪色 %">日曬褪色 %</div><div class="row paramControls"><sp-slider id="mapsun" min="0" max="100" step="1" value="0" aria-label="Sun Fade / 日曬褪色 %"></sp-slider><sp-textfield id="mapsunN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Water Stain / 水漬 %">水漬 %</div><div class="row paramControls"><sp-slider id="mapstain" min="0" max="100" step="1" value="0" aria-label="Water Stain / 水漬 %"></sp-slider><sp-textfield id="mapstainN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Mottle / 墨色不均 %">墨色不均 %</div><div class="row paramControls"><sp-slider id="mapmottle" min="0" max="100" step="1" value="0" aria-label="Mottle / 墨色不均 %"></sp-slider><sp-textfield id="mapmottleN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div class="param line"><div class="paramLabel" title="Dropout / 缺墨 %">缺墨 %</div><div class="row paramControls"><sp-slider id="mapdropout" min="0" max="100" step="1" value="0" aria-label="Dropout / 缺墨 %"></sp-slider><sp-textfield id="mapdropoutN" value="0" class="number" size="s"></sp-textfield></div></div>
+        <div id="mapSheetMoreToggle" class="platePick preset moreToggle" role="button" tabindex="0" aria-label="More sheet / 更多舊紙" aria-expanded="false" aria-controls="mapSheetMore">更多舊紙</div>
+        <div id="mapSheetMore" class="moreBox">
+          <div class="param line"><div class="paramLabel" title="Pin Holes / 圖釘孔 %">圖釘孔 %</div><div class="row paramControls"><sp-slider id="mappins" min="0" max="100" step="1" value="0" aria-label="Pin Holes / 圖釘孔 %"></sp-slider><sp-textfield id="mappinsN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Punch Holes / 活頁孔 %">活頁孔 %</div><div class="row paramControls"><sp-slider id="mappunch" min="0" max="100" step="1" value="0" aria-label="Punch Holes / 活頁孔 %"></sp-slider><sp-textfield id="mappunchN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Dog Ear / 摺角 %">摺角 %</div><div class="row paramControls"><sp-slider id="mapdogEar" min="0" max="100" step="1" value="0" aria-label="Dog Ear / 摺角 %"></sp-slider><sp-textfield id="mapdogEarN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Tape Pull / 膠帶撕痕 %">膠帶撕痕 %</div><div class="row paramControls"><sp-slider id="maptape" min="0" max="100" step="1" value="0" aria-label="Tape Pull / 膠帶撕痕 %"></sp-slider><sp-textfield id="maptapeN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Proof Marks / 樣張標記 %">樣張標記 %</div><div class="row paramControls"><sp-slider id="mapmarks" min="0" max="100" step="1" value="0" aria-label="Proof Marks / 樣張標記 %"></sp-slider><sp-textfield id="mapmarksN" value="0" class="number" size="s"></sp-textfield></div></div>
+          <div class="param line"><div class="paramLabel" title="Thumbprint / 指紋 %">指紋 %</div><div class="row paramControls"><sp-slider id="mapthumb" min="0" max="100" step="1" value="0" aria-label="Thumbprint / 指紋 %"></sp-slider><sp-textfield id="mapthumbN" value="0" class="number" size="s"></sp-textfield></div></div>
+        </div>
+      </div>
+    </div>
+      <div id="randomDetail" class="detailPanel">
+      <div class="line"><div class="paramLabel" title="Strength / 隨機網版的強度">隨機強度</div><div id="strengthRow" class="row" role="group" aria-label="Random Strength / 隨機強度"><div id="strengthSubtle" class="platePick preset" role="button" tabindex="0" aria-label="Subtle / 微調" aria-pressed="false">微調</div><div id="strengthNormal" class="platePick preset" role="button" tabindex="0" aria-label="Normal / 標準" aria-pressed="true">標準</div><div id="strengthWild" class="platePick preset" role="button" tabindex="0" aria-label="Wild / 探索" aria-pressed="false">探索</div><div id="randomSheet" class="platePick preset" role="button" tabindex="0" aria-label="Include Old Sheet / 探索時含舊紙" aria-pressed="false">含舊紙</div></div></div>
+      <div class="line"><div class="paramLabel" title="Similar / 從基準產生相似變化">相似變化</div><div id="similarRow" class="row" role="group" aria-label="Similar / 相似變化"><div id="similar" class="platePick preset" role="button" tabindex="0" aria-label="Similar / 相似變化">相似</div><div id="setBase" class="platePick preset" role="button" tabindex="0" aria-label="Set Base / 設為基準">設為基準</div><div id="toBase" class="platePick preset" role="button" tabindex="0" aria-label="Back to Base / 回到基準">回基準</div><div id="clearBase" class="platePick preset" role="button" tabindex="0" aria-label="Clear Base / 解除基準">解除</div></div></div>
+      <div id="baseState" class="muted">按「設為基準」或直接按「相似」，從目前的效果產生相似變化。</div>
+    </div>
+    </div>
+    <div id="savedDetail" class="page">
+      <div id="favoriteRow" class="row"><sp-textfield id="favoriteName" placeholder="收藏名稱" aria-label="Favourite name / 收藏名稱" size="s"></sp-textfield><div id="favoriteSave" class="platePick preset" role="button" tabindex="0" aria-label="Save Favourite / 收藏目前效果">☆ 收藏</div></div>
+      <div id="favoriteList">
+        <div id="favRow0" class="row favRow"><div id="fav0" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 1 / 載入收藏 1"></div><div id="favDel0" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 1 / 刪除收藏 1">✕</div></div>
+        <div id="favRow1" class="row favRow"><div id="fav1" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 2 / 載入收藏 2"></div><div id="favDel1" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 2 / 刪除收藏 2">✕</div></div>
+        <div id="favRow2" class="row favRow"><div id="fav2" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 3 / 載入收藏 3"></div><div id="favDel2" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 3 / 刪除收藏 3">✕</div></div>
+        <div id="favRow3" class="row favRow"><div id="fav3" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 4 / 載入收藏 4"></div><div id="favDel3" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 4 / 刪除收藏 4">✕</div></div>
+        <div id="favRow4" class="row favRow"><div id="fav4" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 5 / 載入收藏 5"></div><div id="favDel4" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 5 / 刪除收藏 5">✕</div></div>
+        <div id="favRow5" class="row favRow"><div id="fav5" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 6 / 載入收藏 6"></div><div id="favDel5" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 6 / 刪除收藏 6">✕</div></div>
+        <div id="favRow6" class="row favRow"><div id="fav6" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 7 / 載入收藏 7"></div><div id="favDel6" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 7 / 刪除收藏 7">✕</div></div>
+        <div id="favRow7" class="row favRow"><div id="fav7" class="platePick preset" role="button" tabindex="0" aria-label="Load favourite 8 / 載入收藏 8"></div><div id="favDel7" class="platePick preset" role="button" tabindex="0" aria-label="Delete favourite 8 / 刪除收藏 8">✕</div></div>
+      </div>
+      <div class="line"><div class="paramLabel" title="Slots / 設定槽">設定槽</div><div id="lookRow" class="row">
+      <div id="lookSlot0" class="platePick preset lookSlot" role="button" tabindex="0" aria-label="Look slot 1 / 設定 1">1</div>
+      <div id="lookSlot1" class="platePick preset lookSlot" role="button" tabindex="0" aria-label="Look slot 2 / 設定 2">2</div>
+      <div id="lookSlot2" class="platePick preset lookSlot" role="button" tabindex="0" aria-label="Look slot 3 / 設定 3">3</div>
+      <div id="lookSave" class="platePick preset" role="button" tabindex="0" aria-label="Save Look / 儲存設定">儲存</div>
+      <div id="lookRecall" class="platePick preset" role="button" tabindex="0" aria-label="Recall Look / 套用儲存">套用</div>
+    </div></div>
+      <div class="line"><div class="paramLabel" title="Style file / 風格檔">風格檔</div><div id="styleFileRow" class="row" role="group" aria-label="Style file / 風格檔"><div id="styleExport" class="platePick preset" role="button" tabindex="0" aria-label="Export style / 匯出目前風格">匯出目前風格</div><div id="styleImport" class="platePick preset" role="button" tabindex="0" aria-label="Import style / 匯入風格檔">匯入風格檔</div></div></div>
+    </div>
+  </div>
+  </div>
+  <div id="outputBar">
+    <div id="outputLine" class="line"><div class="paramLabel" title="OUTPUT / 輸出模式">輸出</div>
+    <sp-dropdown id="processOutput" aria-label="四色輸出模式">
+      <sp-menu slot="options">
+        <sp-menu-item selected>Editable CMYK / 四色可編輯群組</sp-menu-item>
+        <sp-menu-item>Quick Apply / 快速套用</sp-menu-item>
+      </sp-menu>
+    </sp-dropdown>
+    <sp-dropdown id="mapOutput" aria-label="漸層輸出模式">
+      <sp-menu slot="options">
+        <sp-menu-item selected>Editable Stops / 三色可編輯群組</sp-menu-item>
+        <sp-menu-item>Quick Apply / 快速套用</sp-menu-item>
+      </sp-menu>
+    </sp-dropdown>
+    <sp-dropdown id="outputMode" placeholder="Quick Apply / 快速套用">
+      <sp-menu slot="options">
+        <sp-menu-item selected>Quick Apply / 快速套用</sp-menu-item>
+        <sp-menu-item>Editable Group / 可編輯群組</sp-menu-item>
+        <sp-menu-item>Independent Ink / 獨立墨版</sp-menu-item>
+        <sp-menu-item>Masked Ink / 遮色片墨版</sp-menu-item>
+      </sp-menu>
+    </sp-dropdown><sp-button id="applyPaper" size="s" aria-label="Apply Paper / 套用紙張" variant="secondary" disabled>套用紙張</sp-button>
+    </div>
+    <div class="row"><sp-button id="reset" size="s" variant="secondary">Reset</sp-button><sp-button id="apply" variant="cta" disabled>Apply / 套用</sp-button></div><div id="status" class="status">Ready / 就緒</div></div>
+</div><script src="main.js"></script></body></html>

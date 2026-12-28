@@ -1,0 +1,1086 @@
+# Panel words. One entry a line: Traditional Chinese|English|Japanese|Korean
+# The Chinese is what the panel writes; units, symbols and counts are left out.
+# {t} a part that is translated too, {n} a number, {s} kept as it is.
+## header and pages
+讀取圖層|Read Layer|レイヤー読込|레이어 읽기
+啟動中…|Starting…|起動中…|시작 중…
+請在 Photoshop 選取圖層或群組|Select a layer or group in Photoshop|Photoshopでレイヤーまたはグループを選択|Photoshop에서 레이어나 그룹을 선택하세요
+尚未讀取圖層|No layer read yet|レイヤー未読込|읽은 레이어 없음
+原圖，還沒加效果|Original, no effect applied|元画像(効果なし)|원본, 효과 없음
+全景|Fit|全体|전체
+看完整張圖|Show the whole picture|画像全体を表示|이미지 전체 보기
+原圖|Original|元画像|원본
+按 🎲 抽一款風格|Press 🎲 for a style|🎲 でスタイルを選ぶ|🎲를 눌러 스타일 뽑기
+風格|Styles|スタイル|스타일
+調整|Adjust|調整|조정
+收藏|Saved|保存済み|보관함
+分頁|Pages|ページ|페이지
+上一款|Previous Style|前のスタイル|이전 스타일
+下一款|Next Style|次のスタイル|다음 스타일
+復原|Undo|取り消し|실행 취소
+重做|Redo|やり直し|다시 실행
+隨機風格|Random Style|ランダム|랜덤 스타일
+抽一款完整風格|Draw a complete style|スタイルを1つランダムに選ぶ|완성된 스타일 하나를 무작위로 뽑기
+變化|Vary|変化|변형
+風格變化|Vary Style|スタイルの変化|스타일 변형
+隨機與變化|Random and Vary|ランダムと変化|랜덤과 변형
+同一款風格，換一組細節|Same style, new details|同じスタイルで細部だけ変える|같은 스타일에서 세부만 바꾸기
+鎖定|Lock|ロック|잠금
+鎖定要保留的項目|Lock what to keep|残す項目をロック|유지할 항목 잠그기
+隨機與換風格時保留|Keep when a style changes|スタイル変更時に残す|스타일이 바뀌어도 유지
+保留{t}|Keep {1}|{1}を残す|{1} 유지
+網版|Screen|スクリーン|스크린
+網點|Dots|網点|망점
+色調|Tone|階調|톤
+配色|Color|配色|색상
+質感|Texture|質感|질감
+舊紙|Old Paper|古紙|낡은 종이
+套印|Registration|見当|핀트
+紙材|Paper Stock|用紙|용지
+紙張|Paper|用紙|용지
+特效|Effects|効果|효과
+隨機|Random|ランダム|랜덤
+全部|All|すべて|전체
+印刷|Print|印刷|인쇄
+底片|Film|フィルム|필름
+故障|Glitch|グリッチ|글리치
+光學|Optics|光学|광학
+螢幕|Display|画面|화면
+文字|Text|文字|문자
+手繪|Drawn|手描き|손그림
+拼貼|Collage|コラージュ|콜라주
+發光|Glow|発光|발광
+清除|Clear|消去|지우기
+清除搜尋|Clear search|検索を消去|검색 지우기
+配合圖片|Fit Image|画像に適応|이미지 맞춤
+網點大小與明暗配合讀取的圖片|Match dot size and tone to the picture that was read|網点の大きさと明暗を読み込んだ画像に合わせる|망점 크기와 명암을 읽은 이미지에 맞추기
+風格分類|Style groups|スタイルの分類|스타일 분류
+搜尋風格|Search styles|スタイルを検索|스타일 검색
+細節調整|Adjustments|詳細調整|세부 조정
+## style names
+老明信片|=|古い絵はがき|오래된 엽서
+鮮豔平版|=|鮮やかオフセット|선명한 오프셋
+復古套印|=|レトロ版ズレ|레트로 핀트 어긋남
+漫畫網點|=|コミック網点|만화 망점
+影印小誌|=|コピー誌|복사 진
+孔版雙色|=|リソ2色|리소 2색
+摺疊海報|=|折りポスター|접힌 포스터
+凹版網點|=|メゾチント|메조틴트
+漸變網點|=|グラデ網点|그라데이션 망점
+雙墨套印|=|2色刷り重ね|2색 겹쳐찍기
+凸版壓印|=|活版印刷|레터프레스
+手工印章|=|手彫りスタンプ|수제 도장
+帆布印刷|=|キャンバス印刷|캔버스 인쇄
+過期底片|=|期限切れフィルム|유통기한 지난 필름
+黑白底片|=|白黒フィルム|흑백 필름
+版畫線條|=|木版画|목판화
+刺繡|=|刺しゅう|자수
+網版平塗|=|シルク印刷|실크스크린
+輪廓線刻|=|等高線彫り|등고선 새김
+藍曬|=|青写真|청사진
+銅版蝕刻|=|エッチング|에칭
+普普色塊|=|ポップアート|팝아트
+色散印刷|=|色ズレ印刷|색수차 인쇄
+CRT 螢幕|=|CRT画面|CRT 화면
+故障切片|=|グリッチ断片|글리치 조각
+影印機|=|コピー機|복사기
+掃描噪聲|=|スキャンノイズ|스캔 노이즈
+拖影|=|モーション残像|모션 잔상
+稜鏡|=|プリズム|프리즘
+條紋玻璃|=|リブガラス|줄무늬 유리
+波浪扭曲|=|波のゆがみ|물결 왜곡
+霓虹光暈|=|ネオン|네온 글로우
+街機螢幕|=|アーケード画面|오락실 화면
+綠色終端|=|緑の端末|녹색 터미널
+琥珀終端|=|琥珀の端末|호박색 터미널
+家用錄影帶|=|ホームビデオ|가정용 비디오
+追蹤不良|=|トラッキング不良|트래킹 불량
+弱訊號電視|=|弱い電波|약한 전파
+早期彩電|=|初期カラーTV|초기 컬러 TV
+監視畫面|=|防犯カメラ|감시 카메라
+終端 ASCII|=|端末ASCII|터미널 ASCII
+點字藝術|=|点字アート|점자 아트
+BBS 方塊|=|BBSブロック|BBS 블록
+數字雨|=|デジタルの雨|디지털 비
+文字填充|=|文字で埋める|글자 채움
+彩色 ASCII|=|カラーASCII|컬러 ASCII
+同心圓線|=|レコード溝|레코드 홈
+放射光芒|=|太陽の光線|태양 광선
+點描插畫|=|点描画|점묘화
+感熱收據|=|感熱レシート|감열 영수증
+玻璃磚|=|ガラスブロック|유리 블록
+霧面玻璃|=|すりガラス|반투명 유리
+油畫|=|油絵|유화
+水彩|Watercolor|水彩画|수채화
+水墨|=|水墨画|수묵화
+蠟筆畫|=|クレヨン画|크레용화
+鉛筆素描|=|鉛筆デッサン|연필 소묘
+色鉛筆|Colored Pencil|色鉛筆|색연필
+馬賽克磁磚|=|モザイクタイル|모자이크 타일
+彩繪玻璃|=|ステンドグラス|스테인드글라스
+碎玻璃|=|割れたガラス|깨진 유리
+剪紙層疊|=|重ね切り絵|겹친 종이
+撕紙拼貼|=|ちぎり絵|찢은 종이 콜라주
+編織紙條|=|紙編み|엮은 종이
+切條拼貼|=|短冊コラージュ|띠 콜라주
+拼豆|=|アイロンビーズ|비즈 공예
+十字繡|=|クロスステッチ|십자수
+針織毛衣|=|編み物|니트
+漏光底片|=|光漏れ|빛샘
+刮傷老片|=|傷んだフィルム|긁힌 영화 필름
+散景光點|=|玉ボケ|보케 빛망울
+雨窗|=|雨の窓|비 오는 창
+放射爆衝|=|ズーム流し|줌 버스트
+漫畫集中線|=|集中線|만화 집중선
+熱感應|=|サーモ画像|열화상
+鐳射箔|=|ホログラム箔|홀로그램 박
+掌上遊戲機|=|携帯ゲーム機|휴대용 게임기
+迷幻海報|=|サイケポスター|사이키델릭 포스터
+蠟染|=|ろうけつ染め|바틱
+三色疊影|=|3色の残像|3색 겹침
+拍立得|=|インスタント写真|즉석 사진
+郵票|=|切手|우표
+底片格|=|フィルムのコマ|필름 스트립
+聲波線|=|音波の線|음파 선
+粉紅脈衝|=|ピンクの波形|핑크 펄스
+橘紫波線|=|夕暮れの波|노을 물결
+熾熱脊線|=|燃える稜線|불꽃 능선
+發光燈點|=|電球ドット|전구 도트
+彩色燈牆|Color Lamp Wall|カラー電飾|컬러 전구 벽
+琥珀點陣|=|琥珀ドット|호박색 비트맵
+青光碎點|=|青緑の粒子|청록 입자
+斜織微光|=|斜め織り|사선 직조
+夜光抖色|=|夜光ディザ|야광 디더
+綠光瀑流|=|緑の滝|초록 폭포
+黑白波紋|=|白黒の波紋|흑백 물결
+像素融流|=|溶けるピクセル|녹는 픽셀
+暗夜留紅|=|夜に残る赤|어둠 속 빨강
+## screens
+圓點網版|Classic Dot|丸網点|원형 망점
+實色墨版|Solid Ink|ベタ版|솔리드 잉크
+線條網版|Line Screen|万線スクリーン|선 스크린
+顆粒網版|Grain Screen|砂目スクリーン|그레인 스크린
+二階調|Threshold|2階調化|한계값
+雙色孔版|Two Color Riso|リソ2色|2색 리소
+漸層對應|Gradient Map|グラデーション|그라디언트 맵
+四色網版|CMYK Halftone|CMYK網点|CMYK 망점
+點陣抖色|Bitmap Dither|ディザ|비트맵 디더
+感熱紙|Thermal Print|感熱紙|감열 인쇄
+絲網印刷|Screen Print|シルクスクリーン|실크스크린
+Xerox Copy / 影印|Xerox Copy|コピー機|복사기
+影印|Photocopy|コピー|복사기
+交叉線|Crosshatch|クロスハッチ|크로스해치
+同心圓|Concentric|同心円|동심원
+放射線|Sunburst|放射線|방사선
+點描|Stipple|点描|점묘
+連續調|Continuous Tone|連続階調|연속 톤
+交叉線網版|Crosshatch|クロスハッチ|크로스해치
+同心圓網版|Concentric|同心円|동심원
+放射線網版|Sunburst|放射線|방사선
+點描網版|Stipple|点描|점묘
+隨機網版|Random|ランダム|랜덤
+隨機外觀|Random Look|ランダムな外観|랜덤 룩
+不用風格，隨機抽網版與參數|Draw a screen and settings at random, without a style|スタイルを使わず、スクリーンと設定をランダムに選ぶ|스타일 없이 스크린과 설정을 무작위로 뽑기
+A 下層|A Bottom|A 下の版|A 아래
+B 上層|B Top|B 上の版|B 위
+下層墨版|Ink A, bottom|A版(下)|잉크 A(아래)
+上層墨版|Ink B, top|B版(上)|잉크 B(위)
+交換|Swap|入替|교체
+交換上下層|Swap A and B|A版とB版を入れ替え|A와 B 바꾸기
+調整 {s} 版|Edit the {1} plate|{1}版を調整|{1}판 조정
+暗部|Shadows|シャドウ|어두운 영역
+中間調|Midtones|中間調|중간 영역
+亮部|Highlights|ハイライト|밝은 영역
+{t}色標|{1} stop|{1}の分岐点|{1} 정지점
+反轉|Reverse|反転|반전
+反轉色標|Reverse stops|分岐点を反転|정지점 반전
+三階插畫|3 Levels|3段階|3단계
+五階|5 Levels|5段階|5단계
+九階|9 Levels|9段階|9단계
+連續漸層|Continuous|連続|연속
+色階數|Number of levels|階調数|단계 수
+中間色位置|Midpoint|中間点|중간점
+顆粒|Grain|粒子|그레인
+排列種子|Seed|配置シード|배치 시드
+Classic|Classic|クラシック|클래식
+Pop|Pop|ポップ|팝
+Sunset|Sunset|夕焼け|노을
+Mint|Mint|ミント|민트
+Misprint|Misprint|版ズレ|어긋남
+Vintage|Vintage|ヴィンテージ|빈티지
+Graphic|Graphic|グラフィック|그래픽
+News|News|新聞|신문
+Newsprint|Newsprint|新聞|신문
+Vivid|Vivid|ビビッド|비비드
+自訂|Custom|カスタム|사용자
+橙藍|Classic: orange and blue|クラシック: オレンジと青|클래식: 주황과 파랑
+螢光粉與孔版藍|Pop: fluorescent pink and riso blue|ポップ: 蛍光ピンクとリソの青|팝: 형광 핑크와 리소 블루
+向日葵黃與朱紅|Sunset: sunflower and vermilion|夕焼け: ひまわり色と朱|노을: 해바라기색과 주홍
+藍綠與紫羅蘭|Mint: teal and violet|ミント: 青緑と紫|민트: 청록과 보라
+朱紅與孔版藍套印錯位|Misprint: vermilion and riso blue, out of register|版ズレ: 朱とリソの青|어긋남: 주홍과 리소 블루
+經典四色|Classic CMYK|クラシックCMYK|클래식 CMYK
+復古褪色|Vintage, faded|ヴィンテージ(退色)|빈티지(바랜 색)
+高對比|Graphic, high contrast|グラフィック(高コントラスト)|그래픽(고대비)
+報紙印刷|Newsprint|新聞印刷|신문 인쇄
+鮮豔網點|Vivid dots|鮮やかな網点|선명한 망점
+雙色預設|Two Color Presets|2色プリセット|2색 사전 설정
+四色預設|CMYK Presets|CMYKプリセット|CMYK 사전 설정
+還原最近的自訂四色設定|Bring back the last custom CMYK settings|直前のカスタムCMYK設定に戻す|마지막 사용자 CMYK 설정 되돌리기
+黑版生成|Black Gen.|墨版生成|먹판 생성
+偏移|Offset|オフセット|오프셋
+歸零|Zero|ゼロ|0으로
+紙張伸縮|Paper Stretch|紙の伸縮|종이 신축
+X 水平偏移，正值向右|Horizontal offset, positive to the right|水平オフセット(正の値で右)|가로 오프셋, 양수는 오른쪽
+Y 垂直偏移，正值向下|Vertical offset, positive down|垂直オフセット(正の値で下)|세로 오프셋, 양수는 아래
+紙張伸縮，千分比，正值變寬，以畫布中線為準|Paper stretch in per mille, positive is wider, from the middle of the canvas|紙の伸縮(‰)、正の値で広がる、カンバス中央が基準|종이 신축(‰), 양수는 넓어짐, 캔버스 중앙 기준
+本版網版|Plate Screen|版のスクリーン|판 스크린
+線條|Line|万線|선
+顆粒 FM|Grain (FM)|砂目(FM)|그레인(FM)
+放射|Sunburst|放射|방사
+抖色|Dither|ディザ|디더
+網版套用全部|Screen to All|全版に適用|모든 판에 적용
+單版預覽|Solo|この版だけ|이 판만
+錯開網角|Spread Angles|網角をずらす|망각도 벌리기
+網點形狀|Dot Shape|網点の形|망점 모양
+圓點|Round|円|원형
+方點|Square|四角|사각
+菱形點|Diamond|ひし形|마름모
+橢圓點|Ellipse|楕円|타원
+十字點|Cross|十字|십자
+歐幾里得點|Euclidean|ユークリッド|유클리드
+環形點|Ring|リング|고리
+六角點|Hexagon|六角形|육각
+星形點|Star|星|별
+三角點|Triangle|三角|삼각
+編織點|Woven|織り目|직조
+橢圓拉長|Stretch|楕円の伸び|타원 늘이기
+環徑|Ring Size|リング径|고리 크기
+十字細度|Cross Thinness|十字の細さ|십자 가늘기
+星芒銳度|Star Points|星の鋭さ|별 날카로움
+方點圓角|Corner Radius|角の丸み|모서리 둥글기
+菱點圓角|Corner Radius|角の丸み|모서리 둥글기
+六角圓角|Corner Radius|角の丸み|모서리 둥글기
+上下交錯|Alternate|上下交互|위아래 교차
+相鄰三角一上一下|Neighbouring triangles point up and down|隣り合う三角を上下交互に|이웃한 삼각형을 위아래로
+間距|Spacing|間隔|간격
+網線數|Ruling|線数|선수
+圖片 {n} ppi|Image {1} ppi|画像 {1} ppi|이미지 {1} ppi
+LPI|LPI|線数|선수
+角度|Angle|角度|각도
+粒徑|Grain Size|粒の大きさ|입자 크기
+橫向拉長|Stretch|横に伸ばす|가로 늘이기
+抖色圖樣|Pattern|パターン|패턴
+有序|Bayer 8×8|Bayer 8×8|베이어 8×8
+藍噪|Blue Noise|ブルーノイズ|블루 노이즈
+聚集點|Cluster 8×8|集中型 8×8|클러스터 8×8
+阿特金森|Atkinson|Atkinson|앳킨슨
+Floyd–Steinberg / 誤差擴散|Floyd–Steinberg|Floyd–Steinberg|플로이드–스타인버그
+斯圖基|Stucki|Stucki|스터키
+抖色格|Cell|セル|셀
+色階|Levels|階調数|단계
+墨邊外擴|Ink Spread|インクの広がり|잉크 번짐
+邊緣毛邊|Rough Edge|縁の荒れ|거친 가장자리
+網版種子|Screen Seed|版シード|스크린 시드
+網紗|Mesh|紗の目|망사
+點描種子|Stipple Seed|点描シード|점묘 시드
+點徑|Dot Size|点の大きさ|점 크기
+光芒數|Rays|光線の数|광선 수
+螺旋臂|Spiral Arms|らせんの腕|나선 팔
+圓心水平|Center X|中心 X|중심 X
+圓心垂直|Center Y|中心 Y|중심 Y
+交叉層數|Layers|重ねる層|겹 수
+交叉角度|Cross Angle|交差角度|교차 각도
+翻印次數|Generation|複写回数|복사 횟수
+影印深淺|Darkness|濃さ|진하기
+碳粉雜點|Specks|トナーの点|토너 잡티
+影印種子|Copy Seed|コピーシード|복사 시드
+褪色|Fade|退色|바램
+斷點|Dead Dots|印字抜け|끊긴 점
+列印頭種子|Head Seed|ヘッドシード|헤드 시드
+門檻|Threshold|しきい値|한계값
+碳粉顆粒|Toner|トナー粒子|토너 입자
+碳粉種子|Toner Seed|トナーシード|토너 시드
+絲網種子|Screen Seed|版シード|스크린 시드
+顆粒種子|Grain Seed|粒子シード|입자 시드
+更多網版|More|その他|더 보기
+網點不勻|Jitter|網点のムラ|망점 불균일
+混合網點|Hybrid|混合網点|혼합 망점
+網點旋轉|Twist|網点の回転|망점 회전
+波浪幅度|Wave|波の幅|물결 폭
+波長|Wavelength|波長|파장
+漸變|Gradient|変化量|점차 변화
+漸變方向|Direction|変化の方向|변화 방향
+有機|Organic|有機的|유기적
+虛線|Dash|破線|점선
+浮雕位移|Relief|浮き彫り|부조
+版畫隨形|Follow Form|形に沿う|형태 따라가기
+線材|Thread|糸の質感|실 질감
+輪廓線|Contour|等高線|등고선
+線條靠邊|Hug Edges|縁に寄せる|가장자리 맞춤
+換排列|New Pattern|別の配置|새 배치
+收起|Less|閉じる|접기
+## tone
+黑點|Black Point|黒点|검은 점
+白點|White Point|白点|흰 점
+自動色階|Auto Levels|自動レベル|자동 레벨
+依原圖明暗設定黑點與白點|Set the black and white points from the picture|元画像の明暗から黒点と白点を設定|원본 명암으로 검은 점과 흰 점 설정
+銳利化|Sharpen|シャープ|선명도
+銳利化 %（負值柔化）|Sharpen %, negative softens|シャープ %(負の値でぼかす)|선명도 %(음수는 흐리게)
+局部對比|Local Contrast|局所コントラスト|국부 대비
+局部半徑|Local Radius|局所半径|국부 반경
+反相|Invert|階調の反転|반전
+色調套用全部|Tone to All|階調を全版に|톤을 모든 판에
+對比|Contrast|コントラスト|대비
+濃度|Density|濃度|농도
+中間調 ×100|Gamma ×100|ガンマ ×100|감마 ×100
+中間調 (×100)|Gamma (×100)|ガンマ (×100)|감마 (×100)
+更多色調|More|その他|더 보기
+底片顆粒|Film Grain|フィルム粒子|필름 그레인
+簡化色塊|Simplify|色面を簡略化|색면 단순화
+網點擴張|Dot Gain|ドットゲイン|망점 확대
+最小網點|Min. Dot|最小網点|최소 망점
+色調分離|Posterize|ポスタリゼーション|포스터화
+最大墨量|Max. Ink|最大インク量|최대 잉크량
+## colour
+油墨|Ink|インク|잉크
+油墨與配色|Ink and Color|インクと配色|잉크와 색상
+四色與疊色|CMYK and overprints|CMYKと掛け合わせ|CMYK와 겹침색
+RGB 近似色|RGB approximation|RGB近似色|RGB 근사색
+RISO / 孔版墨色|RISO inks|リソのインク|RISO 잉크
+孔版墨色|Riso inks|リソのインク|리소 잉크
+RGB 微調|RGB|RGB調整|RGB 조정
+收合 RGB|Hide RGB|RGBを閉じる|RGB 닫기
+完成|Done|完了|완료
+隨機配色|Random Color|ランダム配色|랜덤 배색
+連動紙色|Paper Too|紙色も変更|종이색도 함께
+墨色與紙色一起換，再按一次換另一組|Changes the inks and the paper; press again for another set|インクと紙の色を変更。もう一度押すと別の組|잉크와 종이색을 바꿉니다. 다시 누르면 다른 조합
+經典孔版|Classic Riso|王道リソ|클래식 리소
+日系復古|Japanese Retro|和風レトロ|일본 레트로
+流行海報|Pop Poster|ポップ広告|팝 포스터
+老式印刷|Vintage Print|昔の印刷|옛날 인쇄
+獨立刊物|Indie Zine|インディー誌|독립 잡지
+柔和插畫|Soft Art|やわらか挿絵|부드러운 삽화
+復古新聞紙|Newspaper|古新聞|옛 신문
+實驗配色|Experimental|実験的|실험적
+印刷色票|Ink swatches|印刷色見本|인쇄 색상표
+開啟或收合印刷色票|Show or hide the ink swatches|印刷色見本を開閉|인쇄 색상표 열기/닫기
+油墨色碼|Ink color code|インクのカラーコード|잉크 색상 코드
+紅色通道|Red channel|レッドチャンネル|빨강 채널
+綠色通道|Green channel|グリーンチャンネル|초록 채널
+藍色通道|Blue channel|ブルーチャンネル|파랑 채널
+青|Cyan|シアン|시안
+洋紅|Magenta|マゼンタ|마젠타
+黃|Yellow|イエロー|옐로
+黑|Black|ブラック|블랙
+紅|Red|レッド|레드
+綠|Green|グリーン|그린
+藍|Blue|ブルー|블루
+灰|Gray|グレー|그레이
+{s} 青|{1} Cyan|{1} シアン|{1} 시안
+{s} 洋紅|{1} Magenta|{1} マゼンタ|{1} 마젠타
+{s} 黃|{1} Yellow|{1} イエロー|{1} 옐로
+{s} 黑|{1} Black|{1} ブラック|{1} 블랙
+{s} 紅|{1} Red|{1} レッド|{1} 레드
+{s} 綠|{1} Green|{1} グリーン|{1} 그린
+{s} 藍|{1} Blue|{1} ブルー|{1} 블루
+{s} 灰|{1} Gray|{1} グレー|{1} 그레이
+螢光粉|Fluorescent Pink|蛍光ピンク|형광 핑크
+朱紅|Vermilion|朱色|주홍
+鮮橙|Bright Orange|鮮やかなオレンジ|밝은 주황
+向日葵黃|Sunflower|ひまわり色|해바라기색
+藍綠|Teal|青緑|청록
+孔版藍|Riso Blue|リソブルー|리소 블루
+深藍|Navy|紺|남색
+紫羅蘭|Violet|バイオレット|바이올렛
+預設墨黑|Default black|標準の黒|기본 검정
+亮白紙|Bright white|白色度の高い紙|밝은 흰 종이
+暖白紙|Warm white|暖かい白|따뜻한 흰 종이
+象牙紙|Ivory|アイボリー|아이보리
+再生紙|Recycled|再生紙|재생지
+牛皮紙|Kraft|クラフト紙|크라프트지
+霧藍紙|Misty blue|くすんだ青|안개 파랑
+鼠尾草綠紙|Sage green|セージグリーン|세이지 그린
+粉彩紙|Pastel pink|パステルピンク|파스텔 핑크
+自訂紙色|Custom paper|カスタムの紙色|사용자 종이색
+## ink texture
+油墨質感|Ink Texture|インクの質感|잉크 질감
+質感預設|Texture Presets|質感プリセット|질감 사전 설정
+磨損|Worn|かすれ|마모
+濕墨|Wet|にじみ|젖은 잉크
+廉價|Cheap|安い印刷|저가 인쇄
+孔版|Stencil|孔版|공판
+舊海報|Poster|古ポスター|낡은 포스터
+日曬|Faded|日焼け|햇빛 바램
+缺墨|Dropout|インク抜け|잉크 빠짐
+墨色不均|Mottle|インクのムラ|잉크 얼룩
+邊緣暈染|Bleed|縁のにじみ|가장자리 번짐
+重影|Doubling|二重写り|이중 인쇄
+重影距離|Ghost Shift|ずれの距離|겹침 거리
+刮痕|Scratches|傷|긁힘
+更多質感|More|その他|더 보기
+拖墨|Slur|スラー|슬러
+污點|Hickeys|ヒッキー|히키
+起髒|Scumming|地汚れ|바탕 오염
+實地中空|Hollow Solids|ベタの中抜け|솔리드 속 빠짐
+邊緣缺墨|Edge Loss|縁の欠け|가장자리 결손
+布紋|Fabric|布目|천 무늬
+壓印|Impression|押し跡|눌림
+質感大小|Texture Size|質感の大きさ|질감 크기
+墨紋種子|Ink Seed|インクシード|잉크 시드
+質感套用另一版|Texture to Other Plate|もう一方の版に適用|다른 판에 질감 적용
+換墨紋|New Seed|別のムラ|새 얼룩
+隨機換一組墨紋位置|Move the ink marks at random|ムラの位置をランダムに変更|얼룩 위치를 무작위로 변경
+直向送紙|Vertical Press|縦送り|세로 급지
+重影與拖墨改往下|Doubling and slur run downward|二重写りとスラーを下向きに|이중 인쇄와 슬러를 아래로
+關閉|Off|オフ|꺼짐
+已啟用|On|オン|켜짐
+暈染向外最多 2 px|Bleed reaches 2 px at most|にじみは最大2 px|번짐은 최대 2 px
+清除質感|Clear|消去|지우기
+## effects
+整體|Overall|全体|전체
+色散|Dispersion|色収差|색수차
+玻璃|Glass|ガラス|유리
+扭曲|Warp|ゆがみ|왜곡
+光暈|Glow|グロー|글로우
+鏡頭|Lens|レンズ|렌즈
+光點|Light Dots|光の点|빛점
+疊影|Echo|重なり|겹침
+外框|Frame|フレーム|프레임
+錄影|VHS|ビデオ|비디오
+天線|Antenna|アンテナ|안테나
+監視|CCTV|監視|감시
+其他特效|More Effects|その他の効果|다른 효과
+其他特效 {n} 類|{1} More|他 {1} 種|다른 효과 {1}종
+只看使用中|In Use Only|使用中のみ|사용 중만
+特效大小|Effect Size|効果の大きさ|효과 크기
+特效種子|Effect Seed|効果シード|효과 시드
+畫面對比|Contrast|コントラスト|대비
+飽和度|Saturation|彩度|채도
+亮度|Brightness|明るさ|밝기
+亮度 Gamma ×100|Brightness, gamma ×100|明るさ ガンマ×100|밝기 감마 ×100
+通道|Channels|チャンネル|채널
+RGB 光色|RGB light|RGBの光|RGB 빛
+CMYK 墨色|CMYK ink|CMYKインク|CMYK 잉크
+偏移量|Shift|ずれ幅|이동량
+方向|Direction|方向|방향
+邊緣色散|Edge Fringe|縁の色収差|가장자리 색수차
+拖影長度|Smear Length|残像の長さ|잔상 길이
+殘影|Echo|残像|잔상
+保留主體|Keep Subject|被写体を残す|피사체 유지
+徑向色散|Radial Fringe|放射状の色収差|방사형 색수차
+折射分身|Facets|屈折の分身|굴절 분신
+彩虹光暈|Rainbow Halo|虹の光輪|무지개 후광
+中心 X|Center X|中心 X|중심 X
+中心 Y|Center Y|中心 Y|중심 Y
+玻璃種類|Glass Type|ガラスの種類|유리 종류
+條紋|Reeded|リブ|줄무늬
+方格|Blocks|格子|격자
+霧面|Frosted|すり|반투명
+折射強度|Refraction|屈折の強さ|굴절 강도
+紋路間距|Pattern Pitch|模様の間隔|무늬 간격
+玻璃反光|Highlights|ガラスの反射|유리 반사
+扭曲種類|Warp Type|ゆがみの種類|왜곡 종류
+波浪|Wave|波|물결
+漩渦|Twirl|渦|소용돌이
+液化|Liquify|ゆがみ|픽셀 유동화
+扭曲強度|Strength|ゆがみの強さ|왜곡 강도
+扭曲尺度|Scale|ゆがみの大きさ|왜곡 크기
+光暈強度|Glow Strength|グローの強さ|글로우 강도
+起始亮度|Threshold|開始する明るさ|시작 밝기
+光暈半徑|Glow Radius|グローの半径|글로우 반경
+霓虹輪廓|Neon Edges|ネオンの輪郭|네온 윤곽
+線條多寡|Line Amount|線の量|선의 양
+霓虹顏色|Neon Color|ネオンの色|네온 색
+招牌彩色|Sign colors|看板の色|간판 색
+原圖色彩|Image colors|元画像の色|원본 색
+畫法|Medium|画材|기법
+關|Off|オフ|끔
+蠟筆|Crayon|クレヨン|크레용
+鉛筆|Pencil|鉛筆|연필
+筆觸大小|Brush Size|筆の大きさ|붓 크기
+細節|Detail|細部|세부
+顏料厚薄|Paint Depth|絵具の厚み|물감 두께
+畫紙留白|Bare Edge|紙の余白|종이 여백
+筆色|Pencil Color|鉛筆の色|연필 색
+鉛筆灰|Graphite|黒鉛|흑연
+拼貼種類|Pieces|種類|조각 종류
+磁磚|Tiles|タイル|타일
+剪紙|Paper Cut|切り絵|종이 오리기
+撕紙|Torn Paper|ちぎり紙|찢은 종이
+編織|Woven|編み|엮기
+切條|Strips|短冊|띠
+針織|Knit|編み物|뜨개
+每片大小|Piece Size|1片の大きさ|조각 크기
+接縫粗細|Seam|継ぎ目|이음매
+錯位|Shift|ずれ|어긋남
+厚度與光影|Thickness|厚みと影|두께와 그림자
+漏光|Light Leak|光漏れ|빛샘
+漏光顏色|Leak Color|光漏れの色|빛샘 색
+橙黃|Orange|オレンジ|주황
+粉紫|Pink|ピンク紫|분홍 보라
+灰塵刮痕|Dust|ほこりと傷|먼지와 긁힘
+雨滴|Raindrops|雨粒|빗방울
+放射模糊|Zoom Blur|放射状ぼかし|방사형 흐림
+集中線|Focus Lines|集中線|집중선
+漸層模糊|Gradual Blur|段階ぼかし|점진 흐림
+模糊方向|Blur Direction|ぼかしの方向|흐림 방향
+色階效果|Tone Effect|階調の効果|톤 효과
+掌機|Pocket Console|携帯ゲーム機|휴대용 게임기
+迷幻色帶|Psychedelic|サイケ|사이키델릭
+混合|Mix|混合|혼합
+光點種類|Dot Type|点の種類|빛점 종류
+脈衝線|Pulse Lines|波形の線|펄스 선
+波線雙色|Two-tone Waves|2色の波線|2색 물결선
+燈點|Lamps|電球|전구
+碎點|Grit|粒子|입자
+斜紋|Slant|斜線|사선
+夜色|Night|夜|밤
+光瀑|Cascade|滝|폭포
+暗調方塊|Dark Blocks|暗いブロック|어두운 블록
+光的顏色|Light Color|光の色|빛의 색
+原配色|Original|元の配色|원래 색
+圖片色|Image|画像の色|이미지 색
+螢光|Fluorescent|蛍光|형광
+火紅|Fire|炎の赤|불꽃 빨강
+冰藍|Ice Blue|氷の青|얼음 파랑
+桃紅|Hot Pink|桃色|진분홍
+光點大小|Mark Size|点の大きさ|빛점 크기
+起伏與強度|Strength|起伏と強さ|기복과 강도
+邊框寬度|Frame Width|枠の幅|테두리 폭
+水平切片|Slices|横スライス|가로 조각
+切片高度|Slice Height|スライスの高さ|조각 높이
+區塊錯位|Block Shift|ブロックのずれ|블록 어긋남
+切片色散|Slice Fringe|スライスの色ずれ|조각 색수차
+色彩抹開|Color Bleed|色にじみ|색 번짐
+銳化光暈|Edge Halo|縁の光輪|가장자리 후광
+掃描線抖動|Line Jitter|走査線の揺れ|주사선 떨림
+追蹤噪聲帶|Tracking|トラッキング|트래킹 노이즈
+底部切換帶|Head Switch|下端の乱れ|하단 전환 띠
+掉幀斑點|Dropouts|ドロップアウト|드롭아웃
+雪花|Snow|砂嵐|지지직 노이즈
+垂直滾動|Vertical Roll|縦流れ|세로 흐름
+滾動橫條|Hum Bar|横帯の流れ|가로 띠 흐름
+低解析|Low Resolution|低解像度|저해상도
+隔行錯位|Interlace|インターレース|인터레이스
+時間戳底框|Stamp Area|日時の枠|시간 표시 틀
+掃描線|Scanlines|走査線|주사선
+掃描線間距|Line Pitch|走査線の間隔|주사선 간격
+螢光罩形狀|Mask Shape|マスクの形|마스크 모양
+直條|Stripes|縦縞|세로줄
+長孔|Slots|スロット|슬롯
+螢光罩強度|Mask Strength|マスクの強さ|마스크 강도
+螢光罩間距|Mask Pitch|マスクの間隔|마스크 간격
+螢光暈開|Phosphor Glow|蛍光のにじみ|형광 번짐
+螢光衰減|Phosphor Decay|蛍光の減衰|형광 감쇠
+螢幕弧度|Curvature|画面の湾曲|화면 곡률
+暗角|Vignette|周辺減光|비네팅
+螢光色|Phosphor|蛍光体の色|형광체 색
+彩色|Color|カラー|컬러
+綠光|Green|緑|녹색
+琥珀|Amber|琥珀|호박색
+藍白|Blue-white|青白|청백
+餘暉|Afterglow|残光|잔광
+紅藍會聚偏移|Convergence|コンバーゼンス|컨버전스
+碳粉斑|Toner Specks|トナー汚れ|토너 얼룩
+掃描條紋|Streaks|スキャンの筋|스캔 줄무늬
+濃淡橫帶|Banding|濃淡の帯|농담 띠
+邊緣黑邊|Black Edge|黒い縁|검은 테두리
+走紙抖動|Page Slip|紙送りのずれ|급지 흔들림
+掃描雜訊|Sensor Noise|スキャンノイズ|스캔 노이즈
+字元|Characters|文字の種類|문자 종류
+點字|Braille|点字|점자
+方塊字|Blocks|ブロック|블록
+自訂文字|Your Text|自由な文字|사용자 문자
+填字方式|Fill|埋め方|채우기 방식
+循環填滿|Repeat|繰り返す|반복 채우기
+依亮度選字|By Brightness|明るさで選ぶ|밝기로 선택
+字元高度|Character Size|文字の高さ|문자 높이
+欄寬|Column Width|列の幅|열 너비
+欄寬（字高的 %）|Column width, % of the height|列の幅(文字の高さに対する %)|열 너비(문자 높이의 %)
+筆畫粗細|Stroke|線の太さ|획 굵기
+字元階梯|Ramp|文字の段階|문자 단계
+全部 95 字|All 95|全95字|전체 95자
+十階|10 Steps|10段階|10단계
+數字|Digits|数字|숫자
+符號|Symbols|記号|기호
+貼合輪廓|Follow Edges|輪郭に沿う|윤곽 따라가기
+底色|Ground|下地|바탕
+深底亮字|Light on Dark|暗い地に明るい字|어두운 바탕
+紙底墨字|Ink on Paper|紙にインク|종이에 잉크
+誤差擴散|Error Diffusion|誤差拡散|오차 확산
+字元色彩|Letter Color|文字の色|문자 색
+單色|Single|単色|단색
+16 色|16 Colors|16色|16색
+雨的字元|Rain Letters|雨の文字|비의 문자
+片假名|Katakana|カタカナ|가타카나
+二進位|Binary|2進数|이진수
+雨絲明暗|Rain|雨の明暗|빗줄기 명암
+換一種|New Seed|別の配置|다른 배치
+特效換一種|New effect seed|効果の配置を変える|효과 배치 바꾸기
+清除特效|Clear Effects|効果を消去|효과 지우기
+特效先改畫面，再照目前的網版製版。|Effects change the picture first; the current screen is then made from it.|効果で画像を変えてから、現在のスクリーンで製版します。|효과가 이미지를 먼저 바꾼 뒤 현재 스크린으로 제판합니다.
+這些字都還沒有字形，先排 PRINT LAB：{s}|None of these characters can be drawn yet, so PRINT LAB is used: {1}|使える字形がないため PRINT LAB で代用: {1}|지원하지 않는 글자라 PRINT LAB으로 대신합니다: {1}
+這些字還沒有字形，會略過：{s}|These characters cannot be drawn yet and are skipped: {1}|未対応の文字は省きます: {1}|지원하지 않는 글자는 건너뜁니다: {1}
+## paper
+紙張與舊紙|Paper and Old Paper|用紙と古紙|용지와 낡은 종이
+紙張範圍|Paper Area|用紙の範囲|용지 범위
+整張畫布|Whole Canvas|カンバス全体|캔버스 전체
+圖層邊界|Layer Bounds|レイヤーの範囲|레이어 경계
+純色|Plain|無地|단색
+非塗佈|Uncoated|非塗工紙|비도공지
+新聞紙|Newsprint|新聞用紙|신문 용지
+冷壓水彩|Cold Press|水彩紙 中目|중목 수채
+霧面模造|Woodfree|上質紙|모조지
+象牙卡紙|Ivory Board|アイボリー|아이보리지
+手工紙|Handmade|手すき紙|수제지
+細紋素描|Sketch|スケッチ紙|스케치지
+圖畫紙|Drawing|画用紙|도화지
+熱壓水彩|Hot Press|水彩紙 細目|세목 수채
+粗紋水彩|Rough|水彩紙 荒目|황목 수채
+蜂巢粉彩|Pastel|パステル紙|파스텔지
+瓦楞紙|Corrugated|段ボール|골판지
+牛皮紙板|Kraft Board|クラフト板紙|크라프트 보드
+磨舊紙箱|Worn Box|古い箱|낡은 상자
+帆布|Canvas|キャンバス|캔버스천
+非塗佈印刷紙|Uncoated printing paper|非塗工印刷用紙|비도공 인쇄용지
+冷壓水彩紙|Cold press watercolor paper|水彩紙 中目|중목 수채화지
+霧面模造紙|Matte woodfree paper|つや消し上質紙|무광 모조지
+細紋素描紙|Fine sketch paper|細目スケッチ紙|고운 스케치지
+學用圖畫紙|School drawing paper|学校用画用紙|학생용 도화지
+熱壓水彩紙|Hot press watercolor paper|水彩紙 細目|세목 수채화지
+粗紋水彩紙|Rough watercolor paper|水彩紙 荒目|황목 수채화지
+蜂巢紋粉彩紙|Honeycomb pastel paper|ハニカム目パステル紙|벌집무늬 파스텔지
+裸露瓦楞紙|Exposed corrugated board|むき出しの段ボール|드러난 골판지
+紙紋強度|Texture|紙目の強さ|종이결 강도
+紙紋尺寸|Scale|紙目の大きさ|종이결 크기
+收合|Close|閉じる|닫기
+透明底|Transparent|透明|투명 배경
+恢復紙張|Restore Paper|用紙を戻す|용지 복원
+選擇紙材與紙色|Choose paper and paper color|用紙と紙色を選ぶ|용지와 종이색 선택
+紙張色碼|Paper color code|用紙のカラーコード|용지 색상 코드
+隨機舊紙|Random Old Paper|ランダム古紙|랜덤 낡은 종이
+摺痕|Fold|折り目|접힌 자국
+摺法|Fold layout|折り方|접는 방식
+十字|Cross|十字|십자
+十字摺|Fold in four|十字折り|십자 접기
+直摺|Vertical|縦折り|세로
+橫摺|Horizontal|横折り|가로
+三摺|Thirds|三つ折り|3단
+揉皺|Crumpled|しわ|구김
+摺線偏移|Fold Shift|折り位置|접는 위치
+撕邊|Torn Edge|破れた縁|찢긴 가장자리
+日曬褪色|Sun Fade|日焼け|햇빛 바램
+水漬|Water Stain|水染み|물 얼룩
+更多舊紙|More|その他|더 보기
+圖釘孔|Pin Holes|画びょう穴|압정 구멍
+活頁孔|Punch Holes|とじ穴|펀치 구멍
+摺角|Dog Ear|角折れ|접힌 귀퉁이
+膠帶撕痕|Tape Marks|テープ跡|테이프 자국
+樣張標記|Proof Marks|校正マーク|교정 표시
+指紋|Thumbprint|指紋|지문
+本次已套用|applied|適用済み|적용됨
+僅試印|proof only|プレビューのみ|미리보기만
+合併輸出|merged on output|統合して出力|병합 출력
+紙色與紙紋分層|paper color and texture on separate layers|紙色と紙目を別レイヤーに|종이색과 종이결 분리
+獨立紙色層|separate paper layer|紙色を別レイヤーに|종이색 별도 레이어
+透明輸出|Transparent output|透明で出力|투명 출력
+白底預覽|shown on white|プレビューは白地|흰 바탕 미리보기
+新增墨版只加墨。請另按「套用紙張」。|Adding an ink adds ink only. Press Apply Paper for the paper.|インク追加ではインクだけが増えます。用紙は「用紙を適用」で。|잉크 추가는 잉크만 더합니다. 용지는 ‘용지 적용’을 누르세요.
+套用純色會將原有紙紋調至 0%。|Applying Plain sets the paper texture to 0%.|無地を適用すると紙目は0%になります。|단색을 적용하면 종이결이 0%가 됩니다.
+選紙材或紙色即可恢復紙張。|Pick a paper or a paper color to bring the paper back.|用紙か紙色を選ぶと用紙が戻ります。|용지나 종이색을 고르면 용지가 돌아옵니다.
+按「套用」時一起輸出。|Written together when you press Apply.|「適用」で一緒に出力されます。|‘적용’을 누르면 함께 출력됩니다.
+保留所選紙色|keeps the chosen paper color|選んだ紙色のまま|선택한 종이색 유지
+## random and saved
+隨機設定|Random Options|ランダム設定|랜덤 설정
+隨機強度|Strength|強さ|강도
+隨機網版的強度|How far Random goes|ランダムの強さ|랜덤의 강도
+微調|Subtle|控えめ|약하게
+標準|Normal|標準|보통
+探索|Wild|大胆|과감하게
+含舊紙|Old Paper Too|古紙も含む|낡은 종이도
+探索時含舊紙|Include old paper when wild|大胆のとき古紙も含める|과감하게일 때 낡은 종이 포함
+相似變化|Similar|似た変化|비슷한 변형
+從基準產生相似變化|Make similar looks from the base|基準から似た変化を作る|기준에서 비슷한 변형 만들기
+相似|Similar|類似|유사
+設為基準|Set Base|基準にする|기준 설정
+換成基準|New Base|基準を変更|기준 변경
+回基準|To Base|基準へ|기준으로
+回到基準|Back to base|基準に戻る|기준으로 돌아가기
+解除|Clear|解除|해제
+解除基準|Clear base|基準を解除|기준 해제
+按「設為基準」或直接按「相似」，從目前的效果產生相似變化。|Press Set Base, or just Similar, to make similar looks from this one.|「基準にする」または「類似」を押すと、今の効果から似た変化を作ります。|‘기준 설정’이나 ‘유사’를 누르면 지금 효과에서 비슷한 변형을 만듭니다.
+基準是{t}，切回同一種製版方式即可使用。|The base is {1}. Go back to that kind of screen to use it.|基準は{1}です。同じ製版方式に戻すと使えます。|기준은 {1}입니다. 같은 제판 방식으로 돌아가면 쓸 수 있습니다.
+基準：{t}|Base: {1}|基準: {1}|기준: {1}
+☆ 收藏|☆ Save|☆ 保存|☆ 저장
+收藏名稱|Name|名前|이름
+收藏目前效果|Save the current look|今の効果を保存|현재 효과 저장
+載入收藏 {n}|Load saved look {1}|保存した効果 {1} を読み込む|보관한 효과 {1} 불러오기
+刪除收藏 {n}|Delete saved look {1}|保存した効果 {1} を削除|보관한 효과 {1} 삭제
+設定槽|Slots|スロット|슬롯
+設定 {n}|Slot {1}|スロット {1}|슬롯 {1}
+儲存|Save|保存|저장
+儲存設定|Save to slot|スロットに保存|슬롯에 저장
+套用|Apply|適用|적용
+套用儲存|Load slot|スロットを読込|슬롯 불러오기
+風格檔|Style File|スタイルファイル|스타일 파일
+匯出目前風格|Export|書き出し|내보내기
+匯入風格檔|Import|読み込み|가져오기
+## output
+輸出|Output|出力|출력
+輸出模式|Output mode|出力モード|출력 모드
+四色輸出模式|CMYK output mode|CMYKの出力モード|CMYK 출력 모드
+漸層輸出模式|Gradient output mode|グラデーションの出力モード|그라디언트 출력 모드
+四色可編輯群組|Editable CMYK|編集可能なCMYK|편집 가능한 CMYK
+三色可編輯群組|Editable Stops|編集可能な3色|편집 가능한 3색
+快速套用|Quick Apply|クイック適用|빠른 적용
+可編輯群組|Editable Group|編集可能なグループ|편집 가능한 그룹
+獨立墨版|Independent Ink|独立したインク版|독립 잉크
+遮色片墨版|Masked Ink|マスク付きインク版|마스크 잉크
+套用紙張|Apply Paper|用紙を適用|용지 적용
+建立四色群組|Apply as CMYK Group|CMYKグループを作成|CMYK 그룹 만들기
+建立三色群組|Apply as 3-Stop Group|3色グループを作成|3색 그룹 만들기
+新增兩版|Add 2 Inks|2版を追加|잉크 2판 추가
+新增墨版|Add Ink|インク版を追加|잉크판 추가
+Reset|Reset|リセット|초기화
+Reset {s} 版|Reset {1}|{1}版リセット|{1}판 초기화
+CMYK · RGB 疊印模擬|CMYK, simulated|CMYK(RGBで再現)|CMYK(RGB 시뮬레이션)
+本次雙色疊印|Two inks|2色刷り|2색 겹쳐찍기
+本次墨版 · 透明像素|This ink, transparent|今回のインク版(透明)|이번 잉크(투명)
+本次墨版 · 遮色片|This ink, masked|今回のインク版(マスク)|이번 잉크(마스크)
+原圖 · 彩色|Original, color|元画像(カラー)|원본(컬러)
+原圖 · 灰階|Original, gray|元画像(グレー)|원본(회색조)
+更新中…|Updating…|更新中…|업데이트 중…
+全景更新中…|Updating full view…|全体を更新中…|전체 업데이트 중…
+未更新|Not updated|未更新|업데이트 안 됨
+讀取中…|Reading…|読み込み中…|읽는 중…
+合併讀取|merged copy|統合して読込|병합해 읽음
+依圖層透明度填色。建議使用去背素材。|Fills by the layer's transparency. Works best with a cut-out.|レイヤーの透明度で塗ります。切り抜き素材がおすすめです。|레이어 투명도대로 칠합니다. 배경을 지운 소재를 권합니다.
+圖層完全不透明，將輸出滿版色塊。|The layer is fully opaque, so this gives a solid block.|レイヤーが完全に不透明なので、全面ベタになります。|레이어가 완전히 불투명해 전면 솔리드가 됩니다.
+保留透明度，忽略明暗與網點設定。|Keeps transparency and ignores tone and dot settings.|透明度を保ち、明暗と網点の設定は無視します。|투명도를 유지하고 명암과 망점 설정은 무시합니다.
+⚠ 角度相近，可能撞網：{s}|⚠ Close angles, risk of moiré: {1}|⚠ 角度が近くモアレの恐れ: {1}|⚠ 각도가 가까워 무아레 우려: {1}
+## counts and joined text
+{t} {n} 款|{1} ({2})|{1} {2}種|{1} {2}종
+符合 {n} 款|{1} match|{1}件が一致|{1}개 일치
+沒有符合的風格，換個字或按「清除」|No style matches. Try another word or press Clear.|一致するスタイルがありません。別の語にするか「消去」を。|맞는 스타일이 없습니다. 다른 말로 찾거나 ‘지우기’를 누르세요.
+目前套用「{t}」在「{t}」|Now using “{1}” in {2}|使用中の「{1}」は「{2}」にあります|지금 쓰는 ‘{1}’은 ‘{2}’에 있습니다
+第 {n} / {n} 款：{t}（已手調）|{1} of {2}: {3} (edited)|{1} / {2}: {3}(調整済み)|{1} / {2}: {3}(직접 조정)
+第 {n} / {n} 款：{t} · 網點放大 {n} 倍|{1} of {2}: {3}, dots {4}×|{1} / {2}: {3} · 網点 {4}倍|{1} / {2}: {3} · 망점 {4}배
+第 {n} / {n} 款：{t}|{1} of {2}: {3}|{1} / {2}: {3}|{1} / {2}: {3}
+第 {n} / {n} 款：「{t}」|{1} of {2}: “{3}”|{1} / {2}: 「{3}」|{1} / {2}: ‘{3}’
+鎖定 {n}|Lock {1}|ロック {1}|잠금 {1}
+雙色|Two Color|2色|2색
+四色|CMYK|4色|4색
+漸層|Gradient|グラデーション|그라디언트
+{t} 手調|{1} edited|{1} 調整|{1} 조정
+我的風格|My Style|マイスタイル|내 스타일
+## status messages
+讀取按鈕已連接|Ready|準備完了|준비됨
+可以讀取圖層|Ready to read a layer|レイヤーを読み込めます|레이어를 읽을 수 있습니다
+就緒|Ready|準備完了|준비됨
+已收到點擊|Click received|クリックを受け付けました|클릭을 받았습니다
+已讀取，準備預覽|Read, preparing the preview|読み込み完了、プレビューを準備中|읽기 완료, 미리보기 준비 중
+正在運算預覽|Rendering the preview|プレビューを計算中|미리보기 계산 중
+正在編碼預覽|Encoding the preview|プレビューを変換中|미리보기 변환 중
+正在顯示預覽|Showing the preview|プレビューを表示中|미리보기 표시 중
+預覽完成|Preview ready|プレビュー完了|미리보기 완료
+預覽完成（局部 {n} 秒，全景 {n} 秒）|Preview ready (detail {1} s, full {2} s)|プレビュー完了(部分 {1}秒、全体 {2}秒)|미리보기 완료(부분 {1}초, 전체 {2}초)
+正在套用紙張…|Applying the paper…|用紙を適用中…|용지 적용 중…
+正在運算透明墨版…|Rendering the transparent ink…|透明なインク版を計算中…|투명 잉크판 계산 중…
+正在運算墨版遮色片…|Rendering the ink mask…|インク版のマスクを計算中…|잉크판 마스크 계산 중…
+正在運算…|Rendering at full size…|原寸で計算中…|원본 크기로 계산 중…
+{t}。同層可繼續，換層請按 Read。|{1}. Carry on with this layer, or press Read Layer for another.|{1}。同じレイヤーはそのまま続行、別のレイヤーは「レイヤー読込」を。|{1}. 같은 레이어는 계속할 수 있고, 다른 레이어는 ‘레이어 읽기’를 누르세요.
+已新增{t}，位於來源正上方|Added: {1}, just above the source|{1}を元レイヤーのすぐ上に追加しました|{1}을(를) 원본 바로 위에 추가했습니다
+已新增{t}，試紙請另按「套用紙張」|Added: {1}. Press Apply Paper for the paper|{1}を追加しました。用紙は「用紙を適用」で|{1}을(를) 추가했습니다. 용지는 ‘용지 적용’을 누르세요
+已新增{t}|Added: {1}|{1}を追加しました|{1}을(를) 추가했습니다
+已套用紙張 {s} · {t} · Paper + Paper Texture|Paper applied: {1}, {2}, on Paper + Paper Texture|用紙を適用しました: {1} · {2} · Paper + Paper Texture|용지를 적용했습니다: {1} · {2} · Paper + Paper Texture
+已套用紙張 {s} · Paper|Paper applied: {1}, on Paper|用紙を適用しました: {1} · Paper|용지를 적용했습니다: {1} · Paper
+雙色效果圖層|two-color effect layer|2色の効果レイヤー|2색 효과 레이어
+雙色可編輯群組|two-color editable group|2色の編集可能なグループ|2색 편집 가능한 그룹
+雙色獨立墨版（透明像素）|two independent inks (transparent pixels)|2色の独立したインク版(透明ピクセル)|2색 독립 잉크(투명 픽셀)
+雙色遮色片墨版|two masked inks|2色のマスク付きインク版|2색 마스크 잉크
+獨立墨版（透明像素）|independent ink (transparent pixels)|独立したインク版(透明ピクセル)|독립 잉크(투명 픽셀)
+效果圖層|effect layer|効果レイヤー|효과 레이어
+請重新讀取來源|Read the source again|元のレイヤーを読み込み直してください|원본을 다시 읽어 주세요
+請改選原始像素圖層並重新讀取。|Select the original pixel layer and read it again.|元のピクセルレイヤーを選んで読み込み直してください。|원본 픽셀 레이어를 선택해 다시 읽어 주세요.
+讀取失敗|Reading failed|読み込みに失敗しました|읽기 실패
+讀取失敗 / Read failed|Reading failed|読み込みに失敗しました|읽기 실패
+{t}。不喜歡可按 ↶ Undo|{1}. Press ↶ to undo|{1}。元に戻すには ↶|{1}. 되돌리려면 ↶
+特效換一種排列|Effects rearranged|効果の配置を変えました|효과 배치를 바꿨습니다
+已清除特效|Effects cleared|効果を消去しました|효과를 지웠습니다
+已反轉色標|Stops reversed|分岐点を反転しました|정지점을 반전했습니다
+已自動設定色階|Levels set automatically|レベルを自動設定しました|레벨을 자동으로 설정했습니다
+Auto Levels {s} / 已自動設定色階|Levels set automatically: {1}|レベルを自動設定しました: {1}|레벨을 자동으로 설정했습니다: {1}
+網角已錯開|Screen angles spread|網角をずらしました|망각도를 벌렸습니다
+已交換上下層|Plates swapped|版を入れ替えました|판을 바꿨습니다
+已套用到全部版|Applied to all plates|すべての版に適用しました|모든 판에 적용했습니다
+色調已套用到全部版|Tone applied to all plates|階調をすべての版に適用しました|톤을 모든 판에 적용했습니다
+質感已套用到另一版|Texture applied to the other plate|質感をもう一方の版に適用しました|질감을 다른 판에 적용했습니다
+請使用 #RRGGBB 格式|Use the form #RRGGBB|#RRGGBB の形式で入力してください|#RRGGBB 형식으로 입력하세요
+無法載入{t}。請確認 assets/paper 完整或改選純色。|Could not load {1}. Check that assets/paper is complete, or choose Plain.|{1}を読み込めません。assets/paper を確認するか、無地を選んでください。|{1}을(를) 불러올 수 없습니다. assets/paper를 확인하거나 단색을 고르세요.
+已儲存設定 {n}|Saved to slot {1}|スロット {1} に保存しました|슬롯 {1}에 저장했습니다
+Look {n} saved / 已儲存{t}設定 {n}|Saved to slot {1}: {2}|スロット {1} に保存しました: {2}|슬롯 {1}에 저장했습니다: {2}
+尚未儲存|Nothing saved here yet|まだ保存されていません|아직 저장한 것이 없습니다
+已套用儲存設定 {n}|Loaded slot {1}|スロット {1} を読み込みました|슬롯 {1}을 불러왔습니다
+已復原，回到{t}製版（還可復原 {n} 步）|Undone, back to {1} ({2} more)|取り消して{1}に戻りました(あと{2}回)|실행 취소, {1}(으)로 돌아감({2}단계 더 가능)
+已復原，回到{t}製版|Undone, back to {1}|取り消して{1}に戻りました|실행 취소, {1}(으)로 돌아감
+已復原（還可復原 {n} 步）|Undone ({1} more)|取り消しました(あと{1}回)|실행 취소({1}단계 더 가능)
+已復原|Undone|取り消しました|실행 취소했습니다
+已重做（還可重做 {n} 步）|Redone ({1} more)|やり直しました(あと{1}回)|다시 실행({1}단계 더 가능)
+已重做|Redone|やり直しました|다시 실행했습니다
+隨機{t}（保留網版）：{t}|Random {1}, screen kept: {2}|ランダム {1}(スクリーン維持): {2}|랜덤 {1}(스크린 유지): {2}
+隨機{t}：{t}|Random {1}: {2}|ランダム {1}: {2}|랜덤 {1}: {2}
+外觀|look|外観|룩
+色階 連續|continuous|連続階調|연속 단계
+色階 {n}|{1} levels|{1}段階|{1}단계
+黑版 {n}|black {1}|墨版 {1}|먹판 {1}
+實色|Solid|ベタ|솔리드
+所有項目都已保留，沒有可以隨機的設定|Everything is locked, so there is nothing to draw|すべてロック中のため、変えられる設定がありません|모두 잠겨 있어 바꿀 설정이 없습니다
+所有項目都已保留，沒有可以變化的設定|Everything is locked, so there is nothing to vary|すべてロック中のため、変化させる設定がありません|모두 잠겨 있어 변형할 설정이 없습니다
+這次抽到的設定和目前相同，請再按一次|The draw matched the current settings; press again|今と同じ設定になりました。もう一度押してください|지금과 같은 설정이 나왔습니다. 다시 눌러 주세요
+已設為基準。按「相似」產生相似變化|Base set. Press Similar for similar looks|基準にしました。「類似」で似た変化を作れます|기준으로 설정했습니다. ‘유사’를 눌러 비슷한 변형을 만드세요
+基準是{t}，切回同一種製版方式再按「相似」|The base is {1}. Go back to that kind of screen, then press Similar|基準は{1}です。同じ製版方式に戻して「類似」を押してください|기준은 {1}입니다. 같은 제판 방식으로 돌아가 ‘유사’를 누르세요
+基準是{t}，請切回同一種製版方式|The base is {1}. Go back to that kind of screen first|基準は{1}です。同じ製版方式に戻してください|기준은 {1}입니다. 같은 제판 방식으로 돌아가세요
+相似變化：{t}。按「回基準」可回到原本的效果|Similar look: {1}. Press To Base to go back|似た変化: {1}。「基準へ」で元に戻せます|비슷한 변형: {1}. ‘기준으로’를 누르면 원래대로 돌아갑니다
+已回到基準效果|Back to the base look|基準の効果に戻りました|기준 효과로 돌아왔습니다
+已解除基準|Base cleared|基準を解除しました|기준을 해제했습니다
+配色已保留，先取消「保留配色」|Color is locked; unlock it first|配色はロック中です。先に解除してください|색상이 잠겨 있습니다. 먼저 해제하세요
+色調「{t}」第 {n} 組：{t} · 紙 {s}。再按一次換另一組|“{1}”, set {2}: {3}, paper {4}. Press again for another|「{1}」{2}組目: {3} · 紙 {4}。もう一度押すと別の組|‘{1}’ {2}번째 조합: {3} · 종이 {4}. 다시 누르면 다른 조합
+色調「{t}」第 {n} 組：{t}。再按一次換另一組|“{1}”, set {2}: {3}. Press again for another|「{1}」{2}組目: {3}。もう一度押すと別の組|‘{1}’ {2}번째 조합: {3}. 다시 누르면 다른 조합
+四色墨不變|CMYK inks unchanged|CMYKのインクはそのまま|CMYK 잉크는 그대로
+收藏已滿 {n} 個，先按 ✕ 刪除一個|All {1} places are full; press ✕ to delete one|保存は{1}件までです。✕ で1件削除してください|보관함 {1}개가 가득 찼습니다. ✕로 하나를 지우세요
+已收藏「{s}」|Saved “{1}”|「{1}」を保存しました|‘{1}’을(를) 저장했습니다
+已載入收藏「{s}」|Loaded “{1}”|「{1}」を読み込みました|‘{1}’을(를) 불러왔습니다
+已刪除收藏「{s}」|Deleted “{1}”|「{1}」を削除しました|‘{1}’을(를) 삭제했습니다
+無法切換到這個收藏的製版方式|Could not switch to the kind of screen this was saved with|保存時の製版方式に切り替えられません|저장된 제판 방식으로 바꿀 수 없습니다
+已套用配方「{t}」，紙材可在「調整」的「紙張」更換，每項設定都能再單獨調整|“{1}” applied. Change the paper under Adjust, Paper; every setting can still be edited|「{1}」を適用しました。用紙は「調整」の「用紙」で変更でき、各設定も調整できます|‘{1}’을(를) 적용했습니다. 용지는 ‘조정’의 ‘용지’에서 바꾸고, 모든 설정을 따로 조정할 수 있습니다
+隨機風格：「{t}」，每項設定都能再調整|Random style: “{1}”. Every setting can still be edited|ランダム: 「{1}」。各設定も調整できます|랜덤 스타일: ‘{1}’. 모든 설정을 더 조정할 수 있습니다
+風格變化：「{t}」，每項設定都能再調整|Variation of “{1}”. Every setting can still be edited|「{1}」の変化です。各設定も調整できます|‘{1}’의 변형입니다. 모든 설정을 더 조정할 수 있습니다
+已匯入風格「{t}」，每項設定都能再調整|Imported “{1}”. Every setting can still be edited|「{1}」を読み込みました。各設定も調整できます|‘{1}’을(를) 가져왔습니다. 모든 설정을 더 조정할 수 있습니다
+先按「隨機風格」或選一個風格，再按變化|Pick a style or press Random Style first, then Vary|先に「ランダム」を押すかスタイルを選んでから「変化」を|먼저 ‘랜덤 스타일’을 누르거나 스타일을 고른 뒤 ‘변형’을 누르세요
+風格、預設與隨機的網點會配合讀取的圖片|Dots of styles, presets and Random now fit the picture|スタイル・プリセット・ランダムの網点を画像に合わせます|스타일, 사전 설정, 랜덤의 망점을 이미지에 맞춥니다
+改用固定數值，不隨圖片調整|Fixed values, not fitted to the picture|固定値を使い、画像には合わせません|이미지에 맞추지 않고 고정값을 씁니다
+沒有選擇位置，沒有匯出|No place chosen, nothing exported|保存先が選ばれなかったため書き出していません|위치를 고르지 않아 내보내지 않았습니다
+已匯出風格「{t}」|Exported “{1}”|「{1}」を書き出しました|‘{1}’을(를) 내보냈습니다
+匯出失敗：{s}|Export failed: {1}|書き出しに失敗しました: {1}|내보내기 실패: {1}
+沒有選擇檔案，設定沒有改變|No file chosen, nothing changed|ファイルが選ばれなかったため変更していません|파일을 고르지 않아 바뀐 것이 없습니다
+檔案打不開：{s}|The file could not be opened: {1}|ファイルを開けません: {1}|파일을 열 수 없습니다: {1}
+## style file errors
+風格檔讀不進來：{t}設定沒有改變。|The style file could not be read. {1} Nothing changed.|スタイルファイルを読み込めません。{1} 設定は変わっていません。|스타일 파일을 읽을 수 없습니다. {1} 설정은 바뀌지 않았습니다.
+風格檔讀不進來：{t}|The style file could not be read. {1}|スタイルファイルを読み込めません。{1}|스타일 파일을 읽을 수 없습니다. {1}
+檔案是空的。|The file is empty.|ファイルが空です。|파일이 비어 있습니다.
+檔案太大，不像是單一風格。|The file is too large for a single style.|1つのスタイルにしては大きすぎます。|스타일 하나로 보기에는 파일이 너무 큽니다.
+不是正確的 JSON，可能沒有存完整。|It is not valid JSON and may be incomplete.|正しいJSONではありません。保存が不完全な可能性があります。|올바른 JSON이 아닙니다. 저장이 덜 된 것일 수 있습니다.
+這不是 PRINT LAB 匯出的風格檔。|It was not exported by PRINT LAB.|PRINT LAB が書き出したファイルではありません。|PRINT LAB에서 내보낸 파일이 아닙니다.
+缺少格式版本 version。|The format version is missing.|形式のバージョン version がありません。|형식 버전 version이 없습니다.
+格式版本是 {n}，這一版 PRINT LAB 只認得到 {n}。請先更新外掛。|Its format version is {1}; this PRINT LAB reads up to {2}. Update the plug-in first.|形式のバージョンは{1}ですが、このPRINT LABは{2}までです。プラグインを更新してください。|형식 버전이 {1}인데 이 PRINT LAB은 {2}까지 읽습니다. 플러그인을 업데이트하세요.
+製版方式 mode「{s}」不認得，應該是 {s}。|Unknown mode “{1}”; it should be one of {2}.|mode「{1}」は不明です。{2} のいずれかです。|알 수 없는 mode ‘{1}’입니다. {2} 중 하나여야 합니다.
+state 應該是一組設定。|state should be a set of settings.|state は設定の組である必要があります。|state는 설정 묶음이어야 합니다.
+雙色的 state 要有兩個墨版。|A two-color state needs two plates.|2色の state には2版が必要です。|2색 state에는 판이 두 개 있어야 합니다.
+四色的 state.inks 要有四個墨版。|A CMYK state.inks needs four plates.|CMYKの state.inks には4版が必要です。|CMYK state.inks에는 판이 네 개 있어야 합니다.
+漸層的 state.colors 要有三個顏色。|A gradient state.colors needs three colors.|グラデーションの state.colors には3色が必要です。|그라디언트 state.colors에는 색이 세 개 있어야 합니다.
+缺少名稱 name。|The name is missing.|名前 name がありません。|이름 name이 없습니다.
+放大倍率 zoom 應該是 0.05 到 20 的數字。|zoom should be a number from 0.05 to 20.|zoom は0.05から20の数値です。|zoom은 0.05에서 20 사이의 숫자여야 합니다.
+{s} 應該是一組設定。|{1} should be a set of settings.|{1} は設定の組である必要があります。|{1}은(는) 설정 묶음이어야 합니다.
+{s} 是不認得的設定。|{1} is not a known setting.|{1} は不明な設定です。|{1}은(는) 알 수 없는 설정입니다.
+{s} 的值 {s} 型別不對。|{1} has a value of the wrong type: {2}.|{1} の値 {2} は型が違います。|{1}의 값 {2}은(는) 형식이 다릅니다.
+{s} 的值 {s} 超出範圍。|{1} is out of range: {2}.|{1} の値 {2} は範囲外です。|{1}의 값 {2}이(가) 범위를 벗어났습니다.
+四色預設 state.base「{s}」不認得。|Unknown CMYK preset state.base “{1}”.|CMYKプリセット state.base「{1}」は不明です。|알 수 없는 CMYK 사전 설정 state.base ‘{1}’입니다.
+黑版生成 state.black 的值 {s} 應該是 0 到 100。|state.black is {1}; it should be 0 to 100.|state.black の値 {1} は0から100です。|state.black의 값 {1}은(는) 0에서 100이어야 합니다.
+這一版沒有特效功能。|This version has no effects.|このバージョンには効果がありません。|이 버전에는 효과 기능이 없습니다.
+紙色 paper.hex 的值 {s} 不是 #RRGGBB。|paper.hex is {1}, not #RRGGBB.|paper.hex の値 {1} は #RRGGBB ではありません。|paper.hex의 값 {1}은(는) #RRGGBB가 아닙니다.
+這一版沒有紙材「{s}」。|This version has no paper “{1}”.|このバージョンに用紙「{1}」はありません。|이 버전에는 용지 ‘{1}’이(가) 없습니다.
+紙張 {s} 的值 {s} 應該是 {n} 到 {n}。|{1} is {2}; it should be {3} to {4}.|{1} の値 {2} は{3}から{4}です。|{1}의 값 {2}은(는) {3}에서 {4}이어야 합니다.
+特效 {s} 應該是一組設定。|{1} should be a set of settings.|{1} は設定の組である必要があります。|{1}은(는) 설정 묶음이어야 합니다.
+紙張 paper 應該是一組設定。|paper should be a set of settings.|paper は設定の組である必要があります。|paper는 설정 묶음이어야 합니다.
+特效 fx.{s} 是不認得的設定。|fx.{1} is not a known setting.|fx.{1} は不明な設定です。|fx.{1}은(는) 알 수 없는 설정입니다.
+特效 fx.{s} 的值 {s} 型別不對。|fx.{1} has a value of the wrong type: {2}.|fx.{1} の値 {2} は型が違います。|fx.{1}의 값 {2}은(는) 형식이 다릅니다.
+特效 fx.{s} 的值 {s} 超出範圍。|fx.{1} is out of range: {2}.|fx.{1} の値 {2} は範囲外です。|fx.{1}의 값 {2}이(가) 범위를 벗어났습니다.
+特效 fx 應該是一組設定。|fx should be a set of settings.|fx は設定の組である必要があります。|fx는 설정 묶음이어야 합니다.
+## reading errors
+只能讀取 RGB 文件，這份是{t}。請先另存副本，再到「影像 > 模式」改成「RGB 色彩」/ Alpha 僅支援 RGB / mode={s}|Only RGB documents can be read; this one is {1}. Save a copy, then choose Image > Mode > RGB Color. / mode={2}|RGBの書類だけ読み込めます。この書類は{1}です。複製を保存し、「イメージ」>「モード」>「RGBカラー」に変更してください。 / mode={2}|RGB 문서만 읽을 수 있습니다. 이 문서는 {1}입니다. 사본을 저장한 뒤 ‘이미지 > 모드 > RGB 색상’으로 바꾸세요. / mode={2}
+索引色|Indexed Color|インデックスカラー|인덱스 색상
+灰階|Grayscale|グレースケール|회색 음영
+點陣圖|Bitmap|モノクロ2階調|비트맵
+其他模式|another mode|その他のモード|다른 모드
+Alpha 僅支援 8 位元 / depth={s}|Only 8 bits/channel is supported. / depth={1}|8 bit/チャンネルのみ対応しています。 / depth={1}|채널당 8비트만 지원합니다. / depth={1}
+Alpha 暫不支援工作區域文件|Documents with artboards are not supported yet|アートボードのある書類にはまだ対応していません|아트보드가 있는 문서는 아직 지원하지 않습니다
+Alpha 上限 2400 萬像素 / {s}|The limit is 24 million pixels / {1}|上限は2400万画素です / {1}|최대 2400만 픽셀입니다 / {1}
+請選取要製版的圖層，再重新讀取。|Select the layer to print from, then read again.|製版するレイヤーを選んで読み込み直してください。|제판할 레이어를 선택한 뒤 다시 읽으세요.
+無法確認選取圖層 ID，請重新讀取。|The selected layer's ID could not be checked. Read again.|選択レイヤーのIDを確認できません。読み込み直してください。|선택한 레이어의 ID를 확인할 수 없습니다. 다시 읽으세요.
+無法確認選取圖層，請重新讀取。|The selected layer could not be checked. Read again.|選択レイヤーを確認できません。読み込み直してください。|선택한 레이어를 확인할 수 없습니다. 다시 읽으세요.
+剪裁圖層要和它的底圖一起看。請同時選取底圖與剪裁圖層，或選取它們所在的群組。|A clipping mask needs its base layer. Select both, or the group they are in.|クリッピングマスクはベースのレイヤーと一緒に選ぶか、グループごと選んでください。|클리핑 마스크는 기준 레이어와 함께 선택하거나 그룹째 선택하세요.
+填色或調整圖層要和下方的圖層一起看。請一起選取，或選取它們所在的群組。|A fill or adjustment layer needs the layers below. Select them together, or their group.|塗りつぶしや調整レイヤーは下のレイヤーと一緒に選ぶか、グループごと選んでください。|칠이나 조정 레이어는 아래 레이어와 함께 선택하거나 그룹째 선택하세요.
+這是 PRINT LAB 輸出的圖層，請選取原始的一般像素圖層或群組。|This layer was made by PRINT LAB. Select the original pixel layer or group.|PRINT LAB が出力したレイヤーです。元のピクセルレイヤーかグループを選んでください。|PRINT LAB이 만든 레이어입니다. 원본 픽셀 레이어나 그룹을 선택하세요.
+無法確認選取圖層的位置，請重新讀取。|The selected layer's place could not be checked. Read again.|選択レイヤーの位置を確認できません。読み込み直してください。|선택한 레이어의 위치를 확인할 수 없습니다. 다시 읽으세요.
+選取圖層已變更，請重新讀取。|The selected layers changed. Read again.|選択レイヤーが変わりました。読み込み直してください。|선택한 레이어가 바뀌었습니다. 다시 읽으세요.
+建立暫時合併副本|Making a temporary merged copy|一時的な統合コピーを作成中|임시 병합 사본 만드는 중
+無法確認暫時群組|The temporary group could not be checked|一時グループを確認できません|임시 그룹을 확인할 수 없습니다
+無法確認暫時合併副本|The temporary merged copy could not be checked|一時的な統合コピーを確認できません|임시 병합 사본을 확인할 수 없습니다
+移除暫時合併副本失敗，請檢查文件|The temporary merged copy could not be removed; check the document|一時的な統合コピーを削除できません。書類を確認してください|임시 병합 사본을 지우지 못했습니다. 문서를 확인하세요
+Photoshop 無法合併這些圖層，請先另製合併副本|Photoshop cannot merge these layers; make a merged copy first|Photoshopで統合できません。先に統合コピーを作ってください|Photoshop이 이 레이어들을 병합할 수 없습니다. 병합 사본을 먼저 만드세요
+無法確認暫時合併副本已移除，請檢查文件|Could not confirm that the temporary copy is gone; check the document|一時コピーの削除を確認できません。書類を確認してください|임시 사본이 지워졌는지 확인할 수 없습니다. 문서를 확인하세요
+無法確認來源圖層 ID，請重新讀取。|The source layer's ID could not be checked. Read again.|元レイヤーのIDを確認できません。読み込み直してください。|원본 레이어의 ID를 확인할 수 없습니다. 다시 읽으세요.
+正在讀取像素 {s}|Reading pixels {1}|ピクセルを読み込み中 {1}|픽셀 읽는 중 {1}
+正在讀取像素|Reading pixels|ピクセルを読み込み中|픽셀 읽는 중
+這個文字、形狀或智慧型物件無法直接讀取，請先另製像素副本|This text, shape or smart object cannot be read directly; make a pixel copy first|テキスト、シェイプ、スマートオブジェクトは直接読み込めません。先にラスタライズしたコピーを作ってください|문자, 모양, 고급 개체는 바로 읽을 수 없습니다. 래스터화한 사본을 먼저 만드세요
+來源沒有可讀取的像素。|The source has no pixels to read.|読み込めるピクセルがありません。|읽을 픽셀이 없습니다.
+轉換像素資料|Converting pixel data|ピクセルデータを変換中|픽셀 데이터 변환 중
+未取得原始解析度像素。|Full resolution pixels were not returned.|原寸のピクセルを取得できませんでした。|원본 해상도의 픽셀을 받지 못했습니다.
+不支援的像素格式：{s}|Unsupported pixel format: {1}|未対応のピクセル形式: {1}|지원하지 않는 픽셀 형식: {1}
+已取消讀取|Reading was cancelled|読み込みを取り消しました|읽기를 취소했습니다
+選取圖層在畫布內沒有可見像素。|The selected layer has no visible pixels on the canvas.|選択レイヤーにはカンバス内に見えるピクセルがありません。|선택한 레이어에 캔버스 안에서 보이는 픽셀이 없습니다.
+請選取一個來源像素圖層。|Select one source pixel layer.|元になるピクセルレイヤーを1つ選んでください。|원본 픽셀 레이어를 하나 선택하세요.
+請選取原始像素圖層，避免再次製版。|Select the original pixel layer, not one already printed.|製版済みではなく、元のピクセルレイヤーを選んでください。|이미 제판한 것이 아닌 원본 픽셀 레이어를 선택하세요.
+僅支援選取單一像素圖層。|Select a single pixel layer.|ピクセルレイヤーを1つだけ選んでください。|픽셀 레이어를 하나만 선택하세요.
+等待 Modal|Waiting for Photoshop|Photoshopの応答待ち|Photoshop 응답 대기 중
+連接 BatchPlay|Connecting to Photoshop|Photoshopに接続中|Photoshop에 연결 중
+取得文件資訊|Getting document details|書類の情報を取得中|문서 정보 가져오는 중
+連接 Imaging API|Connecting to the Imaging API|Imaging APIに接続中|Imaging API에 연결 중
+核對選取圖層|Checking the selected layer|選択レイヤーを確認中|선택한 레이어 확인 중
+讀取時文件已變更或取消，請重新讀取。|The document changed or reading was cancelled. Read again.|書類が変わったか、取り消されました。読み込み直してください。|문서가 바뀌었거나 취소되었습니다. 다시 읽으세요.
+未取得來源像素|No source pixels were returned|元のピクセルを取得できませんでした|원본 픽셀을 받지 못했습니다
+已取消預覽|The preview was cancelled|プレビューを取り消しました|미리보기를 취소했습니다
+未取得預覽影像|No preview image was returned|プレビュー画像を取得できませんでした|미리보기 이미지를 받지 못했습니다
+來源文件已變更，請重新讀取|The source document changed; read again|元の書類が変わりました。読み込み直してください|원본 문서가 바뀌었습니다. 다시 읽으세요
+## writing errors
+缺少墨版資料|Plate data is missing|版のデータがありません|판 데이터가 없습니다
+透明墨版尺寸或像素資料不符|The transparent ink has the wrong size or pixel data|透明インク版の寸法かデータが合いません|투명 잉크판의 크기나 픽셀 데이터가 맞지 않습니다
+輸出尺寸不符|The output size does not match|出力の寸法が合いません|출력 크기가 맞지 않습니다
+提交歷史紀錄失敗，請檢查文件|The history state could not be saved; check the document|ヒストリーを確定できません。書類を確認してください|작업 내역을 저장하지 못했습니다. 문서를 확인하세요
+回復歷史紀錄失敗，請檢查文件|The history state could not be restored; check the document|ヒストリーを元に戻せません。書類を確認してください|작업 내역을 되돌리지 못했습니다. 문서를 확인하세요
+無法確認來源圖層的位置，請重新讀取。|The source layer's place could not be checked. Read again.|元レイヤーの位置を確認できません。読み込み直してください。|원본 레이어의 위치를 확인할 수 없습니다. 다시 읽으세요.
+無法確認來源上方的圖層|The layer above the source could not be checked|元レイヤーの上のレイヤーを確認できません|원본 위의 레이어를 확인할 수 없습니다
+無法確認新增的像素圖層數量|The number of new pixel layers could not be checked|追加したピクセルレイヤーの数を確認できません|추가된 픽셀 레이어 수를 확인할 수 없습니다
+無法確認新圖層位於來源正上方，已停止以保護原圖。|Could not confirm that the new layer is just above the source. Stopped to protect the picture.|新しいレイヤーが元のすぐ上にあるか確認できないため、保護のため停止しました。|새 레이어가 원본 바로 위에 있는지 확인할 수 없어 원본 보호를 위해 멈췄습니다.
+無法確認新圖層的位置|The new layer's place could not be checked|新しいレイヤーの位置を確認できません|새 레이어의 위치를 확인할 수 없습니다
+無法確認輸出圖層位置，已停止以保護原圖。新層 {s}|The output layer's place could not be checked. Stopped to protect the picture. New layer {1}|出力レイヤーの位置を確認できないため、保護のため停止しました。新レイヤー {1}|출력 레이어의 위치를 확인할 수 없어 원본 보호를 위해 멈췄습니다. 새 레이어 {1}
+無法取得歷史紀錄 ID|The history ID could not be read|ヒストリーのIDを取得できません|작업 내역 ID를 가져올 수 없습니다
+建立效果圖層|Creating the effect layer|効果レイヤーを作成中|효과 레이어 만드는 중
+寫入效果像素|Writing the effect pixels|効果のピクセルを書き込み中|효과 픽셀 쓰는 중
+無法建立 RGBA 像素資料。|RGBA pixel data could not be made.|RGBAのピクセルデータを作れません。|RGBA 픽셀 데이터를 만들 수 없습니다.
+無法確認透明墨版的圖層或像素範圍。|The transparent ink's layer or bounds could not be checked.|透明インク版のレイヤーか範囲を確認できません。|투명 잉크판의 레이어나 범위를 확인할 수 없습니다.
+已取消|Cancelled|取り消しました|취소했습니다
+無法確認完整的純色填滿圖層 {s}|The solid fill layer could not be checked: {1}|べた塗りレイヤーを確認できません: {1}|단색 칠 레이어를 확인할 수 없습니다: {1}
+無法確認新增的圖層數量 · {s}|The number of new layers could not be checked: {1}|追加したレイヤーの数を確認できません: {1}|추가된 레이어 수를 확인할 수 없습니다: {1}
+無法確認新圖層 ID · {s}|The new layer's ID could not be checked: {1}|新しいレイヤーのIDを確認できません: {1}|새 레이어의 ID를 확인할 수 없습니다: {1}
+無法確認新增圖層的位置 · {s}|The new layer's place could not be checked: {1}|追加したレイヤーの位置を確認できません: {1}|추가된 레이어의 위치를 확인할 수 없습니다: {1}
+無法確認圖層順序 · {s}|The layer order could not be checked: {1}|レイヤーの順序を確認できません: {1}|레이어 순서를 확인할 수 없습니다: {1}
+無法檢查選取範圍|The selection could not be checked|選択範囲を確認できません|선택 영역을 확인할 수 없습니다
+無法保留選取範圍，請先取消選取|The selection could not be kept; deselect first|選択範囲を保持できません。先に選択を解除してください|선택 영역을 유지할 수 없습니다. 먼저 선택을 해제하세요
+無法備份選取範圍|The selection could not be backed up|選択範囲を退避できません|선택 영역을 백업할 수 없습니다
+墨版遮色片範圍不符|The ink mask's bounds do not match|インク版マスクの範囲が合いません|잉크판 마스크의 범위가 맞지 않습니다
+墨版遮色片長度不符|The ink mask's length does not match|インク版マスクの長さが合いません|잉크판 마스크의 길이가 맞지 않습니다
+墨版遮色片讀回不符 · pixel {s}|The ink mask read back differently at pixel {1}|書き込んだインク版マスクが一致しません(ピクセル {1})|다시 읽은 잉크판 마스크가 다릅니다(픽셀 {1})
+色標遮色片或混合模式不符|A stop's mask or blend mode does not match|分岐点のマスクか描画モードが合いません|정지점의 마스크나 혼합 모드가 맞지 않습니다
+無法確認頂層群組 ID|The top group's ID could not be checked|最上位グループのIDを確認できません|최상위 그룹의 ID를 확인할 수 없습니다
+群組、圖層順序或遮色片驗證失敗|The group, layer order or masks did not pass the check|グループ、順序、マスクの確認に失敗しました|그룹, 레이어 순서, 마스크 확인에 실패했습니다
+無法確認三色群組與紙張的疊印順序。|The order of the 3-stop group and the paper could not be checked.|3色グループと用紙の重なり順を確認できません。|3색 그룹과 용지의 순서를 확인할 수 없습니다.
+色標順序不符。|The stops are out of order.|分岐点の順序が合いません。|정지점 순서가 맞지 않습니다.
+群組內紙紋未正確剪裁至 Paper。|The paper texture is not clipped to Paper.|紙目が Paper にクリッピングされていません。|종이결이 Paper에 클리핑되지 않았습니다.
+墨版混合或連結狀態不符|An ink's blending or link does not match|インク版の描画モードかリンクが合いません|잉크판의 혼합이나 연결 상태가 맞지 않습니다
+無法確認群組名稱|The group's name could not be checked|グループ名を確認できません|그룹 이름을 확인할 수 없습니다
+未選取新 Paper 圖層|The new Paper layer is not selected|新しい Paper レイヤーが選択されていません|새 Paper 레이어가 선택되지 않았습니다
+PRINT LAB 群組 · {t}|PRINT LAB group: {1}|PRINT LAB グループ: {1}|PRINT LAB 그룹: {1}
+Paper Texture 含有效果或未辨識的欄位（{s}），已停止以保留紙紋。|Paper Texture has effects or an unknown field ({1}). Stopped to keep it.|Paper Texture に効果か不明な項目({1})があるため停止しました。|Paper Texture에 효과나 알 수 없는 항목({1})이 있어 멈췄습니다.
+Paper Texture 的 ID、名稱或圖層位置不符。|The ID, name or place of Paper Texture does not match.|Paper Texture のID、名前、位置が合いません。|Paper Texture의 ID, 이름, 위치가 맞지 않습니다.
+Paper Texture 須為像素圖層，讀回類型 {s}。|Paper Texture must be a pixel layer; found type {1}.|Paper Texture はピクセルレイヤーである必要があります(種類 {1})。|Paper Texture는 픽셀 레이어여야 합니다(종류 {1}).
+Paper Texture 含有遮色片。|Paper Texture has a mask.|Paper Texture にマスクがあります。|Paper Texture에 마스크가 있습니다.
+Paper Texture 未確認剪裁至 Paper，group={s}|Paper Texture is not confirmed as clipped to Paper, group={1}|Paper Texture の Paper へのクリッピングを確認できません, group={1}|Paper Texture가 Paper에 클리핑되었는지 확인할 수 없습니다, group={1}
+Paper Texture 須為線性光源，讀回 {s}。|Paper Texture must use Linear Light; found {1}.|Paper Texture の描画モードはリニアライトにしてください(現在 {1})。|Paper Texture는 선형 라이트여야 합니다(현재 {1}).
+無法確認群組名稱或 ID。|The group's name or ID could not be checked.|グループの名前かIDを確認できません。|그룹의 이름이나 ID를 확인할 수 없습니다.
+群組含遮色片或剪裁，無法續加。|The group has a mask or is clipped, so nothing can be added.|グループにマスクかクリッピングがあるため追加できません。|그룹에 마스크나 클리핑이 있어 추가할 수 없습니다.
+請先顯示並解除鎖定 PRINT LAB 群組。|Show and unlock the PRINT LAB group first.|先に PRINT LAB グループを表示し、ロックを解除してください。|PRINT LAB 그룹을 먼저 표시하고 잠금을 해제하세요.
+Paper Texture 下方缺少 Paper。|There is no Paper under Paper Texture.|Paper Texture の下に Paper がありません。|Paper Texture 아래에 Paper가 없습니다.
+群組內沒有可辨識的墨版或紙張。|The group has no ink or paper that can be recognised.|グループ内に認識できるインク版や用紙がありません。|그룹에 알아볼 수 있는 잉크판이나 용지가 없습니다.
+請將子群組「{s}」移到群組外。|Move the subgroup “{1}” out of the group.|サブグループ「{1}」をグループの外へ移してください。|하위 그룹 ‘{1}’을(를) 그룹 밖으로 옮기세요.
+圖層「{s}」的 ID 無效或重複。|The ID of layer “{1}” is invalid or repeated.|レイヤー「{1}」のIDが無効か重複しています。|레이어 ‘{1}’의 ID가 잘못되었거나 중복됩니다.
+有多個 Paper，請只保留一張紙。|There is more than one Paper. Keep only one.|Paper が複数あります。1つだけ残してください。|Paper가 여러 개입니다. 하나만 남기세요.
+Paper 下方僅支援一般像素素材。請將「{s}」移到群組外。|Only plain pixel layers may sit under Paper. Move “{1}” out of the group.|Paper の下に置けるのは通常のピクセルレイヤーだけです。「{1}」をグループの外へ。|Paper 아래에는 일반 픽셀 레이어만 둘 수 있습니다. ‘{1}’을(를) 그룹 밖으로 옮기세요.
+只允許一個 Paper Texture，請放在 Paper 正上方。|Only one Paper Texture is allowed, just above Paper.|Paper Texture は1つだけ、Paper のすぐ上に置いてください。|Paper Texture는 하나만, Paper 바로 위에 두세요.
+Paper 須使用正常模式。|Paper must use Normal blending.|Paper の描画モードは「通常」にしてください。|Paper는 표준 모드여야 합니다.
+「{s}」不符合墨版命名。請還原版名，或將素材移到群組外。|“{1}” is not an ink name. Restore its name or move it out of the group.|「{1}」はインク版の名前ではありません。名前を戻すか、グループの外へ移してください。|‘{1}’은(는) 잉크판 이름이 아닙니다. 이름을 되돌리거나 그룹 밖으로 옮기세요.
+墨版編號重複，請檢查「{s}」。|An ink number is repeated; check “{1}”.|インク版の番号が重複しています。「{1}」を確認してください。|잉크판 번호가 중복됩니다. ‘{1}’을(를) 확인하세요.
+「{s}」須為無遮色片的像素墨版。|“{1}” must be a pixel ink without a mask.|「{1}」はマスクのないピクセルのインク版にしてください。|‘{1}’은(는) 마스크 없는 픽셀 잉크판이어야 합니다.
+「{s}」缺少遮色片。|“{1}” has no mask.|「{1}」にマスクがありません。|‘{1}’에 마스크가 없습니다.
+請將「{s}」設為 Multiply（色彩增值）。|Set “{1}” to Multiply.|「{1}」の描画モードを「乗算」にしてください。|‘{1}’을(를) ‘곱하기’로 설정하세요.
+無法確認群組底端。|The bottom of the group could not be checked.|グループの下端を確認できません。|그룹의 아래 끝을 확인할 수 없습니다.
+無法取得圖層清單|The list of layers could not be read|レイヤーの一覧を取得できません|레이어 목록을 가져올 수 없습니다
+無法確認群組起點。|The start of the group could not be checked.|グループの始まりを確認できません。|그룹의 시작을 확인할 수 없습니다.
+無法確認圖層結構|The layer structure could not be checked|レイヤー構造を確認できません|레이어 구조를 확인할 수 없습니다
+請將同名圖層「PRINT LAB」改名。|Rename the other layer called “PRINT LAB”.|同名のレイヤー「PRINT LAB」の名前を変えてください。|같은 이름의 레이어 ‘PRINT LAB’의 이름을 바꾸세요.
+請將 PRINT LAB 群組移至文件最外層。|Move the PRINT LAB group to the top level.|PRINT LAB グループを最上位の階層へ移してください。|PRINT LAB 그룹을 문서의 최상위로 옮기세요.
+有多個同名群組，請將其他 PRINT LAB 群組改名。|There is more than one PRINT LAB group. Rename the others.|PRINT LAB グループが複数あります。他の名前を変えてください。|PRINT LAB 그룹이 여러 개입니다. 나머지의 이름을 바꾸세요.
+無法確認新圖層位於共用群組內|Could not confirm that the new layer is in the shared group|新しいレイヤーが共有グループ内にあるか確認できません|새 레이어가 공유 그룹 안에 있는지 확인할 수 없습니다
+請先顯示並解除鎖定 Paper，再套用紙色。|Show and unlock Paper first, then apply the color.|先に Paper を表示しロックを解除してから紙色を適用してください。|Paper를 먼저 표시하고 잠금을 해제한 뒤 종이색을 적용하세요.
+請先啟用並連結 Paper 的遮色片。|Turn on and link the mask of Paper first.|先に Paper のマスクを有効にしてリンクしてください。|Paper의 마스크를 먼저 켜고 연결하세요.
+無法確認原有 Paper 遮色片，已保留原圖。請檢查遮色片。|The existing Paper mask could not be checked, so nothing was changed. Check the mask.|既存の Paper マスクを確認できないため変更していません。マスクを確認してください。|기존 Paper 마스크를 확인할 수 없어 그대로 두었습니다. 마스크를 확인하세요.
+無法確認更新後的紙張顏色。|The new paper color could not be checked.|更新後の紙色を確認できません。|바뀐 종이색을 확인할 수 없습니다.
+無法確認 Paper 已恢復整張畫布。|Could not confirm that Paper covers the whole canvas again.|Paper がカンバス全体に戻ったか確認できません。|Paper가 캔버스 전체로 돌아왔는지 확인할 수 없습니다.
+請確認 Paper Texture 可見、未鎖定，且沒有遮色片。|Make sure Paper Texture is visible, unlocked and has no mask.|Paper Texture が表示され、ロックもマスクもないことを確認してください。|Paper Texture가 보이고 잠금과 마스크가 없는지 확인하세요.
+寫入紙紋|Writing the paper texture|紙目を書き込み中|종이결 쓰는 중
+無法確認紙紋符合來源圖層邊界。|Could not confirm that the paper texture fits the source layer.|紙目が元レイヤーの範囲に合うか確認できません。|종이결이 원본 레이어 경계에 맞는지 확인할 수 없습니다.
+無法確認紙紋涵蓋整張畫布。|Could not confirm that the paper texture covers the canvas.|紙目がカンバス全体を覆うか確認できません。|종이결이 캔버스 전체를 덮는지 확인할 수 없습니다.
+核對剪裁與線性光源|Checking the clipping and Linear Light|クリッピングとリニアライトを確認中|클리핑과 선형 라이트 확인 중
+Paper Texture 未緊接在 Paper 上方。|Paper Texture is not just above Paper.|Paper Texture が Paper のすぐ上にありません。|Paper Texture가 Paper 바로 위에 있지 않습니다.
+未選取已核對的 Paper Texture。|The checked Paper Texture is not selected.|確認済みの Paper Texture が選択されていません。|확인한 Paper Texture가 선택되지 않았습니다.
+無法確認紙紋的不透明度。|The paper texture's opacity could not be checked.|紙目の不透明度を確認できません。|종이결의 불투명도를 확인할 수 없습니다.
+紙紋像素尺寸不符。|The paper texture has the wrong pixel size.|紙目のピクセル寸法が合いません。|종이결의 픽셀 크기가 맞지 않습니다.
+共用群組、圖層順序或遮色片驗證失敗|The shared group, layer order or masks did not pass the check|共有グループ、順序、マスクの確認に失敗しました|공유 그룹, 레이어 순서, 마스크 확인에 실패했습니다
+共用群組的新墨版或遮色片驗證失敗|The new ink or mask in the shared group did not pass the check|共有グループの新しい版かマスクの確認に失敗しました|공유 그룹의 새 판이나 마스크 확인에 실패했습니다
+建立透明像素墨版|Creating the transparent ink|透明なインク版を作成中|투명 잉크판 만드는 중
+建立遮色片墨版|Creating the masked ink|マスク付きインク版を作成中|마스크 잉크판 만드는 중
+無法確認新墨版的 ID。|The new ink's ID could not be checked.|新しいインク版のIDを確認できません。|새 잉크판의 ID를 확인할 수 없습니다.
+寫入透明墨版|Writing the transparent ink|透明なインク版を書き込み中|투명 잉크판 쓰는 중
+寫入{t}遮色片|Writing the mask: {1}|マスクを書き込み中: {1}|마스크 쓰는 중: {1}
+色標|Stops|分岐点|정지점
+感熱|Thermal|感熱紙|감열
+絲網|Screen print|シルクスクリーン|실크스크린
+核對墨版|Checking the ink|インク版を確認中|잉크판 확인 중
+紙紋參數不符。|The paper texture settings do not match.|紙目の設定が合いません。|종이결 설정이 맞지 않습니다.
+雙色墨版資料不符。|The two-color plate data does not match.|2色の版データが合いません。|2색 판 데이터가 맞지 않습니다.
+未知的四色預設。|Unknown CMYK preset.|不明なCMYKプリセットです。|알 수 없는 CMYK 사전 설정입니다.
+需要四色遮色片。|Four CMYK masks are needed.|CMYKのマスクが4枚必要です。|CMYK 마스크 네 개가 필요합니다.
+需要三個色標。|Three stops are needed.|分岐点が3つ必要です。|정지점 세 개가 필요합니다.
+核對漸層對應群組|Checking the gradient map group|グラデーションマップのグループを確認中|그라디언트 맵 그룹 확인 중
+檢查來源|Checking the source|元レイヤーを確認中|원본 확인 중
+遮色片格式不符|The mask has the wrong format|マスクの形式が合いません|마스크 형식이 맞지 않습니다
+此版本缺少遮色片 API，請改用 Quick Apply|This Photoshop has no mask API; use Quick Apply|このバージョンにはマスクAPIがありません。クイック適用を使ってください|이 버전에는 마스크 API가 없습니다. 빠른 적용을 쓰세요
+來源圖層紙張範圍不符。|The paper area does not match the source layer.|用紙の範囲が元レイヤーと合いません。|용지 범위가 원본 레이어와 맞지 않습니다.
+撕邊紙張遮色片格式不符|The torn paper mask has the wrong format|破れた縁のマスク形式が合いません|찢긴 종이 마스크의 형식이 맞지 않습니다
+此版本缺少遮色片 API，請改用整張畫布。|This Photoshop has no mask API; use Whole Canvas.|このバージョンにはマスクAPIがありません。「カンバス全体」にしてください。|이 버전에는 마스크 API가 없습니다. ‘캔버스 전체’를 쓰세요.
+此版本缺少遮色片 API，請把撕邊設為 0|This Photoshop has no mask API; set Torn Edge to 0|このバージョンにはマスクAPIがありません。「破れた縁」を0にしてください|이 버전에는 마스크 API가 없습니다. ‘찢긴 가장자리’를 0으로 하세요
+檢查共用群組|Checking the shared group|共有グループを確認中|공유 그룹 확인 중
+新增紙張|Adding the paper|用紙を追加中|용지 추가 중
+更新紙色|Updating the paper color|紙色を更新中|종이색 업데이트 중
+核對輸出群組|Checking the output group|出力グループを確認中|출력 그룹 확인 중
+核對雙色墨版|Checking the two inks|2色のインク版を確認中|2색 잉크판 확인 중
+核對紙紋圖層|Checking the paper texture|紙目のレイヤーを確認中|종이결 레이어 확인 중
+核對紙張與紙紋順序|Checking the paper and texture order|用紙と紙目の順序を確認中|용지와 종이결 순서 확인 중
+建立紙張底色|Creating the paper color|紙色を作成中|종이색 만드는 중
+建立紙紋|Creating the paper texture|紙目を作成中|종이결 만드는 중
+核對三色與紙張|Checking the stops and the paper|3色と用紙を確認中|3색과 용지 확인 중
+建立油墨圖層|Creating the ink layer|インクレイヤーを作成中|잉크 레이어 만드는 중
+還原選取範圍|Restoring the selection|選択範囲を復元中|선택 영역 복원 중
+Solid Ink 需要讀取選取圖層的透明度。|Solid Ink needs the transparency of the selected layer.|ベタ版には選択レイヤーの透明度が必要です。|솔리드 잉크에는 선택한 레이어의 투명도가 필요합니다.
+紙材資料不完整，請重新解壓縮外掛。|The paper files are incomplete. Install the plug-in again.|用紙のデータが不完全です。プラグインを入れ直してください。|용지 데이터가 불완전합니다. 플러그인을 다시 설치하세요.
+紙紋尺寸或強度超出範圍。|The paper texture's scale or strength is out of range.|紙目の大きさか強さが範囲外です。|종이결의 크기나 강도가 범위를 벗어났습니다.
+沒有可輸出的油墨，請檢查素材、濃度或製版方式。|There is no ink to write. Check the picture, density or screen.|出力するインクがありません。素材、濃度、スクリーンを確認してください。|출력할 잉크가 없습니다. 소재, 농도, 스크린을 확인하세요.
+無法確認來源圖層範圍。|The source layer's bounds could not be checked.|元レイヤーの範囲を確認できません。|원본 레이어의 범위를 확인할 수 없습니다.
+紙張輸出範圍不符。|The paper's output area does not match.|用紙の出力範囲が合いません。|용지 출력 범위가 맞지 않습니다.
+透明墨版需要來源圖層的透明度。|A transparent ink needs the source layer's transparency.|透明なインク版には元レイヤーの透明度が必要です。|투명 잉크판에는 원본 레이어의 투명도가 필요합니다.
+偏移後整版超出畫布，請調整 X 或 Y。|The offset moves the whole plate off the canvas. Change X or Y.|オフセットで版全体がカンバスの外に出ます。XかYを調整してください。|오프셋 때문에 판 전체가 캔버스를 벗어납니다. X나 Y를 조정하세요.
+未知的雙色預設。|Unknown two-color preset.|不明な2色プリセットです。|알 수 없는 2색 사전 설정입니다.
+需要兩個墨版。|Two inks are needed.|インク版が2つ必要です。|잉크판 두 개가 필요합니다.
+偏移後沒有可輸出的油墨，請調整 X、Y 或濃度。|No ink is left after the offset. Change X, Y or the density.|オフセット後に出力するインクがありません。X、Y、濃度を調整してください。|오프셋 후 출력할 잉크가 없습니다. X, Y, 농도를 조정하세요.
+{t} 可先將偏移歸零。|{1} Setting the offset to zero may help.|{1} まずオフセットを0に戻してみてください。|{1} 먼저 오프셋을 0으로 해 보세요.
+漸層對應的來源尺寸不符。|The gradient map source has the wrong size.|グラデーションマップの元の寸法が合いません。|그라디언트 맵 원본의 크기가 맞지 않습니다.
+需要 C、M、Y、K 四個墨版。|Four inks, C, M, Y and K, are needed.|C、M、Y、Kの4版が必要です。|C, M, Y, K 네 판이 필요합니다.
+彩色來源資料不符。|The color source data does not match.|カラーの元データが合いません。|컬러 원본 데이터가 맞지 않습니다.
+透明輸出需要完整的三色色標或四色墨版。|Transparent output needs all three stops or all four inks.|透明出力には3つの分岐点か4つのインク版がすべて必要です。|투명 출력에는 정지점 세 개나 잉크판 네 개가 모두 필요합니다.
+{s} 等 {n} 層|{1} and more, {2} layers|{1} ほか計{2}レイヤー|{1} 외, 총 {2}개 레이어
+色調分離 階|Posterize, levels|ポスタリゼーション|포스터화 단계
+語言|Language|言語|언어
+紙 {s}|paper {1}|紙 {1}|종이 {1}
+尚未儲存設定 {n}|Slot {1} is empty|スロット {1} は空です|슬롯 {1}은 비어 있습니다
+尚未儲存{t}設定 {n}|Slot {2} is empty: {1}|スロット {2} は空です: {1}|슬롯 {2}은 비어 있습니다: {1}
+已套用儲存{t}設定 {n}|Loaded slot {2}: {1}|スロット {2} を読み込みました: {1}|슬롯 {2}을 불러왔습니다: {1}

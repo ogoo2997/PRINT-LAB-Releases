@@ -1,0 +1,180 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {fixture,load,output,html,main,wait}=require('./fixtures/panel');
+function setup(options={}){
+  return fixture({selection:true,pixels:{w:3,h:1,n:4,bounds:{left:5,top:7},
+    data:Uint8Array.of(0,0,0,128,170,6,20,0,255,255,255,255)},...options});
+}
+function screen(ui,index){ui.screenMode.selectedIndex=index;ui.screenMode.fire('change');}
+function set(ui,id,value){ui[id].value=value;ui[id].fire('change');}
+function clean(f){
+  assert.equal(f.stats.active,0);
+  assert.equal(f.stats.allocated,f.stats.disposed);
+}
+(async()=>{
+  const f=setup(),ui=f.els;
+  assert.doesNotMatch(html,/linkToSource|連結來源|Pixel Ink/);
+  assert.doesNotMatch(main,/linkSelectedLayers|linkedLayerIDs|linkToSource/);
+  assert.match(html,/Independent Ink \/ 獨立墨版[\s\S]+Masked Ink \/ 遮色片墨版/);
+  for(const mode of [0,1,2,3]){
+    output(ui,mode);
+    assert.equal(ui.paperSection.style.display,'flex');
+    assert(ui.applyPaper.disabled);
+    await ui.applyPaper.fire();
+  }
+  assert.equal(f.stats.reads,0);
+  assert.deepEqual(f.stats.commits,[]);
+  console.log('PASS no linking controls or native link commands, all four output modes offer paper, no writes before Read');
+
+  output(ui,2);
+  screen(ui,1);
+  set(ui,'ink','#f47014');
+  await load(f);
+  assert.match(ui.previewLabel.textContent,/透明像素/);
+  assert.match(ui.apply.textContent,/新增墨版/);
+  await ui.apply.fire();
+  const first=f.state.layers.at(-2);
+  assert.equal(first.name,'Ink 01 — #F47014');
+  assert(!first.linkedLayerIDs&&!first.hasUserMask);
+  assert.deepEqual([...first.rgba],[244,112,20,128,0,0,0,0,244,112,20,255]);
+  screen(ui,0);
+  await ui.apply.fire();
+  const next=f.state.layers.at(-2);
+  assert.match(ui.status.textContent,/獨立墨版.*透明像素/);
+  assert.deepEqual([...next.rgba],[244,112,20,128]);
+  assert.equal(next.bounds.left._value,5);
+  assert.equal(next.bounds.top._value,7);
+  assert(!f.state.layers.some(l=>l.name==='Paper'));
+  assert.equal(f.stats.reads,1);
+  assert.deepEqual(f.state.selected,[2]);
+  assert.deepEqual(f.stats.commits,[true,true]);
+  clean(f);
+  console.log('PASS Solid and Classic both default to transparent, cropped Independent Ink layers without paper from one Read');
+
+  f.state.selected=[next.layerID];
+  await ui.load.fire();
+  assert.match(ui.status.textContent,/02e.*原始/);
+  assert(ui.apply.disabled&&ui.applyPaper.disabled);
+  assert.equal(f.stats.reads,1);
+  clean(f);
+  console.log('PASS selecting a generated pixel plate as a new source stops before reading pixels');
+
+  const proof=setup(),u=proof.els;
+  output(u,2);
+  const presets=Object.keys(u).filter(k=>/^paperPreset\d+$/.test(k)).map(id=>u[id]);
+  assert.equal(presets.length,8);
+  assert.equal(new Set(presets.map(chip=>chip.style.backgroundColor)).size,8);
+  u.inkSwatch.fire();
+  u.paperSwatch.fire('keydown',{key:'Enter'});
+  assert.equal(u.inkPalette.style.display,'none');
+  assert.equal(u.paperPalette.style.display,'flex');
+  assert.equal(u.paperSwatch.attributes['aria-expanded'],'true');
+  u.paperPreset4.fire('keydown',{key:' '});
+  assert.equal(u.paperName.textContent,'牛皮紙');
+  assert.equal(u.paper.value,'#C7A276');
+  assert.equal(u.paperPreset4.attributes['aria-pressed'],'true');
+  set(u,'paper','bad');
+  assert.equal(u.paper.value,'#C7A276');
+  u.paperSection.fire('keydown',{key:'Escape'});
+  assert(u.paperSwatch.focused);
+  assert.equal(u.paperPalette.style.display,'none');
+  assert.equal(proof.stats.reads,0);
+  set(u,'paper',' #80a0c0 ');
+  screen(u,1);
+  set(u,'ink','#FF8000');
+  await load(proof);
+  assert.equal(u.paper.value,'#80A0C0');
+  const start=(7*20+5)*3;
+  const preview=()=>Array.from(proof.stats.preview.slice(start,start+9));
+  assert.deepEqual(preview(),[128,120,96,128,160,192,128,80,0]);
+  assert.deepEqual(proof.state,proof.initial);
+  console.log('PASS eight paper swatches and HEX preview one Multiply ink including translucent edges, with no PSD writes');
+
+  u.paperSwatch.fire();
+  await u.apply.fire();
+  const layer=proof.state.layers.at(-2);
+  assert.deepEqual([...layer.rgba],[255,128,0,128,0,0,0,0,255,128,0,255]);
+  assert(!proof.state.layers.some(l=>l.name==='Paper'));
+  const pending=u.applyPaper.fire();
+  assert(u.applyPaper.disabled&&u.paper.disabled&&u.apply.disabled&&u.load.disabled);
+  u.paperPreset3.fire();
+  await u.applyPaper.fire();
+  await pending;
+  const paper=proof.state.layers.at(-3);
+  assert.equal(paper.name,'Paper');
+  assert.deepEqual(paper.color,[128,160,192]);
+  assert.match(u.status.textContent,/已套用紙張 #80A0C0/);
+  assert.equal(proof.state.layers.at(-2),layer);
+  u.paperPreset4.fire();
+  await wait(280);
+  assert.deepEqual(paper.color,[128,160,192]);
+  assert.deepEqual(proof.stats.commits,[true,true]);
+  await u.applyPaper.fire();
+  assert.deepEqual(paper.color,[199,162,118]);
+  assert.equal(proof.state.layers.filter(l=>l.name==='Paper').length,1);
+  assert.equal(proof.stats.reads,1);
+  assert.deepEqual(proof.stats.commits,[true,true,true]);
+  assert.deepEqual(proof.state.selected,[2]);
+  clean(proof);
+  console.log('PASS only Apply Paper creates or updates a sheet, blocks double clicks and keeps unmodified ink bytes and the source');
+
+  output(u,0);
+  await wait(280);
+  assert.equal(u.paperPalette.style.display,'none');
+  assert.deepEqual(preview(),[255,191,127,255,255,255,255,128,0]);
+  await u.applyPaper.fire();
+  assert.equal(proof.stats.commits.length,3);
+  await u.apply.fire();
+  assert.deepEqual([...proof.stats.lastRGB.slice(start,start+9)],preview());
+  output(u,1);
+  await u.apply.fire();
+  assert.deepEqual(proof.state.layers.at(-3).color,[255,255,255]);
+  output(u,3);
+  await wait(280);
+  assert.equal(u.paper.value,'#C7A276');
+  assert.deepEqual(preview().slice(3,9),[199,162,118,199,81,0]);
+  assert.equal(proof.stats.reads,1);
+  clean(proof);
+  console.log('PASS shared proof settings do not tint Quick Apply or Editable Group');
+
+  const retry=setup({fail:'group'}),r=retry.els;
+  output(r,2);
+  await load(retry);
+  r.paperSwatch.fire();
+  await r.applyPaper.fire();
+  assert.match(r.status.textContent,/10f/);
+  assert.deepEqual(retry.state,retry.initial);
+  assert(!r.apply.disabled&&!r.applyPaper.disabled);
+  retry.options.fail=null;
+  await r.applyPaper.fire();
+  await r.apply.fire();
+  assert.equal(retry.state.layers.at(-3).name,'Paper');
+  assert.deepEqual(retry.stats.commits,[false,true,true]);
+  assert.equal(retry.stats.reads,1);
+  retry.state.selected=[3];
+  await r.applyPaper.fire();
+  assert.match(r.status.textContent,/10a/);
+  assert(r.apply.disabled&&r.applyPaper.disabled);
+  clean(retry);
+  console.log('PASS paper-first mode recovers from failure, reuses the source and blocks stale paper writes');
+
+  const empty=setup(),e=empty.els;
+  output(e,2);
+  set(e,'densityN','0');
+  await load(empty);
+  await e.apply.fire();
+  assert.match(e.status.textContent,/沒有可輸出/);
+  assert.deepEqual(empty.state,empty.initial);
+  assert.deepEqual(empty.stats.commits,[]);
+  screen(e,1);
+  await e.apply.fire();
+  assert.match(e.status.textContent,/已新增獨立墨版/);
+  assert.equal(empty.stats.reads,1);
+  empty.state.history++;
+  await e.apply.fire();
+  assert.match(e.status.textContent,/09a.*已變更/);
+  assert(e.apply.disabled);
+  assert.deepEqual(empty.stats.commits,[true]);
+  clean(empty);
+  console.log('PASS empty coverage creates no group or paper, retains the preview for retry and rejects edits after success');
+})().catch(e=>{console.error(e);process.exitCode=1;});

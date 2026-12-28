@@ -1,0 +1,285 @@
+/* v0.6.180: text on the panel follows the host theme, so it reads on the two
+   light themes too. Fixed colours stay only on blocks with their own fill. */
+/* v0.6.181, after the first look at the panel in Photoshop. The host has no
+   content minimum: a row in a full column shrinks to nothing and its buttons
+   land on the next one. So nothing shrinks unless it says so. It also draws a
+   border in one colour on all sides and leaves text at full strength whatever
+   its opacity, so open tabs and quiet text use a fill and a colour. */
+div,span,sp-dropdown,sp-textfield,sp-button{flex-shrink:0;}
+html,body{height:100%;margin:0;padding:0;overflow:hidden;}
+body{color:var(--uxp-host-text-color,#ddd);background:var(--uxp-host-background-color,#282828);font-size:12px;}
+#panel{height:100%;display:flex;flex-direction:column;padding:0 10px;box-sizing:border-box;overflow:hidden;}
+.mast,.row{display:flex;align-items:center;justify-content:space-between;}
+.mast{min-height:34px;flex-shrink:0;margin:4px 0 0;}
+#nameplate{display:flex;flex-direction:column;}
+.brand{font-size:17px;font-weight:bold;letter-spacing:1px;line-height:20px;}
+.version{font-size:11px;line-height:13px;color:var(--uxp-host-text-color-secondary,#bbb);}
+/* v0.6.178: the preview stays; the page under it takes the rest and scrolls.
+   main.js lets the whole body scroll when the panel is too short. */
+#scrollBody{flex:1;min-height:0;overflow-x:hidden;overflow-y:hidden;display:flex;flex-direction:column;}
+#stageArea{display:flex;flex-direction:column;flex-shrink:0;}
+#controls{display:flex;flex-direction:column;flex:1;min-height:0;overflow-x:hidden;}
+.page{display:none;flex-direction:column;flex:1;min-height:0;overflow-x:hidden;padding-top:8px;}
+#adjustPage,#savedDetail{overflow-y:auto;}
+#sourceRow{margin:2px 0 3px;height:16px;}
+#sourceRow .muted{margin:0;white-space:nowrap;}
+#sourceRow #sourceInfo{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+#sourceRow #previewLabel,#sourceRow #previewState{flex-shrink:0;margin-left:6px;}
+/* The three pages are one segmented bar; the open one is filled. */
+#pageBar{margin:5px 0 0;padding:2px;background:rgba(128,128,128,.28);border-radius:5px;}
+#pageBar .fold{flex:1 1 0;height:26px;margin:0;border:1px solid transparent;border-radius:4px;box-sizing:border-box;font-size:13px;}
+#pageBar .fold:hover,#pageBar .fold:focus{border-color:#a8a8a8;}
+#pageBar .fold[aria-expanded="true"]{background:#1666c5;border-color:#1666c5;color:#fff;font-weight:bold;}
+#pageBar .fold[aria-expanded="true"]:focus{border-color:#fff;}
+.row{margin-top:3px;margin-bottom:3px;}
+.row sp-button{margin-right:3px;}
+.row sp-button:last-child{margin-right:0;}
+.muted{font-size:11px;margin:3px 0;line-height:15px;color:var(--uxp-host-text-color-secondary,#bbb);}
+
+#previewBox{height:220px;background:#1a1a1a;display:flex;align-items:center;justify-content:center;overflow:hidden;border:1px solid #666;flex-shrink:0;position:relative;}
+.previewFrame{display:none;position:absolute;left:0;top:0;flex-shrink:0;pointer-events:none;}
+#empty{z-index:5;color:#aaa;text-align:center;line-height:18px;letter-spacing:.5px;pointer-events:none;}
+/* Original view says so on the picture itself (v0.6.182). */
+#originalNote{display:none;position:absolute;left:0;top:0;background:#E0A040;color:#1a1a1a;font-size:12px;font-weight:bold;line-height:16px;padding:3px 8px;white-space:nowrap;pointer-events:none;}
+#zoomLabel{font-size:11px;min-width:42px;text-align:center;}
+
+.param{display:flex;flex-direction:column;margin:2px 0;flex-shrink:0;}
+.paramLabel{font-size:12px;line-height:16px;}
+.paramControls{margin:0;min-height:26px;}
+.paramControls sp-slider{flex:1;min-width:0;margin-right:6px;}
+/* One line a control (v0.6.170): name, then its slider, menu or buttons. */
+.line{display:flex;flex-direction:row;align-items:center;flex-shrink:0;margin:1px 0;}
+.line .paramLabel{flex:0 0 88px;white-space:nowrap;overflow:hidden;margin:0;}
+.line .row{flex:1 1 0;min-width:0;margin:0;}
+.line sp-dropdown{flex:1 1 0;width:100%;min-width:0;margin:0;}
+#screenLine #lookRandom{flex:0 0 92px;height:30px;margin-left:5px;box-sizing:border-box;white-space:nowrap;}
+#screenLine{margin:0 0 5px;}
+#outputLine .paramLabel{flex:0 0 34px;}
+.number{width:48px;flex-shrink:0;}
+#shapeControls{display:flex;flex-direction:column;flex-shrink:0;}
+#ellipseRow,#ringRow,#crossRow,#starRow,#squareRow,#diamondRow,#hexRow,#triangleRow{display:none;}
+#pairControls{display:none;flex-shrink:0;}
+#pairControls .platePick,#processControls .platePick,#mapControls .platePick{height:26px;box-sizing:border-box;}
+#registration,#stretchRow{display:none;flex-shrink:0;}
+#registration .paramLabel{flex-shrink:0;white-space:nowrap;}
+#registration sp-textfield,#stretchRow sp-textfield{width:48px;min-width:0;}
+#stretchRow{justify-content:flex-start;}
+#stretchRow .paramLabel{flex:0 0 88px;}
+#zeroOffset{min-width:48px;}
+.platePick{display:flex;flex:1;align-items:center;justify-content:center;cursor:pointer;height:30px;min-width:0;border:1px solid #777;border-radius:4px;font-size:12px;}
+/* A choice that is on is filled, the same way everywhere. */
+.platePick[aria-pressed="true"]{background:#315c86;color:#fff;}
+.platePick[aria-disabled="true"]{color:var(--uxp-host-text-color-secondary,#aaa);}
+#plateA{margin-right:5px;}
+#plateScreenControls{display:none;}
+#toneCopyRow{display:none;}
+.plateMark{width:15px;height:15px;flex-shrink:0;margin-right:5px;border:1px solid #888;}
+#dotControls,#jitterControls,#gradientControls,#dashControls,#gridControls,#grainControls,#ditherControls,#thermalControls,#printControls,#xeroxControls,#hatchControls,#waveControls,#edgeControls,#circleControls,#stippleControls,#rayControls,#thresholdControls,#toneControls{display:flex;flex-direction:column;flex-shrink:0;}
+#grainControls,#ditherControls,#thermalControls,#printControls,#xeroxControls,#hatchControls,#waveControls,#dashControls,#edgeControls,#circleControls,#stippleControls,#rayControls,#thresholdControls{display:none;}
+#solidHint{display:none;word-wrap:break-word;}
+#lpiRow,#moireNote,#moireFix,#textureCopyRow{display:none;}
+/* The ruling is one line like the rest: its name, the resolution, the number. */
+#lpiRow{margin:3px 0 1px;}
+#rulingNote{flex:1 1 0;min-width:0;margin:0 8px 0 0;text-align:right;white-space:nowrap;}
+#moireNote{padding-left:5px;margin-top:4px;}
+#load{flex-shrink:0;}
+#mapLevels{width:100%;margin:2px 0;}
+#processControls,#processOutput,#mapControls,#mapOutput{display:none;}
+#processControls .platePick{margin:0 1px;}
+#processSettings .preset{height:24px;font-size:11px;margin:0 1px;}
+#pairPresets{display:none;flex-shrink:0;}
+#pairPresets .platePick{margin:0 1px;}
+#pairPresets .preset{height:24px;font-size:11px;}
+/* Five Two Color and six CMYK styles: each button keeps room for its
+   checked label and the row wraps instead of clipping on a narrow panel. */
+#pairPresets,#cmykPresets{flex-wrap:wrap;}
+#pairPresets .preset,#cmykPresets .preset{flex:1 0 auto;min-width:50px;margin:1px;box-sizing:border-box;}
+#processControls,#mapControls{flex-direction:column;flex-shrink:0;}
+#stop1{margin:0 3px;}
+.colors{margin:1px 0;}
+/* Ink opens the Colours group, paper opens the Paper group (v0.6.178). */
+.colors{flex-shrink:0;margin:2px 0 4px;}
+.colors .paramLabel{flex:0 0 84px;white-space:nowrap;}
+.colors sp-textfield{flex:1 1 0;width:0;min-width:0;}
+.colors .swatch{margin-right:4px;}
+.swatch,.inkChip{display:flex;align-items:center;justify-content:center;cursor:pointer;box-sizing:border-box;border:1px solid #888;border-radius:3px;font-size:13px;font-weight:bold;}
+.swatch{width:28px;height:24px;margin-right:7px;flex-shrink:0;}
+#inkPalette,#inkRGB,#paperSection,#paperPalette,#transferControls{display:none;flex-direction:column;flex-shrink:0;}
+.paletteLabel{font-size:11px;line-height:15px;margin:4px 0 2px;}
+.inkRow{display:flex;flex-direction:row;flex-shrink:0;}
+.inkChip{flex:1;min-width:0;height:24px;margin-right:3px;}
+.inkChip:last-child{margin-right:0;}
+.inkChip:hover,.inkChip:focus,.swatch:hover,.swatch:focus{border:2px solid var(--uxp-host-text-color,#eee);}
+#paperName{font-size:11px;}
+#inkName{flex:1;font-size:11px;}
+#inkRGBToggle,#inkDone{flex-shrink:0;}
+.inkChannel{min-height:24px;margin:0;}
+.inkChannel sp-slider{flex:1;min-width:0;margin:0 6px;}
+.inkChannel span:last-child{min-width:24px;text-align:right;}
+.status{font-size:11px;line-height:15px;word-wrap:break-word;margin-top:3px;}
+.diagnostic{margin:2px 0;}.diagnosticError{border:1px solid #E5533D;border-radius:3px;padding:3px 5px;}
+#outputBar{flex-shrink:0;padding:6px 0 4px;display:flex;flex-direction:column;}
+#outputBar #apply{flex:1;margin-left:5px;}
+#outputBar #status{max-height:45px;overflow-y:auto;}
+
+/* Navigator: canvas plus one compact row. */
+.navigatorBar{min-height:26px;margin:4px 0 0;}
+.navigatorBar #zoomLabel{width:39px;min-width:39px;flex-shrink:0;text-align:left;font-size:11px;}
+.navigatorBar sp-slider{flex:1;min-width:0;margin:0 6px 0 2px;}
+/* Fit and Original are a pair of the same buttons. */
+.navigatorBar .platePick{flex:0 0 50px;height:24px;margin:0 0 0 4px;box-sizing:border-box;}
+#previewBox{cursor:grab;}
+
+/* Paper controls expand in the scroll area, leaving the output bar fixed. */
+#paperRange .platePick{height:25px;margin-left:5px;}
+#paperRange .platePick:focus{border-color:var(--uxp-host-text-color,#eee);}
+#stockName{font-size:11px;}
+#paperState,#paperHint{flex:1;min-width:0;margin-right:5px;word-wrap:break-word;}
+#clearPaper,#paperDone{flex-shrink:0;}
+#outputBar #applyPaper{flex-shrink:0;margin:0 0 0 5px;}
+#applyPaper{display:none;}
+.stockRow{display:flex;flex-direction:row;flex-shrink:0;margin:1px 0;}
+.stock{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;margin-right:3px;cursor:pointer;padding:2px;border-radius:4px;border:2px solid transparent;}
+.stock:last-child{margin-right:0;}
+.stock img,.plainStock{width:100%;height:19px;pointer-events:none;border-radius:2px;}
+.plainStock{background:#fff;}
+.stock span{font-size:11px;line-height:15px;margin-top:2px;pointer-events:none;}
+.stock:hover,.stock:focus{border-color:#999;}
+.stockSelected,.stockSelected:hover,.stockSelected:focus{border-color:var(--uxp-host-text-color,#eee);}
+#textureControls{display:none;flex-direction:column;flex-shrink:0;font-size:11px;}
+#textureControls .inkChannel span:last-child{min-width:36px;}
+.lookSlot{flex:0 0 26px;}
+
+/* v0.6.167: the everyday path sits on two rows. Styles first, then where you
+   are in them; the Keep row opens below, so no button above it ever moves. */
+#styleActions .platePick,#lookRow .platePick{margin-right:4px;box-sizing:border-box;}
+#styleActions .platePick:last-child{margin-right:0;}
+#styleActions #styleRandom{flex:3 1 0;background:#1666c5;border-color:#1666c5;color:#fff;font-weight:bold;}
+#styleActions #styleRandom:hover{background:#2478db;}
+#styleActions #styleVary{flex:2 1 0;}
+#styleActions #lockToggle{flex:2 1 0;white-space:nowrap;}
+#historyRow{margin:4px 0 0;}
+#historyRow .platePick{flex:0 0 24px;height:24px;margin-left:3px;box-sizing:border-box;}
+#historyRow #stylePrev{margin-left:0;}
+#historyRow #lookUndo,#historyRow #lookRedo{font-size:15px;}
+#historyRow #styleState{flex:1;min-width:0;margin:0 0 0 5px;line-height:15px;max-height:30px;overflow:hidden;color:var(--uxp-host-text-color,#ddd);}
+#lookRow #lookRecall{margin-right:0;}
+#lookRow .preset{font-size:11px;}
+#styleActions .platePick:focus,#historyRow .platePick:focus,#lookRow .platePick:focus{border:2px solid var(--uxp-host-text-color,#eee);}
+/* Seven groups share one row, down to 270 px (v0.6.178). */
+/* The open group is outlined and filled softly, one step under the pages. */
+#detailBar{margin:0 0 5px;padding:1px;background:rgba(128,128,128,.28);border-radius:4px;}
+#detailBar .fold,#detailBar #transferRow{flex:1 1 0;box-sizing:border-box;white-space:nowrap;}
+/* A name with its dot keeps inside 34 px. */
+#detailBar .fold{height:24px;font-size:11px;margin-right:0;border-color:transparent;}
+#detailBar #transferRow{margin-right:0;}
+#detailBar .fold:hover{border-color:#a8a8a8;}
+#detailBar .fold[aria-expanded="true"]{border-color:#72b0f5;font-weight:bold;}
+.fold,#transferRow{flex:1;min-width:0;margin-right:3px;}
+#transferRow{display:flex;}
+#transferToggle{margin-right:0;}
+.fold{height:24px;font-size:11px;border-color:#717171;border-radius:3px;}
+.fold:hover{border-color:var(--uxp-host-text-color,#eee);}
+.fold[aria-expanded="true"]{background:#315c86;border-color:#72b0f5;color:#fff;}
+.detailPanel,#mapSettings,#mapTone,#thresholdTone,#processSettings{display:none;flex-shrink:0;}
+.detailPanel,#mapSettings,#mapTone,#thresholdTone,#processSettings{flex-direction:column;}
+.detailPanel,#transferControls{padding-top:2px;padding-bottom:4px;}
+#plateCopy{flex:2;margin-right:4px;}
+#texturePresets{flex-wrap:wrap;}
+#foldRow .preset,#cmykFoldRow .preset,#mapFoldRow .preset{height:24px;font-size:11px;margin:0 1px;}
+#texturePresets .platePick{flex:1 0 14%;margin:1px;height:24px;font-size:11px;box-sizing:border-box;white-space:nowrap;}
+.hintRow .muted{flex:1 1 0;margin-left:6px;min-width:0;word-wrap:break-word;}
+
+/* Random options (v0.6.105). */
+#strengthRow .preset,#similarRow .preset,#colorRow .preset,#favoriteRow .preset,.favRow .preset{height:24px;font-size:11px;margin:1px;box-sizing:border-box;}
+/* v0.6.108: seven recipes wrap into rows of buttons that keep their full names at 270 px. */
+#recipeRow,#toneRow{flex-wrap:wrap;justify-content:flex-start;}
+/* v0.6.111 style library: actions share a row; arrows and colour stay narrow. Eight Keep items wrap at 270 px. */
+#styleLockRow .preset{height:21px;font-size:11px;margin:1px;box-sizing:border-box;white-space:nowrap;}
+/* Nine Keep items in one row; a kept one is filled, so the row never rewraps. */
+#styleLockRow{display:none;margin:0 0 3px;}
+#styleLockRow .preset{flex:1 1 0;padding:0;}
+/* v0.6.133: every style shows itself. Five to a row at any panel width; the
+   picture keeps its own ratio, so nothing stretches on a wide panel.
+   19% and not 20%: a host that rounds five widths up needs the spare pixels,
+   or a 270 px panel drops to four (ST1). */
+/* The chips fill the page (v0.6.178), so a taller panel shows more styles. */
+#recipeRow{flex:1;min-height:0;align-items:flex-start;align-content:flex-start;margin:0;overflow-y:auto;overflow-x:hidden;}
+#styleFit{flex:0 0 68px;height:22px;margin-left:4px;font-size:11px;box-sizing:border-box;white-space:nowrap;}
+.styleChip{display:flex;flex-direction:column;align-items:center;width:19%;min-width:0;box-sizing:border-box;padding:2px;cursor:pointer;border:2px solid transparent;border-radius:5px;}
+.styleChip img{width:100%;height:auto;max-width:96px;pointer-events:none;border-radius:3px;}
+.styleChip span{font-size:11px;line-height:15px;margin-top:2px;pointer-events:none;text-align:center;}
+.styleChip:hover,.styleChip:focus{border-color:#8a8a8a;}
+/* Four characters fill a chip on the narrowest panels. */
+@media (max-width:330px){.styleChip span{font-size:10px;}}
+/* On those panels the two menus with both languages take the whole width, so
+   neither ends in dots (v0.6.183). */
+@media (max-width:330px){#screenLine{flex-wrap:wrap;}#screenLine sp-dropdown{flex:1 0 100%;}#screenLine #lookRandom{flex:1 0 100%;height:24px;margin:4px 0 0;}#outputLine .paramLabel{display:none;}}
+.styleChosen,.styleChosen:hover,.styleChosen:focus{border-color:#59A8FF;}
+.styleChosen span{font-weight:bold;}
+.styleChip[aria-disabled="true"]{opacity:.45;}
+/* Each tone shows its three inks and its paper above the name. */
+#toneRow .toneChip{flex:1 0 22%;flex-direction:column;height:34px;padding:0;font-size:11px;margin:1px;box-sizing:border-box;white-space:nowrap;overflow:hidden;}
+.toneBar{display:flex;width:100%;height:12px;margin-bottom:3px;pointer-events:none;}
+.toneBar div{flex:1;height:12px;}
+.toneChip span{line-height:14px;pointer-events:none;}
+#strengthRow{flex-wrap:wrap;}
+#strengthRow .preset{flex:1 0 auto;min-width:44px;}
+#favoriteRow sp-textfield{flex:1;min-width:0;margin-right:4px;}
+#favoriteRow .preset{flex:0 0 60px;}
+#favoriteList{display:flex;flex-direction:column;}
+.favRow{display:none;margin:1px 0;}
+.favRow .preset:last-child{flex:0 0 28px;}
+#baseState{margin:2px 0 4px;}
+
+/* Picture effects (v0.6.135): one chip per family, its controls below. */
+#styleActions,#styleFind,#styleNone{flex-shrink:0;}
+#styleFind{margin:1px 0 4px;}
+/* The host keeps about 38 px of a menu for its edge and arrow. */
+#styleFind sp-dropdown{flex:0 0 112px;width:112px;margin-right:4px;}
+#styleFind sp-textfield,#fx_glyphText{flex:1 1 auto;min-width:0;}
+#styleFind #styleSearchClear{display:none;flex:0 0 48px;height:22px;margin-left:4px;font-size:11px;box-sizing:border-box;}
+#fxTabs{flex-wrap:wrap;justify-content:flex-start;margin:0 0 4px;}
+#fxTabs .preset{flex:1 0 13%;height:22px;font-size:11px;margin:1px;box-sizing:border-box;white-space:nowrap;}
+.detailPanel .preset,#transferControls .preset{height:24px;}
+.moreBox{display:none;flex-direction:column;flex-shrink:0;}
+/* Dashed grey looked switched off; these are plain buttons now (v0.6.178). */
+.moreToggle,#fxTabs #fxMore{color:var(--uxp-host-text-color,#ddd);}
+/* More and Fold are a quiet line, not one more boxed button. */
+.detailPanel .moreToggle,#transferControls .moreToggle{height:22px;font-size:11px;margin:2px 0;flex:0 0 auto;border-color:transparent;}
+.detailPanel .moreToggle:hover,.detailPanel .moreToggle:focus,#transferControls .moreToggle:hover,#transferControls .moreToggle:focus{border-color:#a8a8a8;}
+/* Auto Levels, Negative and Copy Tone share a row; the last two come and go. */
+#toneTools .row{flex:1 1 0;margin:0 0 0 4px;}
+.fxGroup{display:none;flex-direction:column;flex-shrink:0;}
+.fxChoices .preset,#fxDice,#fxClear{height:24px;font-size:11px;margin:1px;box-sizing:border-box;white-space:nowrap;}
+#fxTabs #fxMore{flex:1 0 31%;}
+#styleFileRow .preset{height:24px;font-size:11px;margin:1px;box-sizing:border-box;}
+/* Four full names in a row at 270 px: the longer ones get the room. */
+#similarRow #setBase{flex:1.7 1 0;}
+#similarRow #toBase{flex:1.35 1 0;}
+
+/* v0.6.183: four languages. The button by Read opens a row of the four. */
+.mastTools{display:flex;align-items:center;}
+#langToggle{flex:0 0 30px;height:24px;margin-right:6px;box-sizing:border-box;}
+#langRow{display:none;flex-shrink:0;margin:2px 0 4px;}
+#langRow .preset{height:24px;font-size:11px;margin:0 1px;box-sizing:border-box;white-space:nowrap;}
+@media (max-width:330px){.brand{font-size:15px;letter-spacing:.5px;}#langToggle{flex:0 0 24px;margin-right:4px;font-size:11px;}}
+/* English, Japanese and Korean words are longer than the Chinese ones, so
+   names get more room and rows of buttons wrap by what they hold. */
+.words .line .paramLabel,.words #stretchRow .paramLabel{flex:0 0 108px;}
+.words .colors .paramLabel{flex:0 0 74px;}
+.words #outputLine .paramLabel{flex:0 0 44px;}
+.words #styleFit{flex:0 0 78px;}
+.words .navigatorBar .platePick{flex:0 0 56px;}
+.words #detailBar .fold,.words #detailBar #transferRow{flex:1 1 auto;}
+.words #detailBar #transferRow .fold{flex:1 1 auto;}
+.words #styleLockRow,.words #fxTabs{flex-wrap:wrap;}
+.words #styleLockRow .preset{flex:1 0 auto;padding:0 5px;}
+.words #fxTabs .preset,.words #fxTabs #fxMore,.words #texturePresets .platePick{flex:1 0 auto;padding:0 6px;}
+.words #toneRow .toneChip{flex:1 0 30%;}
+.words .styleChip span{font-size:10px;line-height:12px;height:24px;white-space:normal;text-align:center;overflow:hidden;}
+.words #paperRange,.words #detailBar,.words #similarRow,.words .fxChoices,.words #lookRow,.words #styleFileRow{flex-wrap:wrap;}
+.words #strengthRow .preset,.words #similarRow .preset,.words .fxChoices .preset,.words #lookRow .preset,.words #styleFileRow .preset{flex:1 0 auto;padding:0 6px;margin:1px;white-space:nowrap;}
+.words #similarRow #setBase,.words #similarRow #toBase{flex:1 0 auto;}
+.words #lookRow .lookSlot{flex:0 0 26px;padding:0;}
+@media (max-width:330px){.words .plateMark{width:10px;height:10px;margin-right:3px;}.words #paperRange .platePick{font-size:11px;flex:1 0 auto;margin:1px;padding:0 6px;}.words #pairControls .platePick,.words #mapControls .platePick{font-size:10.5px;}.words #screenLine{flex-wrap:nowrap;}.words #screenLine sp-dropdown{flex:1 1 0;}.words #screenLine #lookRandom{flex:0 0 92px;height:30px;margin:0 0 0 5px;}.words #outputLine .paramLabel{display:block;}.words .styleChip{padding:2px 0;}.words #toneRow .toneChip{font-size:10px;}.words .styleChip{width:24%;}.words .line .paramLabel,.words #stretchRow .paramLabel{flex:0 0 100px;font-size:11px;}.words #detailBar .fold{font-size:10px;}}

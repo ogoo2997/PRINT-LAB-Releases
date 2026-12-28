@@ -1,0 +1,40 @@
+'use strict';
+const assert=require('node:assert/strict');
+const e=require('../engine/halftone');
+const {fixture,load,html,wait}=require('./fixtures/panel');
+const source={width:20,height:16,luma:new Uint8Array(320).fill(128),alpha:new Uint8Array(320).fill(255),mode:'layer'};
+const read=u=>['dropout','mottle','bleed','ghost','ghostShift','slur','hickey','scratch','scum','hollow','inkSeed'].map(k=>u[k+'N'].value).join();
+(async()=>{
+  assert.match(html,/id="transferControls"[^]*id="textureWorn"[^]*id="textureWet"[^]*id="textureCheap"[^]*id="textureStencil"[^]*id="dropout"/);
+  const f=fixture({selection:true}),u=f.els;
+  await load(f);
+  u.transferToggle.fire();
+  u.inkSeedN.value='7';u.inkSeedN.fire('change');u.pressDown.fire();
+  u.textureWorn.fire();
+  assert.equal(read(u),'30,35,0,0,3,0,40,30,0,0,7');
+  assert.match(u.textureWorn.textContent,/^✓ /);assert.doesNotMatch(u.textureWet.textContent,/✓/);
+  assert.equal(u.textureWorn.attributes['aria-pressed'],'true');assert.equal(u.transferState.textContent,'已啟用');
+  assert.match(u.pressDown.textContent,/^✓ /);
+  for(let i=0;i<300&&f.stats.encodes<4;i++)await wait(5);
+  await wait(20);
+  assert.deepEqual([...f.stats.preview],[...e.render(source,{dropout:30,mottle:35,hickey:40,scratch:30,inkSeed:7,pressDown:true}).data]);
+  u.textureWet.fire('keydown',{key:'Enter'});
+  assert.equal(read(u),'0,20,50,25,2,35,0,0,0,0,7');assert.match(u.textureWet.textContent,/^✓ /);assert.doesNotMatch(u.textureWorn.textContent,/✓/);
+  u.textureCheap.fire();assert.equal(read(u),'15,45,20,0,3,0,0,0,40,0,7');
+  u.textureStencil.fire();assert.equal(read(u),'10,30,0,0,3,0,0,0,15,45,7');
+  assert.match(u.textureStencil.textContent,/^✓ /);assert.doesNotMatch(u.textureCheap.textContent,/✓/);
+  u.textureCheap.fire();
+  console.log('PASS texture presets set every amount, keep the seed and press direction, mark the match and drive the proof');
+  // A slider change unmarks the preset; Clear Texture empties them all.
+  u.mottleN.value='44';u.mottleN.fire('change');
+  for(const name of ['Worn','Wet','Cheap','Stencil'])assert.doesNotMatch(u['texture'+name].textContent,/✓/);
+  u.mottleN.value='45';u.mottleN.fire('change');assert.match(u.textureCheap.textContent,/^✓ /);
+  u.transferClear.fire();assert.equal(read(u),'0,0,0,0,3,0,0,0,0,0,1');
+  for(const name of ['Worn','Wet','Cheap','Stencil'])assert.doesNotMatch(u['texture'+name].textContent,/✓/);
+  // Two Color plates keep their own texture.
+  u.screenMode.selectedIndex=5;u.screenMode.fire('change');
+  u.plateB.fire();u.textureWet.fire();assert.equal(u.slurN.value,'35');
+  u.plateA.fire();assert.equal(u.slurN.value,'0');assert.doesNotMatch(u.textureWet.textContent,/✓/);
+  u.plateB.fire();assert.match(u.textureWet.textContent,/^✓ /);
+  console.log('PASS manual changes unmark texture presets, Clear Texture empties them and Two Color plates keep their own');
+})().catch(e=>{console.error(e);process.exitCode=1;});
