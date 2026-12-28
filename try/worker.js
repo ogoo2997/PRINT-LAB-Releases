@@ -1,6 +1,6 @@
 // Prints a picture in the visitor's browser with the engine of the plugin.
-// halftone.js, random.js and effects.js are unchanged copies of the engine
-// folder of PRINT LAB v0.6.183. paper/ holds the same textures as PNG.
+// halftone.js, random.js and effects.js are unchanged copies of the files in
+// plugin/engine of PRINT LAB v0.6.183. paper/ holds the same textures as PNG.
 self.module={};
 importScripts('halftone.js'+location.search);self.printEngine=module.exports;
 importScripts('random.js'+location.search);self.printStyles=module.exports(printEngine);

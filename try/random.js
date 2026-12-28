@@ -316,8 +316,7 @@ module.exports=function createRandom(engine){
   // tone, texture and old sheet sections, plus a default paper stock. Other
   // stocks are chosen in PAPER as usual. It shares the favourite format and
   // loader, takes no favourite slot and leaves the output mode alone (no
-  // `clear` key). The values are PRINT LAB's own derivations; see
-  // docs/RECIPES.md.
+  // `clear` key). The values are PRINT LAB's own derivations.
   const recipes=Object.freeze([{
     id:'postcard',name:'老明信片',en:'Aged Postcard',mode:'cmyk',base:'Vintage',black:76,vary:{spacing:[5.8,7.2]},
     // Levels from black 0.09 and white 0.93; the woven dot (v0.6.110)
@@ -329,7 +328,7 @@ module.exports=function createRandom(engine){
     paper:{hex:'#E8DCC3',stock:'flute',scale:100,strength:38}
   },{
     // v0.6.108 style library, batch B1 (screens and printing). All values
-    // are derived starting points; docs/RECIPES.md records them.
+    // are derived starting points.
     id:'vivid',name:'鮮豔平版',en:'Vivid Offset',mode:'cmyk',base:'Vivid',black:70,vary:{spacing:[4,5.2]},
     fold:{mottle:6},
     paper:{hex:'#FAEED2',stock:'ivory',scale:100,strength:30}

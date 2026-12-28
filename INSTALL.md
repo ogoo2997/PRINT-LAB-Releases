@@ -23,7 +23,7 @@
 
 Creative Cloud 會先提醒你，這個外掛不是來自 Creative Cloud Marketplace。PRINT LAB 目前從 GitHub 發行，沒有經過 Adobe 審查，所以會出現這個警告。畫面上的文字會因 Creative Cloud 的版本和語言而不同。按「安裝」前，請確認：
 
-- 檔案是從 [PRINT LAB 官方下載頁](https://github.com/ogoo2997/PRINT-LAB-Releases/releases) 下載的。別人轉傳的檔案請不要安裝。
+- 檔案是從 [PRINT LAB 官方下載頁](https://github.com/ogoo2997/PRINT-LAB-Releases/releases) 下載的。如果檔案是別人轉傳的，請先核對 SHA-256。改過的版本會對不上，只安裝你信任的人提供的版本。
 - 檔名是 `studio.printlab.alpha_PS.ccx`。
 - 想確認檔案沒有被改過，可以核對 SHA-256，正確的值在本頁最下方。Windows 在 PowerShell 輸入 `Get-FileHash .\studio.printlab.alpha_PS.ccx`，Mac 在終端機輸入 `shasum -a 256 studio.printlab.alpha_PS.ccx`。
 
@@ -66,7 +66,7 @@ Click **Read Layer** again after editing the source or switching layers. The lan
 
 Creative Cloud first warns you that the plugin is not from the Creative Cloud Marketplace. PRINT LAB is currently distributed on GitHub and has not been reviewed by Adobe, so this warning appears. The exact wording depends on your Creative Cloud version and language. Before you click **Install**, check that:
 
-- You downloaded the file from the [official PRINT LAB download page](https://github.com/ogoo2997/PRINT-LAB-Releases/releases). Do not install a copy someone else passed on.
+- You downloaded the file from the [official PRINT LAB download page](https://github.com/ogoo2997/PRINT-LAB-Releases/releases). If someone else passed it on, compare its SHA-256 first. A modified version will not match, so install one only if you trust the person who made it.
 - The file is named `studio.printlab.alpha_PS.ccx`.
 - To confirm that the file has not been altered, compare its SHA-256 with the value at the bottom of this page. On Windows, run `Get-FileHash .\studio.printlab.alpha_PS.ccx` in PowerShell. On a Mac, run `shasum -a 256 studio.printlab.alpha_PS.ccx` in Terminal.
 
@@ -109,7 +109,7 @@ When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 Creative Cloud は最初に、このプラグインが Creative Cloud Marketplace のものではないことを警告します。PRINT LAB は現在 GitHub で配布しており、Adobe の審査を受けていないため、この警告が表示されます。実際の文言は Creative Cloud のバージョンや言語によって異なります。「インストール」をクリックする前に、次の点を確認してください。
 
-- [PRINT LAB 公式ダウンロードページ](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)からダウンロードしたファイルであること。他の人から受け取ったファイルはインストールしないでください。
+- [PRINT LAB 公式ダウンロードページ](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)からダウンロードしたファイルであること。他の人から受け取ったファイルは、先に SHA-256 を確認してください。改変版は値が一致しません。信頼できる人が提供したものだけをインストールしてください。
 - ファイル名が `studio.printlab.alpha_PS.ccx` であること。
 - ファイルが改変されていないことを確かめるには、SHA-256 をこのページの一番下の値と比べます。Windows では PowerShell で `Get-FileHash .\studio.printlab.alpha_PS.ccx`、Mac ではターミナルで `shasum -a 256 studio.printlab.alpha_PS.ccx` を実行します。
 
@@ -152,7 +152,7 @@ Creative Cloud は最初に、このプラグインが Creative Cloud Marketplac
 
 Creative Cloud는 먼저 이 플러그인이 Creative Cloud Marketplace에서 받은 것이 아니라고 경고합니다. PRINT LAB은 현재 GitHub에서 배포하며 Adobe의 심사를 받지 않았기 때문에 이 경고가 표시됩니다. 실제 문구는 Creative Cloud 버전과 언어에 따라 다릅니다. **설치**를 클릭하기 전에 다음을 확인하세요.
 
-- [PRINT LAB 공식 다운로드 페이지](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)에서 다운로드한 파일인지 확인하세요. 다른 사람이 전달한 파일은 설치하지 마세요.
+- [PRINT LAB 공식 다운로드 페이지](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)에서 다운로드한 파일인지 확인하세요. 다른 사람이 전달한 파일은 먼저 SHA-256을 확인하세요. 수정한 버전은 값이 일치하지 않으므로, 믿을 수 있는 사람이 제공한 버전만 설치하세요.
 - 파일 이름이 `studio.printlab.alpha_PS.ccx`인지 확인하세요.
 - 파일이 변경되지 않았는지 확인하려면 SHA-256을 이 페이지 맨 아래의 값과 비교하세요. Windows에서는 PowerShell에 `Get-FileHash .\studio.printlab.alpha_PS.ccx`를, Mac에서는 터미널에 `shasum -a 256 studio.printlab.alpha_PS.ccx`를 입력하세요.
 

@@ -44,7 +44,7 @@ const proof = $('proof'), base = $('base'), comparison = $('compare'), slider = 
 const viewer = $('viewer'), studio = $('studio'), recent = $('recent'), failure = $('failure');
 const labels = [...document.querySelectorAll('[data-en]')].map(el => [el, el.textContent]);
 const arias = [...document.querySelectorAll('[data-label]')].map(el => [el, el.getAttribute('aria-label')]);
-const installURL = $('manual').href, licenseURL = $('license').href;
+const installURL = $('manual').href;
 const originalLabel=$('original').querySelector('span'), originalZh=originalLabel.textContent;
 const baseAlt=base.alt;
 const language=$('lang'), support=$('support'), portaly=support.href;
@@ -132,7 +132,6 @@ function translate(){
   for(const [el,zh] of labels) el.textContent=lang==='zh'?zh:el.dataset[lang];
   for(const [el,zh] of arias) el.setAttribute('aria-label',lang==='zh'?zh:el.dataset[lang==='en'?'label':lang]);
   $('manual').href=installURL+locale.guide;
-  $('license').href=licenseURL+locale.guide;
   support.href=lang==='zh'?portaly:support.dataset.paypal;
   base.alt=own?locale.own:lang==='zh'?baseAlt:base.dataset[lang==='en'?'alt':lang];
   split();setOriginal(comparison.classList.contains('orig'));renderInfo();
