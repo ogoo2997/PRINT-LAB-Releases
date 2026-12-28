@@ -1,8 +1,8 @@
 'use strict';
 (() => {
 const prints=[
-  {"id":"01","zh":"四色網點","en":"CMYK Halftone","ja":"CMYK網点","ko":"CMYK 망점"},
-  {"id":"02","zh":"經典網點","en":"Classic Dot","ja":"丸網点","ko":"원형 망점"},
+  {"id":"01","zh":"四色網版","en":"CMYK Halftone","ja":"CMYK網点","ko":"CMYK 망점"},
+  {"id":"02","zh":"圓點網版","en":"Classic Dot","ja":"丸網点","ko":"원형 망점"},
   {"id":"03","zh":"聲波線","en":"Scope Lines","ja":"音波の線","ko":"음파 선"},
   {"id":"04","zh":"終端 ASCII","en":"Terminal ASCII","ja":"端末ASCII","ko":"터미널 ASCII"},
   {"id":"05","zh":"漫畫網點","en":"Comic Pop","ja":"コミック網点","ko":"만화 망점"},
@@ -17,7 +17,7 @@ const prints=[
   {"id":"14","zh":"復古套印","en":"Retro Misprint","ja":"レトロ版ズレ","ko":"레트로 핀트 어긋남"},
   {"id":"15","zh":"水墨","en":"Ink Wash","ja":"水墨画","ko":"수묵화"},
   {"id":"16","zh":"彩繪玻璃","en":"Stained Glass","ja":"ステンドグラス","ko":"스테인드글라스"},
-  {"id":"17","zh":"水彩","en":"Watercolour","ja":"水彩画","ko":"수채화"},
+  {"id":"17","zh":"水彩","en":"Watercolor","ja":"水彩画","ko":"수채화"},
   {"id":"18","zh":"刺繡","en":"Embroidery","ja":"刺しゅう","ko":"자수"},
   {"id":"19","zh":"針織毛衣","en":"Knitted Wool","ja":"編み物","ko":"니트"},
   {"id":"20","zh":"拼豆","en":"Fuse Beads","ja":"アイロンビーズ","ko":"비즈 공예"},
@@ -59,7 +59,7 @@ const locales={
       description:'Photoshop で 97 種類の印刷スタイルと 15 種類の用紙を組み合わせてみましょう。同じヨットの画像で 36 点の作例を比較できます。',
       own:'あなたの画像',ownProof:'あなたの画像の作例',reveal:'作例を見る',proof:'ヨットの作例',percent:n=>'元画像 '+n+'%'},
   ko:{tag:'ko',guide:'#한국어',title:'PRINT LAB — Photoshop용 인쇄 효과 플러그인',
-      description:'Photoshop에서 97가지 인쇄 스타일과 15가지 종이 질감을 조합하세요. 돛단배 사진 한 장으로 만든 36가지 인쇄 효과를 비교해 보세요.',
+      description:'Photoshop에서 97가지 인쇄 스타일과 15가지 종이 질감을 조합하세요. 돛단배 그림 한 장으로 만든 36가지 인쇄 효과를 비교해 보세요.',
       own:'내 이미지',ownProof:'내 이미지 인쇄 예시',reveal:'인쇄 효과 보기',proof:'돛단배 인쇄 예시',percent:n=>'원본 '+n+'%'}
 };
 function initialLanguage(){

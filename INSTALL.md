@@ -13,17 +13,31 @@
 
 ## 安裝與試印
 
-1. 按兩下下載的 `studio.printlab.alpha_PS.ccx`，依 Creative Cloud 提示安裝。重新開啟 Photoshop，選擇「增效模組 → PRINT LAB」。
-2. 選取單一像素、文字、形狀圖層或智慧型物件，按「讀取圖層」。要試印多個圖層的合成效果，請先製作合併副本，再讀取該副本。
-3. 選「漫畫網點」，點紙色色塊，試試「新聞紙」。等預覽更新後按「快速套用」，成品會出現在新圖層。切換新圖層的眼睛圖示即可比較原圖，或用 Photoshop 的「復原」撤銷這次輸出。
+1. 按兩下下載的 `studio.printlab.alpha_PS.ccx`，看到 Creative Cloud 的警告時先[確認來源](#安裝時出現警告)，再按「安裝」。重新開啟 Photoshop，選擇「增效模組 → PRINT LAB」。
+2. 選取像素、文字、形狀圖層、智慧型物件或群組，按「讀取圖層」。同時選取幾個圖層，就會用合成後的樣子試印。如果讀取失敗，請先製作合併副本，再讀取該副本。
+3. 選「漫畫網點」，再到「調整 → 紙張」點色塊，試試「新聞紙」。等預覽更新後按「快速套用」，成品會出現在新圖層。切換新圖層的眼睛圖示即可比較原圖，或用 Photoshop 的「復原」撤銷這次輸出。
 
 換圖層或修改來源後，請再按一次「讀取圖層」。旁邊的語言按鈕可切換繁體中文、English、日本語與 한국어。
 
+## 安裝時出現警告
+
+Creative Cloud 會先提醒你，這個外掛不是來自 Creative Cloud Marketplace。PRINT LAB 目前從 GitHub 發行，沒有經過 Adobe 審查，所以會出現這個警告。畫面上的文字會因 Creative Cloud 的版本和語言而不同。按「安裝」前，請確認：
+
+- 檔案是從 [PRINT LAB 官方下載頁](https://github.com/ogoo2997/PRINT-LAB-Releases/releases) 下載的。別人轉傳的檔案請不要安裝。
+- 檔名是 `studio.printlab.alpha_PS.ccx`。
+- 想確認檔案沒有被改過，可以核對 SHA-256，正確的值在本頁最下方。Windows 在 PowerShell 輸入 `Get-FileHash .\studio.printlab.alpha_PS.ccx`，Mac 在終端機輸入 `shasum -a 256 studio.printlab.alpha_PS.ccx`。
+
+不確定檔案來源時，請先不要安裝，回到官方下載頁重新下載。
+
+**下載的檔案變成 .bin：** 有些瀏覽器或 App 會改掉副檔名。請把檔名改回 `studio.printlab.alpha_PS.ccx`，不要解壓縮，再按兩下安裝。Windows 看不到副檔名時，請先在檔案總管開啟副檔名顯示。
+
+**按兩下打不開：** 如果出現無法開啟這種檔案的訊息，請在檔案上按右鍵，把開啟方式改成 Unified Plugin Installer Agent。
+
 ## 備份、更新與移除
 
-更新、換機或移除前，先儲存文件。逐一載入要保留的收藏或設定槽，按「匯出目前風格」，每款另存一個 JSON。風格檔只含設定，請另外備份圖片和 PSD。
+更新、換機或移除前，先儲存文件。在「收藏」頁逐一載入要保留的收藏或設定槽，按「匯出目前風格」，每款另存一個 JSON。風格檔只含設定，請另外備份圖片和 PSD。
 
-更新時依新版發布說明操作。若要移除，請在 Creative Cloud 中解除安裝 PRINT LAB。重新安裝後，可用「匯入風格檔」載入 JSON，再按「收藏」保存。
+更新時依新版發布說明操作。若要移除，請在 Photoshop 選「增效模組 → 管理增效模組」，按 PRINT LAB 旁的三點圖示，再選「解除安裝」。重新安裝後，可用「匯入風格檔」載入 JSON，再按「收藏」保存。
 
 [回報問題](https://github.com/ogoo2997/PRINT-LAB-Releases/issues) 時請附上系統、Photoshop 與外掛版本、操作步驟和錯誤訊息。回報內容公開，請先遮住截圖中的私人資料。
 
@@ -42,17 +56,31 @@ This is a release candidate. Compatibility testing is ongoing. Export your favor
 
 ### Install and make a first print
 
-1. Double-click `studio.printlab.alpha_PS.ccx` and follow the Creative Cloud prompts. Restart Photoshop and choose **Plugins → PRINT LAB**.
-2. Select a single pixel, text or shape layer, or a Smart Object. Click **Read Layer**. To print several layers together, make a merged copy and select that copy first.
-3. Choose **Comic Pop**, click the paper swatch and try **Newsprint**. Once the preview updates, click **Quick Apply**. Toggle the new layer’s visibility to compare it with the original, or use Photoshop’s **Undo** to remove the last print.
+1. Double-click `studio.printlab.alpha_PS.ccx`. When Creative Cloud shows a warning, [check the source](#if-you-see-a-warning-during-installation), then click **Install**. Restart Photoshop and choose **Plugins → PRINT LAB**.
+2. Select a pixel, text or shape layer, a Smart Object or a group, then click **Read Layer**. Select several layers to print them together. If reading fails, make a merged copy and read that copy instead.
+3. Choose **Comic Pop**, then go to **Adjust → Paper**, click the swatch and try **Newsprint**. Once the preview updates, click **Quick Apply**. Toggle the new layer’s visibility to compare it with the original, or use Photoshop’s **Undo** to remove the last print.
 
 Click **Read Layer** again after editing the source or switching layers. The language button beside it lets you choose Traditional Chinese, English, Japanese or Korean.
 
+### If you see a warning during installation
+
+Creative Cloud first warns you that the plugin is not from the Creative Cloud Marketplace. PRINT LAB is currently distributed on GitHub and has not been reviewed by Adobe, so this warning appears. The exact wording depends on your Creative Cloud version and language. Before you click **Install**, check that:
+
+- You downloaded the file from the [official PRINT LAB download page](https://github.com/ogoo2997/PRINT-LAB-Releases/releases). Do not install a copy someone else passed on.
+- The file is named `studio.printlab.alpha_PS.ccx`.
+- To confirm that the file has not been altered, compare its SHA-256 with the value at the bottom of this page. On Windows, run `Get-FileHash .\studio.printlab.alpha_PS.ccx` in PowerShell. On a Mac, run `shasum -a 256 studio.printlab.alpha_PS.ccx` in Terminal.
+
+If you are not sure where the file came from, do not install it. Download it again from the official page.
+
+**The download is renamed to .bin:** Some browsers and apps change the extension. Rename the file back to `studio.printlab.alpha_PS.ccx` without unzipping it, then double-click it. If Windows hides the extension, turn on file name extensions in File Explorer first.
+
+**Double-clicking does not work:** If you see a message that this type of file cannot be opened, right-click the file and choose to open it with Unified Plugin Installer Agent.
+
 ### Back up, update or uninstall
 
-Before updating, switching computers or uninstalling, save your documents. Load each saved look or settings slot you want to keep and click **Export**. Save each as a separate JSON file. Style files contain settings only, so back up your images and PSDs separately.
+Before updating, switching computers or uninstalling, save your documents. On the **Saved** page, load each saved look or slot you want to keep and click **Export**. Save each as a separate JSON file. Style files contain settings only, so back up your images and PSDs separately.
 
-For updates, follow the new release notes. To remove PRINT LAB, uninstall it in Creative Cloud. After reinstalling, use **Import** to load each JSON file and **Save** to keep the look.
+For updates, follow the new release notes. To remove PRINT LAB, choose **Plugins → Manage Plugins** in Photoshop, click the three dots next to it and choose **Uninstall**. After reinstalling, use **Import** to load each JSON file and **Save** to keep the look.
 
 When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues), include your operating system, Photoshop and plugin versions, steps to reproduce the issue and the error message. Reports are public. Hide private details in screenshots before posting.
 
@@ -71,17 +99,31 @@ When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 ### インストールして印刷効果を試す
 
-1. ダウンロードした `studio.printlab.alpha_PS.ccx` をダブルクリックし、Creative Cloud の案内に従ってインストールします。Photoshop を再起動し、「プラグイン」→「PRINT LAB」を選びます。
-2. ピクセルレイヤー、テキストレイヤー、シェイプレイヤー、スマートオブジェクトのいずれかを 1 つ選択し、「レイヤー読込」をクリックします。複数のレイヤーにまとめて効果をかける場合は、コピーを作成して 1 枚に統合し、そのレイヤーを読み込みます。
-3. 「コミック網点」を選び、紙色の見本をクリックして「新聞用紙」を選びます。プレビューが更新されたら「クイック適用」をクリックします。新しいレイヤーの目のアイコンをクリックすると、元の画像と見比べられます。適用を取り消すには、Photoshop の「取り消し」を使います。
+1. ダウンロードした `studio.printlab.alpha_PS.ccx` をダブルクリックし、Creative Cloud の警告が表示されたら[入手元を確認](#インストール時に警告が表示されたら)し、「インストール」をクリックします。Photoshop を再起動し、「プラグイン」→「PRINT LAB」を選びます。
+2. ピクセルレイヤー、テキストレイヤー、シェイプレイヤー、スマートオブジェクト、グループのいずれかを選択し、「レイヤー読込」をクリックします。複数のレイヤーを選ぶと、まとめて効果をかけられます。読み込めない場合は、コピーを作成して 1 枚に統合し、そのレイヤーを読み込んでください。
+3. 「コミック網点」を選び、「調整」→「用紙」の色見本をクリックして「新聞用紙」を選びます。プレビューが更新されたら「クイック適用」をクリックします。新しいレイヤーの目のアイコンをクリックすると、元の画像と見比べられます。適用を取り消すには、Photoshop の「取り消し」を使います。
 
 元のレイヤーを編集したり、別のレイヤーを選んだりしたときは、もう一度「レイヤー読込」をクリックしてください。隣の言語ボタンで繁體中文、English、日本語、한국어を切り替えられます。
+
+### インストール時に警告が表示されたら
+
+Creative Cloud は最初に、このプラグインが Creative Cloud Marketplace のものではないことを警告します。PRINT LAB は現在 GitHub で配布しており、Adobe の審査を受けていないため、この警告が表示されます。実際の文言は Creative Cloud のバージョンや言語によって異なります。「インストール」をクリックする前に、次の点を確認してください。
+
+- [PRINT LAB 公式ダウンロードページ](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)からダウンロードしたファイルであること。他の人から受け取ったファイルはインストールしないでください。
+- ファイル名が `studio.printlab.alpha_PS.ccx` であること。
+- ファイルが改変されていないことを確かめるには、SHA-256 をこのページの一番下の値と比べます。Windows では PowerShell で `Get-FileHash .\studio.printlab.alpha_PS.ccx`、Mac ではターミナルで `shasum -a 256 studio.printlab.alpha_PS.ccx` を実行します。
+
+ファイルの入手元がはっきりしない場合はインストールせず、公式ページからダウンロードし直してください。
+
+**ファイルが .bin になった場合：** ブラウザーやアプリによっては、拡張子が変わることがあります。解凍せずにファイル名を `studio.printlab.alpha_PS.ccx` に戻し、ダブルクリックしてください。Windows で拡張子が見えない場合は、先にエクスプローラーで拡張子を表示する設定にしてください。
+
+**ダブルクリックしても開けない場合：** この種類のファイルを開けないというメッセージが出たら、ファイルを右クリックし、開くアプリとして Unified Plugin Installer Agent を選んでください。
 
 ### バックアップ、更新、アンインストール
 
 更新、別のパソコンへの移行、アンインストールの前に、作業中のドキュメントを保存してください。「保存済み」や「スロット」から残したい設定を 1 つずつ読み込み、「書き出し」でそれぞれ別の JSON ファイルに保存します。スタイルファイルに含まれるのは設定だけです。画像と PSD ファイルは別途バックアップしてください。
 
-更新の手順は新しいバージョンのリリースノートをご覧ください。削除する場合は、Creative Cloud から PRINT LAB をアンインストールします。再インストール後は「読み込み」で JSON ファイルを開き、「☆ 保存」でスタイルを保存できます。
+更新の手順は新しいバージョンのリリースノートをご覧ください。削除する場合は、Photoshop で「プラグイン」→「プラグインを管理」を選び、PRINT LAB の横の 3 つの点をクリックしてアンインストールします。再インストール後は「読み込み」で JSON ファイルを開き、「☆ 保存」でスタイルを保存できます。
 
 [不具合を報告する](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)際は、OS、Photoshop、プラグインの各バージョン、再現手順、エラーメッセージをお知らせください。報告は公開されます。スクリーンショットに個人情報が写っている場合は、投稿前に隠してください。
 
@@ -100,17 +142,31 @@ When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 ### 설치하고 인쇄 효과 적용하기
 
-1. 다운로드한 `studio.printlab.alpha_PS.ccx` 파일을 두 번 클릭하고 Creative Cloud의 안내에 따라 설치하세요. Photoshop을 다시 시작한 다음 **플러그인 → PRINT LAB**을 선택하세요.
-2. 픽셀 레이어, 문자 레이어, 모양 레이어, 고급 개체 중 하나를 선택하고 **레이어 읽기**를 클릭하세요. 여러 레이어에 효과를 한꺼번에 적용하려면 레이어를 복제한 뒤 사본을 하나로 병합하고 그 레이어를 불러오세요.
-3. **만화 망점**을 선택하고 종이색 견본을 클릭한 다음 **신문 용지**를 선택하세요. 미리 보기가 업데이트되면 **빠른 적용**을 클릭하세요. 새 레이어의 눈 아이콘을 클릭하면 원본과 비교할 수 있습니다. 적용한 효과를 취소하려면 Photoshop의 **실행 취소**를 사용하세요.
+1. 다운로드한 `studio.printlab.alpha_PS.ccx` 파일을 두 번 클릭하고 Creative Cloud의 경고가 표시되면 [출처를 확인](#설치할-때-경고가-표시되면)한 다음 **설치**를 클릭하세요. Photoshop을 다시 시작한 다음 **플러그인 → PRINT LAB**을 선택하세요.
+2. 픽셀 레이어, 문자 레이어, 모양 레이어, 고급 개체, 그룹 중 하나를 선택하고 **레이어 읽기**를 클릭하세요. 여러 레이어를 함께 선택하면 한꺼번에 효과를 적용할 수 있습니다. 읽지 못하면 레이어를 복제해 하나로 병합한 다음 그 레이어를 읽으세요.
+3. **만화 망점**을 선택한 다음 **조정 → 용지**에서 색상 견본을 클릭하고 **신문 용지**를 선택하세요. 미리 보기가 업데이트되면 **빠른 적용**을 클릭하세요. 새 레이어의 눈 아이콘을 클릭하면 원본과 비교할 수 있습니다. 적용한 효과를 취소하려면 Photoshop의 **실행 취소**를 사용하세요.
 
 원본을 수정하거나 다른 레이어를 선택한 뒤에는 **레이어 읽기**를 다시 클릭하세요. 바로 옆의 언어 버튼으로 繁體中文, English, 日本語, 한국어 중 원하는 언어를 선택할 수 있습니다.
+
+### 설치할 때 경고가 표시되면
+
+Creative Cloud는 먼저 이 플러그인이 Creative Cloud Marketplace에서 받은 것이 아니라고 경고합니다. PRINT LAB은 현재 GitHub에서 배포하며 Adobe의 심사를 받지 않았기 때문에 이 경고가 표시됩니다. 실제 문구는 Creative Cloud 버전과 언어에 따라 다릅니다. **설치**를 클릭하기 전에 다음을 확인하세요.
+
+- [PRINT LAB 공식 다운로드 페이지](https://github.com/ogoo2997/PRINT-LAB-Releases/releases)에서 다운로드한 파일인지 확인하세요. 다른 사람이 전달한 파일은 설치하지 마세요.
+- 파일 이름이 `studio.printlab.alpha_PS.ccx`인지 확인하세요.
+- 파일이 변경되지 않았는지 확인하려면 SHA-256을 이 페이지 맨 아래의 값과 비교하세요. Windows에서는 PowerShell에 `Get-FileHash .\studio.printlab.alpha_PS.ccx`를, Mac에서는 터미널에 `shasum -a 256 studio.printlab.alpha_PS.ccx`를 입력하세요.
+
+파일의 출처를 잘 모르겠다면 설치하지 말고 공식 페이지에서 다시 다운로드하세요.
+
+**다운로드한 파일이 .bin으로 바뀐 경우:** 일부 브라우저나 앱은 확장자를 바꿉니다. 압축을 풀지 말고 파일 이름을 `studio.printlab.alpha_PS.ccx`로 되돌린 다음 두 번 클릭하세요. Windows에서 확장자가 보이지 않으면 먼저 파일 탐색기에서 파일 확장명 표시를 켜세요.
+
+**두 번 클릭해도 열리지 않는 경우:** 이 유형의 파일을 열 수 없다는 메시지가 나타나면 파일을 마우스 오른쪽 버튼으로 클릭하고 연결 프로그램으로 Unified Plugin Installer Agent를 선택하세요.
 
 ### 백업, 업데이트 및 제거
 
 플러그인을 업데이트하거나 제거하기 전, 또는 다른 컴퓨터로 옮기기 전에 작업 중인 문서를 저장하세요. 보관함이나 슬롯에서 유지할 설정을 하나씩 불러온 다음 **내보내기**를 클릭해 각각 별도의 JSON 파일로 저장하세요. 스타일 파일에는 설정만 포함되므로 이미지와 PSD 파일은 따로 백업하세요.
 
-업데이트 방법은 새 버전의 릴리스 노트를 참고하세요. 플러그인을 제거하려면 Creative Cloud에서 PRINT LAB을 삭제하세요. 다시 설치한 후에는 **가져오기**로 JSON 파일을 불러온 다음 **☆ 저장**을 클릭해 스타일을 보관할 수 있습니다.
+업데이트 방법은 새 버전의 릴리스 노트를 참고하세요. 플러그인을 제거하려면 Photoshop에서 **플러그인 → 플러그인 관리**를 선택하고 PRINT LAB 옆의 점 3개 아이콘을 클릭한 다음 **제거**를 선택하세요. 다시 설치한 후에는 **가져오기**로 JSON 파일을 불러온 다음 **☆ 저장**을 클릭해 스타일을 보관할 수 있습니다.
 
 [문제를 신고할 때](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)는 운영 체제, Photoshop, 플러그인의 버전과 문제를 재현하는 방법, 오류 메시지를 알려 주세요. 신고 내용은 공개되므로 스크린샷에 개인 정보가 있다면 가린 뒤 올려 주세요.
 
