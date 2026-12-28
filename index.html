@@ -13,8 +13,8 @@
 <link rel="icon" href="mark-light.png" type="image/png" sizes="46x46">
 <link rel="icon" href="mark-dark.png" type="image/png" sizes="46x46" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="proofs/01.png" as="image">
-<link rel="stylesheet" href="site.css?v=6">
-<script defer src="gallery.js?v=3"></script>
+<link rel="stylesheet" href="site.css?v=7">
+<script defer src="gallery.js?v=4"></script>
 </head>
 <body id="top">
 <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -24,6 +24,7 @@
   <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
   <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
   <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
   <symbol id="drag" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
 </svg>
 <a class="skip" href="#gallery" data-en="Skip to prints" data-ja="作例に移動" data-ko="작품 모음으로 건너뛰기">跳至試印圖鑑</a>
@@ -62,6 +63,7 @@
 <div id="compare" class="compare">
 <img class="base" id="base" src="proofs/original.png" width="960" height="720" draggable="false" alt="帆船原圖" data-alt="Original sailboat" data-ja="ヨットの元画像" data-ko="돛단배 원본">
 <img id="proof" src="proofs/01.png" width="960" height="720" fetchpriority="high" draggable="false" alt="帆船試印">
+<span id="working" class="working" role="status" hidden data-en="Printing…" data-ja="作成中…" data-ko="적용 중…">試印中…</span>
 <div class="divider"><span><svg class="ico"><use href="#drag"/></svg></span></div>
 <input id="range" type="range" min="0" max="100" value="39" aria-label="拖曳比較原圖與試印" data-label="Drag to compare the original and the print" data-ja="境界線をドラッグして元画像と作例を比較" data-ko="경계선을 드래그해 원본과 인쇄 효과 비교">
 <button id="original" class="glass" aria-pressed="false"><svg class="ico"><use href="#eye"/></svg><span data-en="Original" data-ja="元画像を見る" data-ko="원본 보기">看原圖</span></button>
@@ -76,6 +78,23 @@
 <button id="random"><svg class="ico"><use href="#shuffle"/></svg><span data-en="Shuffle" data-ja="シャッフル" data-ko="무작위 보기">隨機風格</span></button>
 </div></div>
 <div id="recent" hidden><span data-en="Recent" data-ja="最近の作例" data-ko="최근 본 작품">最近抽到</span><div></div></div>
+</div>
+<div id="try">
+<div class="trybar">
+<button type="button" id="pick"><svg class="ico" aria-hidden="true"><use href="#upload"/></svg><span id="pickFirst" data-en="Try your own image" data-ja="自分の画像で試す" data-ko="내 이미지로 보기">試自己的圖片</span><span id="pickOther" hidden data-en="Choose another image" data-ja="別の画像を選ぶ" data-ko="다른 이미지 선택">換一張圖片</span></button>
+<button type="button" id="sail" hidden data-en="Back to the sailboat" data-ja="ヨットの画像に戻る" data-ko="돛단배 이미지로 돌아가기">回到帆船圖</button>
+<input id="file" type="file" accept="image/*" hidden>
+</div>
+<p class="trynote"><span data-en="Your image stays in this browser and is never uploaded." data-ja="画像はこのブラウザー内だけで処理され、アップロードされません。" data-ko="이미지는 이 브라우저 안에서만 처리되며 업로드되지 않아요.">圖片只在這個瀏覽器裡處理，不會上傳。</span><span id="scaled" hidden data-en="It is resized for this page. The plugin prints at full size." data-ja="このページでは縮小して表示します。プラグインでは元のサイズで出力できます。" data-ko="이 페이지에서는 크기를 줄여 보여 줘요. 플러그인에서는 원래 크기로 적용할 수 있어요.">這裡會先縮小圖片，外掛則用原始大小輸出。</span></p>
+<p id="tryerror" role="alert" hidden data-en="This image can’t be opened. Try a JPG, PNG or WebP file." data-ja="この画像を開けませんでした。JPG、PNG、WebP のファイルをお試しください。" data-ko="이 이미지를 열 수 없어요. JPG, PNG 또는 WebP 파일을 사용해 보세요.">這張圖片打不開，請改用 JPG、PNG 或 WebP。</p>
+<div id="tune" role="group" aria-label="微調" data-label="Adjust" data-ja="調整" data-ko="조정">
+<label><span data-en="Pattern size" data-ja="模様の大きさ" data-ko="무늬 크기">紋路大小</span><input id="tuneSize" type="range" min="50" max="200" value="100"><output for="tuneSize">100</output></label>
+<label><span data-en="Contrast" data-ja="コントラスト" data-ko="대비">對比</span><input id="tuneContrast" type="range" min="-40" max="40" value="0"><output for="tuneContrast">0</output></label>
+<label><span data-en="Density" data-ja="濃度" data-ko="농도">濃度</span><input id="tuneDensity" type="range" min="50" max="130" value="100"><output for="tuneDensity">100</output></label>
+<button type="button" id="untune" hidden data-en="Reset" data-ja="元に戻す" data-ko="초기화">還原</button>
+</div>
+<div class="more"><p data-en="Want finer control? The plugin also adjusts inks, screen angles, paper, old-paper wear and effects." data-ja="さらに細かく調整するならプラグインで。配色、網の角度、用紙、古紙の質感、効果も変えられます。" data-ko="더 세밀하게 조정하려면 플러그인을 사용해 보세요. 색상, 망점 각도, 용지, 낡은 종이 질감, 효과도 바꿀 수 있어요.">想調得更細？外掛裡還能改配色、網版角度、紙材、舊紙和特效，下載後就能使用。</p>
+<a class="get-ccx" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.183-rc4/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span data-en="Download the free plugin" data-ja="プラグインを無料ダウンロード" data-ko="플러그인 무료 다운로드">免費下載外掛</span></a></div>
 </div></div>
 </section>
 <section class="wrap block" id="gallery">
