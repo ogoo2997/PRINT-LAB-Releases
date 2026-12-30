@@ -58,8 +58,8 @@ console.log('PASS all '+roll.recipes.length+' styles and a gradient come back fr
   storage.localFileSystem.getFileForOpening=async()=>{throw Error('denied');};await u.styleImport.fire();assert.match(u.status.textContent,/檔案打不開：denied/);
   console.log('PASS a broken file, a closed picker and a host error each say so and change nothing');
   // History: a full round of every style stays reachable.
-  for(let i=0;i<110;i++)(i%2?u.recipe3:u.recipe4).fire();
-  assert.match(u.styleState.textContent,/第 100 \/ 100 款/);let back=0;while(u.stylePrev.attributes['aria-disabled']!=='true'&&back<199){u.stylePrev.fire();back++;}assert.equal(back,99);
-  assert(roll.recipes.length<100);
-  console.log('PASS the history holds 100 styles, more than one round of the library');
+  for(let i=0;i<130;i++)(i%2?u.recipe3:u.recipe4).fire();
+  assert.match(u.styleState.textContent,/第 120 \/ 120 款/);let back=0;while(u.stylePrev.attributes['aria-disabled']!=='true'&&back<199){u.stylePrev.fire();back++;}assert.equal(back,119);
+  assert(roll.recipes.length<120);
+  console.log('PASS the history holds 120 styles, more than one round of the library');
 })().catch(err=>{console.error(err);process.exit(1);});

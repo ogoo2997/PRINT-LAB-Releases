@@ -2,7 +2,7 @@
   "manifestVersion": 5,
   "id": "studio.printlab.alpha",
   "name": "PRINT LAB",
-  "version": "0.6.183",
+  "version": "0.6.184",
   "main": "index.html",
   "host": {
     "app": "PS",

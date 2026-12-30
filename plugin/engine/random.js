@@ -980,12 +980,23 @@ module.exports=function createRandom(engine){
     plate:{screen:'tone',contrast:0,gamma:100,density:100},plates:[{ink:'#00FFFF'},{ink:'#FF00FF'},{ink:'#FFFF00'},{ink:'#000000'}],
     fold:{},fx:{lite:'dusk',litePower:70},
     paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
-  }
+  },
+  // Keep paper, ink, cell size and tone identical for side-by-side comparison.
+  ...[
+    ['bayer','拜耳抖色','Bayer','有序 8×8 ordered'],
+    ['blue','藍噪抖色','Blue Noise','藍噪音 顆粒 bluenoise'],
+    ['riemersma','曲線擴散','Riemersma','希爾伯特 誤差擴散 hilbert diffusion'],
+    ['knoll','諾爾抖色','Knoll','有序 圖樣 8×8 pattern']
+  ].map(([pattern,name,en,words])=>({
+    id:'dither-'+pattern,name,en,cat:'dither',tags:'黑白抖色 網點 點陣 bitmap dither '+words,mode:'single',
+    plate:{screen:'dither',ditherCell:1,ditherPattern:pattern,contrast:20,ink:'#000000'},
+    fold:{},paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
+  }))
   ].map(r=>Object.freeze(r)));
   const sheetFields=['fold','foldLayout','foldShift','torn','pins','punch','dogEar','tape','marks','thumb','sun','stain','mottle','dropout','sheetSeed','bleed','ghost','ghostShift','slur','pressDown','hickey','scratch','scum','hollow','edgeLoss','fabric','impress','film','simplify','wearSize','inkSeed'];
   // Style groups and search words (v0.6.144). A recipe added later may
   // carry its own group and words as `cat` and `tags`.
-  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光']];
+  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色']];
   const catalog={
     postcard:['paper','舊 復古 懷舊 明信片 瓦楞紙 摺痕 撕邊 vintage'],vivid:['print','廣告 傳單 彩色 鮮豔 offset'],misprint:['print','錯位 套印 復古 retro'],comic:['print','漫畫 網點 普普 美漫 halftone'],
     zine:['print','影印 小誌 龐克 黑白 xerox'],riso:['print','孔版 雙色 risograph'],poster:['paper','海報 摺痕 舊 日曬'],mezzotint:['print','凹版 顆粒 細點 gravure'],gradient:['print','漸變 圓點 大小'],overprint:['print','疊印 雙墨 橘 藍'],

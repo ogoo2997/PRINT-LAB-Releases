@@ -276,6 +276,10 @@ LPI|LPI|線数|선수
 阿特金森|Atkinson|Atkinson|앳킨슨
 Floyd–Steinberg / 誤差擴散|Floyd–Steinberg|Floyd–Steinberg|플로이드–스타인버그
 斯圖基|Stucki|Stucki|스터키
+拜耳抖色|=|ベイヤー|베이어
+藍噪抖色|=|ブルーノイズ|블루 노이즈
+曲線擴散|=|リーマースマ|리머스마
+諾爾抖色|=|ノール|놀
 抖色格|Cell|セル|셀
 色階|Levels|階調数|단계
 墨邊外擴|Ink Spread|インクの広がり|잉크 번짐

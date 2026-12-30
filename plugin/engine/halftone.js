@@ -4,7 +4,7 @@ const DEFAULTS = Object.freeze({screen: 'dot', spacing: 5, angle: 45, grainSize:
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const dotShapes=['round','square','diamond','ellipse','cross','euclid','ring','hex','star','triangle','woven'];
 const foldLayouts=['cross','vertical','horizontal','thirds','crumple'];
-const ditherPatterns=['bayer','blue','cluster','atkinson','floyd','random','stucki'];
+const ditherPatterns=Object.freeze(['bayer','blue','cluster','atkinson','floyd','random','stucki','riemersma','knoll']);
 function settings(p = {}) {
   const q = Object.assign({}, DEFAULTS, p);
   for (const [k, lo, hi] of [['spacing',2,40],['angle',0,180],['grainSize',1,12],['seed',1,999],['blackPoint',0,250],['whitePoint',5,255],['sharpen',-50,100],['film',0,100],['simplify',0,100],['contrast',-50,80],['density',0,150],['gamma',40,200],['dotGain',0,25],['minDot',0,20],['posterize',0,16],['maxInk',50,100],['jitter',0,100],['hybrid',0,30],['twist',0,100],['ellipseStretch',105,200],['ringSize',8,40],['crossThin',2,8],['starPoint',2,6],['squareRound',0,100],['diamondRound',0,100],['hexRound',0,100],['stippleSeed',1,999],['stippleSize',100,200],['dash',0,100],['relief',0,100],['lineEdge',0,100],['engrave',0,100],['thread',0,100],['contour',0,100],['hatchAngle',20,90],
@@ -458,15 +458,59 @@ const cluster=clusterRanks();
 // once and keep the bits for later crops of the same source. A WeakMap
 // never keeps the source alive. Fully transparent cells take no ink and
 // pass no error.
+// Riemersma: visit neighbours along a Hilbert curve. Feed back the last
+// 16 quantisation errors, newest to oldest weighted 16:1 and normalised
+// to preserve mean ink. Update their geometric sum in constant time.
+function riemersmaBits(src,cell,cw,ch,toneOf,bits,shift){
+  const {luma,alpha,width,height}=src,half=cell>>1;
+  const queue=new Float64Array(16),decay=16**(-1/15),tail=decay**16,gain=(1-decay)/(1-tail);
+  let sum=0,head=0;
+  function plot(u,v){
+    // Mirror the traversal for each separation, without moving the image.
+    const x=shift&1?cw-1-u:u,y=shift&2?ch-1-v:v;
+    const i=Math.min(height-1,y*cell+half)*width+Math.min(width-1,x*cell+half);
+    if(alpha&&!alpha[i]){
+      if(head){queue.fill(0);head=0;sum=0;}
+      return;
+    }
+    const t=toneOf[luma[i]],value=t+sum*gain,bit=value>=.5?1:0;
+    bits[y*cw+x]=bit;
+    const error=value-bit,slot=head++&15;
+    sum=error+decay*sum-tail*queue[slot];
+    queue[slot]=error;
+  }
+  // Start cell plus two perpendicular unit vectors. Prune whole squares
+  // beyond rectangular images, so a 1 x N strip still takes O(N) work.
+  function walk(x,y,ux,uy,vx,vy,n){
+    if(x>=cw&&(ux+vx>0||x-n+1>=cw))return;
+    if(y>=ch&&(uy+vy>0||y-n+1>=ch))return;
+    if(n===1){plot(x,y);return;}
+    const h=n/2;
+    walk(x,y,vx,vy,ux,uy,h);
+    walk(x+h*vx,y+h*vy,ux,uy,vx,vy,h);
+    walk(x+h*(ux+vx),y+h*(uy+vy),ux,uy,vx,vy,h);
+    walk(x+(n-1)*ux+(h-1)*vx,y+(n-1)*uy+(h-1)*vy,-vx,-vy,-ux,-uy,h);
+  }
+  let side=1;
+  while(side<cw||side<ch)side*=2;
+  walk(0,0,1,0,0,1,side);
+}
+const diffused=['atkinson','floyd','stucki','riemersma'];
 const diffusionCache=new WeakMap();
 function diffusionBits(src,p){
   const cell=p.ditherCell,cw=Math.ceil(src.width/cell),ch=Math.ceil(src.height/cell);
-  const key=[p.ditherPattern,cell,p.blackPoint,p.whitePoint,p.contrast,p.density,p.gamma,p.dotGain,p.minDot,p.posterize,p.maxInk,p.invert].join();
+  const key=[p.ditherPattern,p.ditherShift||0,cell,p.blackPoint,p.whitePoint,p.contrast,p.density,p.gamma,p.dotGain,p.minDot,p.posterize,p.maxInk,p.invert].join();
   const cached=diffusionCache.get(src);
   if(cached&&cached.key===key)return cached;
   const toneOf=new Float32Array(256);
   for(let l=0;l<256;l++)toneOf[l]=tone(l/255,p);
   const atkinson=p.ditherPattern==='atkinson',stucki=p.ditherPattern==='stucki',bits=new Uint8Array(cw*ch);
+  const result={key,bits,cw};
+  if(p.ditherPattern==='riemersma'){
+    riemersmaBits(src,cell,cw,ch,toneOf,bits,p.ditherShift||0);
+    diffusionCache.set(src,result);
+    return result;
+  }
   const rows=[0,1,2].map(()=>new Float32Array(cw+4)),half=Math.floor(cell/2);
   for(let cy=0;cy<ch;cy++){
     const [now,next,after]=rows,y=Math.min(src.height-1,cy*cell+half);
@@ -490,7 +534,6 @@ function diffusionBits(src,p){
     }
     now.fill(0);rows.push(rows.shift());
   }
-  const result={key,bits,cw};
   diffusionCache.set(src,result);
   return result;
 }
@@ -534,12 +577,25 @@ function blueRanks(){
   for(let r=count;r<size;r++){const k=extreme(0,false);on[k]=1;splat(k,1);ranks[k]=r;}
   return blueNoise=ranks;
 }
+// Knoll pattern dithering with two colours. Build 64 nearest-colour
+// candidates with 9% accumulated error feedback for each input level.
+// Sorting from darkest to lightest reduces to counting ink candidates:
+// the first count ranks in the ordered tile get ink, the rest get paper.
+function knollInkCount(t){
+  let error=0,count=0;
+  for(let k=0;k<64;k++){
+    const ink=t+.09*error>=.5?1:0;
+    count+=ink;
+    error+=t-ink;
+  }
+  return count;
+}
 // Ordered dither in document pixels. Each matrix entry covers a square of
 // ditherCell pixels, so crops and full renders share one fixed pattern.
 function renderDither(src,p,view,mask){
   const {left=0,top=0,width=src.width,height=src.height}=view;
   const cell=p.ditherCell,alpha=new Uint8Array(width*height);
-  if(p.ditherPattern==='atkinson'||p.ditherPattern==='floyd'||p.ditherPattern==='stucki'){
+  if(diffused.includes(p.ditherPattern)){
     const {bits,cw}=diffusionBits(src,p);
     for(let y=0,k=0;y<height;y++){
       const row=Math.floor((top+y)/cell)*cw;
@@ -586,7 +642,8 @@ function renderDither(src,p,view,mask){
   const lut=new Uint8Array(256*64);
   for(let l=0;l<256;l++){
     const t=tone(l/255,p);
-    for(let r=0;r<64;r++)lut[l*64+r]=t>(r+.5)/64?1:0;
+    if(p.ditherPattern==='knoll')lut.fill(1,l*64,l*64+knollInkCount(t));
+    else for(let r=0;r<64;r++)lut[l*64+r]=t>(r+.5)/64?1:0;
   }
   const matrix=p.ditherPattern==='cluster'?cluster:bayer,sx=shift*3,sy=shift*5;
   for(let y=0,k=0;y<height;y++){
@@ -3526,7 +3583,7 @@ function proofFits(input,k){
 // where a dither hands its error on (v0.6.171).
 function reach(src,input){
   const q=settings(input),size=key=>Math.abs(Number(input[key])||0);
-  if((q.screen==='dither'||q.screen==='thermal')&&['atkinson','floyd','stucki'].includes(q.ditherPattern))return Infinity;
+  if((q.screen==='dither'||q.screen==='thermal')&&diffused.includes(q.ditherPattern))return Infinity;
   return Math.ceil(120+3*q.spacing+3*q.localRadius+Math.max(size('offsetX'),size('offsetY'))+size('stretch')/1000*Math.max(src.width,src.height));
 }
 function proofScale(src,plates,view){
@@ -3890,9 +3947,9 @@ function plateSettings(p,index){
   // CMYK angles then put every ink on its own ring.
   if(screen==='circle')q.ringPhase=q.angle/180;
   // Dither plates shift the threshold tile per plate, so equal tones do not
-  // print every ink on the same pixels. Error diffusion needs the whole
-  // separated plane, which plates only fill around each window, so those
-  // plates use the blue-noise tile instead.
+  // print every ink on the same pixels. Preserve the existing blue-noise
+  // fallback for the three row-based diffusers. Riemersma gets a complete
+  // separation and a different Hilbert traversal on each plate.
   if(screen==='dither'){
     q.ditherShift=index;
     if(q.ditherPattern==='atkinson'||q.ditherPattern==='floyd'||q.ditherPattern==='stucki')q.ditherPattern='blue';
@@ -4335,7 +4392,9 @@ function processMasks(src,inks,black=100,view={},previewScale=1){
     // Separate only the untranslated source window and its sampling halo.
     // Apply the same translation to native dots and the tiny-dot fallback.
     const result=translateMask(src,p,rect,window=>{
-      const region=tiny?window:expandRect(window,src,Math.max(Math.ceil(2*p.spacing)+2,cut&&p.localContrast?p.localRadius+1:0)+(pressed?transferPad(p):0));
+      // A Hilbert path can enter a crop from anywhere on the plate.
+      const whole=!tiny&&p.screen==='dither'&&p.ditherPattern==='riemersma';
+      const region=whole?{left:0,top:0,width,height}:tiny?window:expandRect(window,src,Math.max(Math.ceil(2*p.spacing)+2,cut&&p.localContrast?p.localRadius+1:0)+(pressed?transferPad(p):0));
       const right=region.left+region.width,bottom=region.top+region.height;
       // Dots look at nine places a cell, so separate just those (v0.6.179).
       if(!tiny&&!pressed&&p.screen==='dot'&&!p.organic&&(!color||over)){
@@ -4573,4 +4632,4 @@ function autoLevels(src,clip=.005){
   return {blackPoint:black,whitePoint:white};
 }
 
-module.exports={reach,allSolid,enlargeInto,proofScale,proofPlate,proofSource,proofTexture,simplified,contourField,impressTexture,weaveHeight,layerPaper,paperPixels,paperProof,trimPlate,autoLevels,stretch,renderClearColor,cmykDefaults,cmykPreset,processMasks,sheetWear,paperTear,tearFrame,coarsePlate,renderCmyk,gradientDefaults,gradientSettings,gradientMasks,renderGradient,offset,pairDefaults,pairPreset,renderPair,renderPairPlates,renderClearPair,stocks,paperTile,paperTexture,DEFAULTS,settings,hasTransfer,render,renderPreview,renderMask,renderPixelInk,original,area,tone};
+module.exports={ditherPatterns,reach,allSolid,enlargeInto,proofScale,proofPlate,proofSource,proofTexture,simplified,contourField,impressTexture,weaveHeight,layerPaper,paperPixels,paperProof,trimPlate,autoLevels,stretch,renderClearColor,cmykDefaults,cmykPreset,processMasks,sheetWear,paperTear,tearFrame,coarsePlate,renderCmyk,gradientDefaults,gradientSettings,gradientMasks,renderGradient,offset,pairDefaults,pairPreset,renderPair,renderPairPlates,renderClearPair,stocks,paperTile,paperTexture,DEFAULTS,settings,hasTransfer,render,renderPreview,renderMask,renderPixelInk,original,area,tone};

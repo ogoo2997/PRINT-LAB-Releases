@@ -1,0 +1,15 @@
+{
+  "name": "print-lab-tools",
+  "private": true,
+  "description": "Command line proofs and contact sheets for PRINT LAB",
+  "engines": { "node": ">=20.9.0" },
+  "scripts": {
+    "styles": "node tools/style-index.js",
+    "render": "node tools/render.js",
+    "sheet": "node tools/contact-sheet.js",
+    "test": "node tests/style-index.test.js && node tests/render-tools.test.js --require-sharp"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  }
+}

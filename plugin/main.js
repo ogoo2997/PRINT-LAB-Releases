@@ -9,7 +9,7 @@ const DEFAULTS = Object.freeze({screen: 'dot', spacing: 5, angle: 45, grainSize:
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const dotShapes=['round','square','diamond','ellipse','cross','euclid','ring','hex','star','triangle','woven'];
 const foldLayouts=['cross','vertical','horizontal','thirds','crumple'];
-const ditherPatterns=['bayer','blue','cluster','atkinson','floyd','random','stucki'];
+const ditherPatterns=Object.freeze(['bayer','blue','cluster','atkinson','floyd','random','stucki','riemersma','knoll']);
 function settings(p = {}) {
   const q = Object.assign({}, DEFAULTS, p);
   for (const [k, lo, hi] of [['spacing',2,40],['angle',0,180],['grainSize',1,12],['seed',1,999],['blackPoint',0,250],['whitePoint',5,255],['sharpen',-50,100],['film',0,100],['simplify',0,100],['contrast',-50,80],['density',0,150],['gamma',40,200],['dotGain',0,25],['minDot',0,20],['posterize',0,16],['maxInk',50,100],['jitter',0,100],['hybrid',0,30],['twist',0,100],['ellipseStretch',105,200],['ringSize',8,40],['crossThin',2,8],['starPoint',2,6],['squareRound',0,100],['diamondRound',0,100],['hexRound',0,100],['stippleSeed',1,999],['stippleSize',100,200],['dash',0,100],['relief',0,100],['lineEdge',0,100],['engrave',0,100],['thread',0,100],['contour',0,100],['hatchAngle',20,90],
@@ -463,15 +463,59 @@ const cluster=clusterRanks();
 // once and keep the bits for later crops of the same source. A WeakMap
 // never keeps the source alive. Fully transparent cells take no ink and
 // pass no error.
+// Riemersma: visit neighbours along a Hilbert curve. Feed back the last
+// 16 quantisation errors, newest to oldest weighted 16:1 and normalised
+// to preserve mean ink. Update their geometric sum in constant time.
+function riemersmaBits(src,cell,cw,ch,toneOf,bits,shift){
+  const {luma,alpha,width,height}=src,half=cell>>1;
+  const queue=new Float64Array(16),decay=16**(-1/15),tail=decay**16,gain=(1-decay)/(1-tail);
+  let sum=0,head=0;
+  function plot(u,v){
+    // Mirror the traversal for each separation, without moving the image.
+    const x=shift&1?cw-1-u:u,y=shift&2?ch-1-v:v;
+    const i=Math.min(height-1,y*cell+half)*width+Math.min(width-1,x*cell+half);
+    if(alpha&&!alpha[i]){
+      if(head){queue.fill(0);head=0;sum=0;}
+      return;
+    }
+    const t=toneOf[luma[i]],value=t+sum*gain,bit=value>=.5?1:0;
+    bits[y*cw+x]=bit;
+    const error=value-bit,slot=head++&15;
+    sum=error+decay*sum-tail*queue[slot];
+    queue[slot]=error;
+  }
+  // Start cell plus two perpendicular unit vectors. Prune whole squares
+  // beyond rectangular images, so a 1 x N strip still takes O(N) work.
+  function walk(x,y,ux,uy,vx,vy,n){
+    if(x>=cw&&(ux+vx>0||x-n+1>=cw))return;
+    if(y>=ch&&(uy+vy>0||y-n+1>=ch))return;
+    if(n===1){plot(x,y);return;}
+    const h=n/2;
+    walk(x,y,vx,vy,ux,uy,h);
+    walk(x+h*vx,y+h*vy,ux,uy,vx,vy,h);
+    walk(x+h*(ux+vx),y+h*(uy+vy),ux,uy,vx,vy,h);
+    walk(x+(n-1)*ux+(h-1)*vx,y+(n-1)*uy+(h-1)*vy,-vx,-vy,-ux,-uy,h);
+  }
+  let side=1;
+  while(side<cw||side<ch)side*=2;
+  walk(0,0,1,0,0,1,side);
+}
+const diffused=['atkinson','floyd','stucki','riemersma'];
 const diffusionCache=new WeakMap();
 function diffusionBits(src,p){
   const cell=p.ditherCell,cw=Math.ceil(src.width/cell),ch=Math.ceil(src.height/cell);
-  const key=[p.ditherPattern,cell,p.blackPoint,p.whitePoint,p.contrast,p.density,p.gamma,p.dotGain,p.minDot,p.posterize,p.maxInk,p.invert].join();
+  const key=[p.ditherPattern,p.ditherShift||0,cell,p.blackPoint,p.whitePoint,p.contrast,p.density,p.gamma,p.dotGain,p.minDot,p.posterize,p.maxInk,p.invert].join();
   const cached=diffusionCache.get(src);
   if(cached&&cached.key===key)return cached;
   const toneOf=new Float32Array(256);
   for(let l=0;l<256;l++)toneOf[l]=tone(l/255,p);
   const atkinson=p.ditherPattern==='atkinson',stucki=p.ditherPattern==='stucki',bits=new Uint8Array(cw*ch);
+  const result={key,bits,cw};
+  if(p.ditherPattern==='riemersma'){
+    riemersmaBits(src,cell,cw,ch,toneOf,bits,p.ditherShift||0);
+    diffusionCache.set(src,result);
+    return result;
+  }
   const rows=[0,1,2].map(()=>new Float32Array(cw+4)),half=Math.floor(cell/2);
   for(let cy=0;cy<ch;cy++){
     const [now,next,after]=rows,y=Math.min(src.height-1,cy*cell+half);
@@ -495,7 +539,6 @@ function diffusionBits(src,p){
     }
     now.fill(0);rows.push(rows.shift());
   }
-  const result={key,bits,cw};
   diffusionCache.set(src,result);
   return result;
 }
@@ -539,12 +582,25 @@ function blueRanks(){
   for(let r=count;r<size;r++){const k=extreme(0,false);on[k]=1;splat(k,1);ranks[k]=r;}
   return blueNoise=ranks;
 }
+// Knoll pattern dithering with two colours. Build 64 nearest-colour
+// candidates with 9% accumulated error feedback for each input level.
+// Sorting from darkest to lightest reduces to counting ink candidates:
+// the first count ranks in the ordered tile get ink, the rest get paper.
+function knollInkCount(t){
+  let error=0,count=0;
+  for(let k=0;k<64;k++){
+    const ink=t+.09*error>=.5?1:0;
+    count+=ink;
+    error+=t-ink;
+  }
+  return count;
+}
 // Ordered dither in document pixels. Each matrix entry covers a square of
 // ditherCell pixels, so crops and full renders share one fixed pattern.
 function renderDither(src,p,view,mask){
   const {left=0,top=0,width=src.width,height=src.height}=view;
   const cell=p.ditherCell,alpha=new Uint8Array(width*height);
-  if(p.ditherPattern==='atkinson'||p.ditherPattern==='floyd'||p.ditherPattern==='stucki'){
+  if(diffused.includes(p.ditherPattern)){
     const {bits,cw}=diffusionBits(src,p);
     for(let y=0,k=0;y<height;y++){
       const row=Math.floor((top+y)/cell)*cw;
@@ -591,7 +647,8 @@ function renderDither(src,p,view,mask){
   const lut=new Uint8Array(256*64);
   for(let l=0;l<256;l++){
     const t=tone(l/255,p);
-    for(let r=0;r<64;r++)lut[l*64+r]=t>(r+.5)/64?1:0;
+    if(p.ditherPattern==='knoll')lut.fill(1,l*64,l*64+knollInkCount(t));
+    else for(let r=0;r<64;r++)lut[l*64+r]=t>(r+.5)/64?1:0;
   }
   const matrix=p.ditherPattern==='cluster'?cluster:bayer,sx=shift*3,sy=shift*5;
   for(let y=0,k=0;y<height;y++){
@@ -3531,7 +3588,7 @@ function proofFits(input,k){
 // where a dither hands its error on (v0.6.171).
 function reach(src,input){
   const q=settings(input),size=key=>Math.abs(Number(input[key])||0);
-  if((q.screen==='dither'||q.screen==='thermal')&&['atkinson','floyd','stucki'].includes(q.ditherPattern))return Infinity;
+  if((q.screen==='dither'||q.screen==='thermal')&&diffused.includes(q.ditherPattern))return Infinity;
   return Math.ceil(120+3*q.spacing+3*q.localRadius+Math.max(size('offsetX'),size('offsetY'))+size('stretch')/1000*Math.max(src.width,src.height));
 }
 function proofScale(src,plates,view){
@@ -3895,9 +3952,9 @@ function plateSettings(p,index){
   // CMYK angles then put every ink on its own ring.
   if(screen==='circle')q.ringPhase=q.angle/180;
   // Dither plates shift the threshold tile per plate, so equal tones do not
-  // print every ink on the same pixels. Error diffusion needs the whole
-  // separated plane, which plates only fill around each window, so those
-  // plates use the blue-noise tile instead.
+  // print every ink on the same pixels. Preserve the existing blue-noise
+  // fallback for the three row-based diffusers. Riemersma gets a complete
+  // separation and a different Hilbert traversal on each plate.
   if(screen==='dither'){
     q.ditherShift=index;
     if(q.ditherPattern==='atkinson'||q.ditherPattern==='floyd'||q.ditherPattern==='stucki')q.ditherPattern='blue';
@@ -4340,7 +4397,9 @@ function processMasks(src,inks,black=100,view={},previewScale=1){
     // Separate only the untranslated source window and its sampling halo.
     // Apply the same translation to native dots and the tiny-dot fallback.
     const result=translateMask(src,p,rect,window=>{
-      const region=tiny?window:expandRect(window,src,Math.max(Math.ceil(2*p.spacing)+2,cut&&p.localContrast?p.localRadius+1:0)+(pressed?transferPad(p):0));
+      // A Hilbert path can enter a crop from anywhere on the plate.
+      const whole=!tiny&&p.screen==='dither'&&p.ditherPattern==='riemersma';
+      const region=whole?{left:0,top:0,width,height}:tiny?window:expandRect(window,src,Math.max(Math.ceil(2*p.spacing)+2,cut&&p.localContrast?p.localRadius+1:0)+(pressed?transferPad(p):0));
       const right=region.left+region.width,bottom=region.top+region.height;
       // Dots look at nine places a cell, so separate just those (v0.6.179).
       if(!tiny&&!pressed&&p.screen==='dot'&&!p.organic&&(!color||over)){
@@ -4578,7 +4637,7 @@ function autoLevels(src,clip=.005){
   return {blackPoint:black,whitePoint:white};
 }
 
-return {reach,allSolid,enlargeInto,proofScale,proofPlate,proofSource,proofTexture,simplified,contourField,impressTexture,weaveHeight,layerPaper,paperPixels,paperProof,trimPlate,autoLevels,stretch,renderClearColor,cmykDefaults,cmykPreset,processMasks,sheetWear,paperTear,tearFrame,coarsePlate,renderCmyk,gradientDefaults,gradientSettings,gradientMasks,renderGradient,offset,pairDefaults,pairPreset,renderPair,renderPairPlates,renderClearPair,stocks,paperTile,paperTexture,DEFAULTS,settings,hasTransfer,render,renderPreview,renderMask,renderPixelInk,original,area,tone};
+return {ditherPatterns,reach,allSolid,enlargeInto,proofScale,proofPlate,proofSource,proofTexture,simplified,contourField,impressTexture,weaveHeight,layerPaper,paperPixels,paperProof,trimPlate,autoLevels,stretch,renderClearColor,cmykDefaults,cmykPreset,processMasks,sheetWear,paperTear,tearFrame,coarsePlate,renderCmyk,gradientDefaults,gradientSettings,gradientMasks,renderGradient,offset,pairDefaults,pairPreset,renderPair,renderPairPlates,renderClearPair,stocks,paperTile,paperTexture,DEFAULTS,settings,hasTransfer,render,renderPreview,renderMask,renderPixelInk,original,area,tone};
 })();
 function createHost(){
 // Use only public action/core/imaging APIs. Never access the Photoshop DOM.
@@ -6865,12 +6924,23 @@ return function createRandom(engine){
     plate:{screen:'tone',contrast:0,gamma:100,density:100},plates:[{ink:'#00FFFF'},{ink:'#FF00FF'},{ink:'#FFFF00'},{ink:'#000000'}],
     fold:{},fx:{lite:'dusk',litePower:70},
     paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
-  }
+  },
+  // Keep paper, ink, cell size and tone identical for side-by-side comparison.
+  ...[
+    ['bayer','拜耳抖色','Bayer','有序 8×8 ordered'],
+    ['blue','藍噪抖色','Blue Noise','藍噪音 顆粒 bluenoise'],
+    ['riemersma','曲線擴散','Riemersma','希爾伯特 誤差擴散 hilbert diffusion'],
+    ['knoll','諾爾抖色','Knoll','有序 圖樣 8×8 pattern']
+  ].map(([pattern,name,en,words])=>({
+    id:'dither-'+pattern,name,en,cat:'dither',tags:'黑白抖色 網點 點陣 bitmap dither '+words,mode:'single',
+    plate:{screen:'dither',ditherCell:1,ditherPattern:pattern,contrast:20,ink:'#000000'},
+    fold:{},paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
+  }))
   ].map(r=>Object.freeze(r)));
   const sheetFields=['fold','foldLayout','foldShift','torn','pins','punch','dogEar','tape','marks','thumb','sun','stain','mottle','dropout','sheetSeed','bleed','ghost','ghostShift','slur','pressDown','hickey','scratch','scum','hollow','edgeLoss','fabric','impress','film','simplify','wearSize','inkSeed'];
   // Style groups and search words (v0.6.144). A recipe added later may
   // carry its own group and words as `cat` and `tags`.
-  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光']];
+  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色']];
   const catalog={
     postcard:['paper','舊 復古 懷舊 明信片 瓦楞紙 摺痕 撕邊 vintage'],vivid:['print','廣告 傳單 彩色 鮮豔 offset'],misprint:['print','錯位 套印 復古 retro'],comic:['print','漫畫 網點 普普 美漫 halftone'],
     zine:['print','影印 小誌 龐克 黑白 xerox'],riso:['print','孔版 雙色 risograph'],poster:['paper','海報 摺痕 舊 日曬'],mezzotint:['print','凹版 顆粒 細點 gravure'],gradient:['print','漸變 圓點 大小'],overprint:['print','疊印 雙墨 橘 藍'],
@@ -10264,6 +10334,10 @@ return [
 ["阿特金森","Atkinson","Atkinson","앳킨슨"],
 ["Floyd–Steinberg / 誤差擴散","Floyd–Steinberg","Floyd–Steinberg","플로이드–스타인버그"],
 ["斯圖基","Stucki","Stucki","스터키"],
+["拜耳抖色","Bayer","ベイヤー","베이어"],
+["藍噪抖色","Blue Noise","ブルーノイズ","블루 노이즈"],
+["曲線擴散","Riemersma","リーマースマ","리머스마"],
+["諾爾抖色","Knoll","ノール","놀"],
 ["抖色格","Cell","セル","셀"],
 ["色階","Levels","階調数","단계"],
 ["墨邊外擴","Ink Spread","インクの広がり","잉크 번짐"],
@@ -11659,7 +11733,7 @@ function status(s,isError=false){
     diagnostic.style.display=isError?'block':'none';
     diagnostic.className='status diagnostic'+(isError?' diagnosticError':'');
   }
-  console.log('[PRINT LAB 0.6.183-rc.4]',s);
+  console.log('[PRINT LAB 0.6.184-alpha.1]',s);
 }
 function error(e,stage=lastStage){console.error('[PRINT LAB]',e);status('Error ['+stage+'] / '+(e.message||String(e)),true);}
 function buttons(){
@@ -12512,7 +12586,7 @@ function sync(){
   }
   $('dotShape').selectedIndex=Math.max(0,['round','square','diamond','ellipse','cross','euclid','ring','hex','star','triangle','woven'].indexOf(p.dotShape));
   syncEllipse();
-  $('ditherPattern').selectedIndex=Math.max(0,['bayer','blue','cluster','atkinson','floyd','random','stucki'].indexOf(p.ditherPattern));
+  $('ditherPattern').selectedIndex=Math.max(0,engine.ditherPatterns.indexOf(p.ditherPattern));
   $('plateScreen').selectedIndex=paired||fourColor?Math.max(0,['dot','line','grain','stipple','circle','ray','hatch','dither','threshold','tone'].indexOf(p.screen)):0;
   plateRows();
   syncNegative();
@@ -13182,7 +13256,7 @@ function randomSettings(random=Math.random,keep=null){
   else if(screen==='line')Object.assign(next,{dash:pick([0,0,30,60]),relief:pick([0,0,20,50]),lineEdge:pick([0,0,50,100]),wave:pick([0,0,20,40]),waveLength:int(20,80)});
   else if(screen==='grain')Object.assign(next,{grainSize:int(2,6),seed:int(1,999)});
   else if(screen==='threshold')next.threshold=int(100,160);
-  else if(screen==='dither'||screen==='thermal')Object.assign(next,{ditherCell:int(1,4),ditherPattern:pick(['bayer','blue','cluster','atkinson','floyd','random','stucki'])});
+  else if(screen==='dither'||screen==='thermal')Object.assign(next,{ditherCell:int(1,4),ditherPattern:pick(engine.ditherPatterns)});
   else if(screen==='print')Object.assign(next,{printLevels:int(2,4),printSeed:int(1,999)});
   else if(screen==='xerox')Object.assign(next,{copyGen:int(1,4),copySeed:int(1,999)});
   else if(screen==='hatch')Object.assign(next,{hatchLayers:int(2,3),hatchAngle:15*int(2,6)});
@@ -13458,9 +13532,9 @@ function loadRecipe(i){
 // in a shuffled order and varies its details inside that style's own
 // ranges; Vary redraws the details of the current style. The eight Keep
 // items hold the current values: the seven Random items when the style
-// uses the current mode, and the paper always. The last 60 styles are
+// uses the current mode, and the paper always. The last 120 styles are
 // kept with any hand changes, and the arrows bring each back whole.
-const styleLimit=100;
+const styleLimit=120;
 let styleHistory=[],styleIndex=-1,styleBag=[],styleLast=null;
 // Fit to Picture (v0.6.133): sizes and tone of a style follow the picture
 // that was read. On by default and kept between sessions; switched off, a
@@ -13584,7 +13658,7 @@ function stepStyle(d){
 // A style as a JSON file (v0.6.144), through the host's own file pickers.
 // Closing a picker is not an error, and a file that does not pass every
 // check changes nothing.
-const pluginVersion='0.6.183';
+const pluginVersion='0.6.184';
 async function exportStyle(){
   if(busy)return;
   const entry=styleHistory[styleIndex],snap=styleSnapshot(),name=(entry&&entry.mode===snap.mode?entry.name:'我的風格')+(entry&&styleTuned(entry)?' 手調':'');
@@ -13936,6 +14010,7 @@ async function quickResult(source,key,held){
   let since=Date.now();
   return outputFrame(source,async()=>{if(Date.now()-since>250){await breathe();since=Date.now();}return true;});
 }
+const ditherSuffix={blue:' Blue',cluster:' Cluster',atkinson:' Atkinson',floyd:' Floyd',random:' Random',stucki:' Stucki',riemersma:' Riemersma',knoll:' Knoll'};
 async function apply(paperOnly=false){
   if(!src||busy||(paperOnly&&sheet!==stackSheet))return;
   const source=src,params=Object.assign({},p),mode=outputMode();
@@ -13947,7 +14022,7 @@ async function apply(paperOnly=false){
   const wave=(params.wave?' W'+params.wave+'/'+params.waveLength:'')+(params.screen==='line'&&params.dash?' D'+params.dash:'')+(params.screen==='line'&&params.relief?' R'+params.relief:'')+((params.screen==='line'||params.screen==='circle'||params.screen==='ray')&&params.lineEdge?' Edge'+params.lineEdge:'');
   const name=(params.screen==='solid'?'PRINT LAB — Solid Ink':
     params.screen==='grain'?'PRINT LAB — Grain '+params.grainSize+'px S'+params.seed+(params.grainStretch>1?' X'+params.grainStretch:''):
-    params.screen==='dither'?'PRINT LAB — Dither '+params.ditherCell+'px'+({blue:' Blue',cluster:' Cluster',atkinson:' Atkinson',floyd:' Floyd',random:' Random',stucki:' Stucki'}[params.ditherPattern]||''):
+    params.screen==='dither'?'PRINT LAB — Dither '+params.ditherCell+'px'+(ditherSuffix[params.ditherPattern]||''):
     params.screen==='stipple'?'PRINT LAB — Stipple '+params.spacing+'px S'+params.stippleSeed+(params.stippleSize>100?' D'+params.stippleSize:''):
     params.screen==='ray'?'PRINT LAB — Sunburst '+params.rays+' rays '+params.angle+'° C'+params.centerX+'/'+params.centerY+wave:
     params.screen==='circle'?'PRINT LAB — '+(params.arms?'Spiral':'Concentric')+' '+params.spacing+'px C'+params.centerX+'/'+params.centerY+(params.arms?' A'+params.arms:'')+wave:
@@ -13955,7 +14030,7 @@ async function apply(paperOnly=false){
     params.screen==='tone'?'PRINT LAB — Continuous Tone':
     params.screen==='xerox'?'PRINT LAB — Xerox G'+params.copyGen+' D'+params.copyDark+' K'+params.copySpeck+' S'+params.copySeed:
     params.screen==='print'?'PRINT LAB — Screen Print L'+params.printLevels+' +'+params.printSpread+'px R'+params.printRough+' S'+params.printSeed+(params.printMesh?' M'+params.printMesh:''):
-    params.screen==='thermal'?'PRINT LAB — Thermal '+params.ditherCell+'px'+({blue:' Blue',cluster:' Cluster',atkinson:' Atkinson',floyd:' Floyd',random:' Random',stucki:' Stucki'}[params.ditherPattern]||'')+' F'+params.fade+' D'+params.streaks+' S'+params.thermalSeed:
+    params.screen==='thermal'?'PRINT LAB — Thermal '+params.ditherCell+'px'+(ditherSuffix[params.ditherPattern]||'')+' F'+params.fade+' D'+params.streaks+' S'+params.thermalSeed:
     params.screen==='threshold'?'PRINT LAB — Threshold '+params.threshold+' T'+params.toner+' S'+params.tonerSeed+(params.localContrast?' L'+params.localContrast+'r'+params.localRadius:''):
     'PRINT LAB — '+type+' '+params.spacing+'px '+params.angle+'°'+(params.screen==='line'||params.screen==='dot'?wave:'')+(params.screen==='dot'&&params.dotShape!=='round'?' '+params.dotShape[0].toUpperCase()+params.dotShape.slice(1):'')+(params.screen==='dot'&&params.dotShape==='ellipse'&&params.ellipseStretch!==125?' E'+params.ellipseStretch:'')+(params.screen==='dot'&&params.dotShape==='ring'&&params.ringSize!==22?' O'+params.ringSize:'')+(params.screen==='dot'&&params.dotShape==='cross'&&params.crossThin!==3?' C'+params.crossThin:'')+(params.screen==='dot'&&params.dotShape==='star'&&params.starPoint!==3?' P'+params.starPoint:'')+(params.screen==='dot'&&params.dotShape==='square'&&params.squareRound?' Q'+params.squareRound:'')+(params.screen==='dot'&&params.dotShape==='diamond'&&params.diamondRound?' D'+params.diamondRound:'')+(params.screen==='dot'&&params.dotShape==='hex'&&params.hexRound?' R'+params.hexRound:'')+(params.screen==='dot'&&params.dotShape==='triangle'&&params.triangleFlip?' Alt':'')+(params.screen==='dot'&&params.gradient?' G'+params.gradient+'/'+params.gradientAngle:'')+(params.screen==='dot'&&params.organic?' Or'+params.organic:'')+(params.screen==='dot'&&params.jitter?' J'+params.jitter:'')+(params.screen==='dot'&&params.hybrid?' H'+params.hybrid:'')+(params.screen==='dot'&&params.twist&&params.dotShape!=='round'?' Tw'+params.twist:''))+(params.invert&&!plates&&!inks&&!gradient&&params.screen!=='solid'?' Neg':'');
   const refillDetail=!front.detail&&needDetail();
@@ -14116,7 +14191,7 @@ function setup(){if(initialized&&bound['load:click']===$('load'))return;
   });
   bind('ditherPattern','change',()=>{
     if(busy)return;
-    const pattern=['bayer','blue','cluster','atkinson','floyd','random','stucki'][Number($('ditherPattern').selectedIndex)]||'bayer';
+    const pattern=engine.ditherPatterns[Number($('ditherPattern').selectedIndex)]||'bayer';
     if(pattern===p.ditherPattern)return;
     p.ditherPattern=pattern;syncPresets();schedule();
   });

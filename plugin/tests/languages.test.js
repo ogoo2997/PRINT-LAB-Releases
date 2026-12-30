@@ -115,7 +115,7 @@ const at=id=>roll.recipeList().findIndex(q=>q.recipe===id);
       byId('lang_'+l).fire('click');
       assert.equal(byId('panel').className,'words '+l);
       const items=byId('styleGroup').querySelectorAll('sp-menu-item').map(q=>q.textContent);
-      assert.equal(items.length,html.match(/<sp-dropdown id="styleGroup"[^]*?<\/sp-dropdown>/)[0].split('<sp-menu-item').length-1);assert.equal(items[0],tongue.text('全部 97 款',l));
+      assert.equal(items.length,html.match(/<sp-dropdown id="styleGroup"[^]*?<\/sp-dropdown>/)[0].split('<sp-menu-item').length-1);assert.equal(items[0],tongue.text('全部 '+roll.recipeList().length+' 款',l));
       await wait(10);assert.equal(byId('styleGroup').selectedIndex,3);
       if(l!=='ja')for(const words of all())for(const s of words.slice(1))assert(!s||!han.test(s)||/^(繁|日)/.test(s),l+' shows '+words);
     }

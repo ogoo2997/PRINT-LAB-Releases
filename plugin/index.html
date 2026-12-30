@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="styles.css"></head><body>
 <div id="panel">
   <div class="mast">
-    <div id="nameplate"><div class="brand">PRINT LAB.</div><div class="version">0.6.183 / RC 4</div></div>
+    <div id="nameplate"><div class="brand">PRINT LAB.</div><div class="version">0.6.184 / ALPHA 1</div></div>
     <div class="mastTools"><div id="langToggle" class="platePick preset" role="button" tabindex="0" aria-label="Language / 語言" title="Language / 語言" aria-expanded="false" aria-controls="langRow">繁</div><sp-button id="load" size="s" variant="secondary">Read / 讀取圖層</sp-button></div>
   </div>
   <div id="langRow" class="row" role="group" aria-label="Language / 語言"><div id="lang_zh" class="platePick preset" role="button" tabindex="0" aria-pressed="true">繁體中文</div><div id="lang_en" class="platePick preset" role="button" tabindex="0" aria-pressed="false">English</div><div id="lang_ja" class="platePick preset" role="button" tabindex="0" aria-pressed="false">日本語</div><div id="lang_ko" class="platePick preset" role="button" tabindex="0" aria-pressed="false">한국어</div></div>
@@ -34,7 +34,7 @@
       <div id="styleLockRow" class="row" role="group" aria-label="Keep / 隨機與換風格時保留"><div id="styleLockScreen" class="platePick preset" role="button" tabindex="0" aria-label="Keep screen / 保留網版" aria-pressed="false">網版</div><div id="styleLockDot" class="platePick preset" role="button" tabindex="0" aria-label="Keep dot / 保留網點" aria-pressed="false">網點</div><div id="styleLockTone" class="platePick preset" role="button" tabindex="0" aria-label="Keep tone / 保留色調" aria-pressed="false">色調</div><div id="styleLockColor" class="platePick preset" role="button" tabindex="0" aria-label="Keep color / 保留配色" aria-pressed="false">配色</div><div id="styleLockTexture" class="platePick preset" role="button" tabindex="0" aria-label="Keep texture / 保留質感" aria-pressed="false">質感</div><div id="styleLockSheet" class="platePick preset" role="button" tabindex="0" aria-label="Keep sheet / 保留舊紙" aria-pressed="false">舊紙</div><div id="styleLockRegistration" class="platePick preset" role="button" tabindex="0" aria-label="Keep registration / 保留套印" aria-pressed="false">套印</div><div id="styleLockPaper" class="platePick preset" role="button" tabindex="0" aria-label="Keep paper / 保留紙材" aria-pressed="false">紙材</div><div id="styleLockEffect" class="platePick preset" role="button" tabindex="0" aria-label="Keep effects / 保留特效" aria-pressed="false">特效</div></div>
       <div id="styleFind" class="row">
         <!-- styleGroups -->
-        <sp-dropdown id="styleGroup" aria-label="Style groups / 風格分類"><sp-menu slot="options"><sp-menu-item selected>全部 97 款</sp-menu-item><sp-menu-item>印刷 23 款</sp-menu-item><sp-menu-item>紙材 5 款</sp-menu-item><sp-menu-item>底片 8 款</sp-menu-item><sp-menu-item>故障 5 款</sp-menu-item><sp-menu-item>光學 11 款</sp-menu-item><sp-menu-item>螢幕 11 款</sp-menu-item><sp-menu-item>文字 6 款</sp-menu-item><sp-menu-item>手繪 6 款</sp-menu-item><sp-menu-item>拼貼 11 款</sp-menu-item><sp-menu-item>發光 11 款</sp-menu-item></sp-menu></sp-dropdown>
+        <sp-dropdown id="styleGroup" aria-label="Style groups / 風格分類"><sp-menu slot="options"><sp-menu-item selected>全部 101 款</sp-menu-item><sp-menu-item>印刷 23 款</sp-menu-item><sp-menu-item>紙材 5 款</sp-menu-item><sp-menu-item>底片 8 款</sp-menu-item><sp-menu-item>故障 5 款</sp-menu-item><sp-menu-item>光學 11 款</sp-menu-item><sp-menu-item>螢幕 11 款</sp-menu-item><sp-menu-item>文字 6 款</sp-menu-item><sp-menu-item>手繪 6 款</sp-menu-item><sp-menu-item>拼貼 11 款</sp-menu-item><sp-menu-item>發光 11 款</sp-menu-item><sp-menu-item>抖色 4 款</sp-menu-item></sp-menu></sp-dropdown>
         <!-- /styleGroups -->
         <sp-textfield id="styleSearch" placeholder="搜尋風格" aria-label="Search styles / 搜尋風格" size="s"></sp-textfield><div id="styleSearchClear" class="platePick preset" role="button" tabindex="0" aria-label="Clear search / 清除搜尋">清除</div><div id="styleFit" class="platePick preset" role="button" tabindex="0" aria-label="Fit to Picture / 配合圖片" title="網點大小與明暗配合讀取的圖片" aria-pressed="true">✓ 配合圖片</div>
       </div>
@@ -138,6 +138,10 @@
         <div id="recipe94" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Mono Ripple / 配方：黑白波紋" aria-pressed="false"><img src="assets/styles/ripple.png" alt=""><span>黑白波紋</span></div>
         <div id="recipe95" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Pixel Melt / 配方：像素融流" aria-pressed="false"><img src="assets/styles/melt.png" alt=""><span>像素融流</span></div>
         <div id="recipe96" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Dusk Red / 配方：暗夜留紅" aria-pressed="false"><img src="assets/styles/dusk.png" alt=""><span>暗夜留紅</span></div>
+        <div id="recipe97" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Bayer / 配方：拜耳抖色" aria-pressed="false"><img src="assets/styles/dither-bayer.png" alt=""><span>拜耳抖色</span></div>
+        <div id="recipe98" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Blue Noise / 配方：藍噪抖色" aria-pressed="false"><img src="assets/styles/dither-blue.png" alt=""><span>藍噪抖色</span></div>
+        <div id="recipe99" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Riemersma / 配方：曲線擴散" aria-pressed="false"><img src="assets/styles/dither-riemersma.png" alt=""><span>曲線擴散</span></div>
+        <div id="recipe100" class="styleChip" role="button" tabindex="0" aria-label="Recipe: Knoll / 配方：諾爾抖色" aria-pressed="false"><img src="assets/styles/dither-knoll.png" alt=""><span>諾爾抖色</span></div>
         <!-- /styles -->
       </div>
     </div>
@@ -261,7 +265,7 @@
           <div class="param line"><div class="paramLabel" title="Stretch / 橫向拉長 ×">橫向拉長 ×</div><div class="row paramControls"><sp-slider id="grainStretch" min="1" max="12" step="1" value="1" aria-label="Stretch / 橫向拉長 ×"></sp-slider><sp-textfield id="grainStretchN" value="1" class="number" size="s"></sp-textfield></div></div>
         </div>
         <div id="ditherControls">
-          <div class="param"><div class="line"><div class="paramLabel" title="Pattern / 抖色圖樣">抖色圖樣</div><sp-dropdown id="ditherPattern" placeholder="Bayer 8×8 / 有序"><sp-menu slot="options"><sp-menu-item selected>Bayer 8×8 / 有序</sp-menu-item><sp-menu-item>Blue Noise / 藍噪</sp-menu-item><sp-menu-item>Cluster 8×8 / 聚集點</sp-menu-item><sp-menu-item>Atkinson / 阿特金森</sp-menu-item><sp-menu-item>Floyd–Steinberg / 誤差擴散</sp-menu-item><sp-menu-item>Random / 隨機</sp-menu-item><sp-menu-item>Stucki / 斯圖基</sp-menu-item></sp-menu></sp-dropdown></div></div>
+          <div class="param"><div class="line"><div class="paramLabel" title="Pattern / 抖色圖樣">抖色圖樣</div><sp-dropdown id="ditherPattern" placeholder="Bayer 8×8 / 有序"><sp-menu slot="options"><sp-menu-item selected>Bayer 8×8 / 有序</sp-menu-item><sp-menu-item>Blue Noise / 藍噪</sp-menu-item><sp-menu-item>Cluster 8×8 / 聚集點</sp-menu-item><sp-menu-item>Atkinson / 阿特金森</sp-menu-item><sp-menu-item>Floyd–Steinberg / 誤差擴散</sp-menu-item><sp-menu-item>Random / 隨機</sp-menu-item><sp-menu-item>Stucki / 斯圖基</sp-menu-item><sp-menu-item>Riemersma / 曲線擴散</sp-menu-item><sp-menu-item>Knoll / 諾爾抖色</sp-menu-item></sp-menu></sp-dropdown></div></div>
           <div class="param line"><div class="paramLabel" title="Cell / 抖色格 (px)">抖色格 px</div><div class="row paramControls"><sp-slider id="ditherCell" min="1" max="8" step="1" value="1" aria-label="Cell / 抖色格 (px)"></sp-slider><sp-textfield id="ditherCellN" value="1" class="number" size="s"></sp-textfield></div></div>
         </div>
         <div id="printControls">

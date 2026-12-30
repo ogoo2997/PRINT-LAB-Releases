@@ -2,7 +2,7 @@
 
 [English](#english)
 
-這裡是 PRINT LAB v0.6.183 RC 4 的原始碼。只想使用外掛的話，請到[首頁](../README.md)下載安裝檔。
+這裡是 PRINT LAB v0.6.184 Alpha 1 的原始碼，比首頁提供下載的 v0.6.183 RC 4 新，還沒有在 Photoshop 裡測過。只想使用外掛的話，請到[首頁](../README.md)下載安裝檔。
 
 ## 在 Photoshop 裡執行
 
@@ -29,6 +29,8 @@ for f in tests/*.test.js; do node "$f" || break; done
 node tools/package.js --id your.plugin.id
 ```
 
+不開 Photoshop 也能用命令列試印，做法見 [AI_USAGE.md](AI_USAGE.md)。這些試印工具要先執行 `npm ci`。
+
 打包結果在 `dist/`。要分享改過的版本時，請換成自己的外掛編號，免得蓋掉別人安裝的 PRINT LAB。
 
 ## 授權
@@ -39,7 +41,7 @@ node tools/package.js --id your.plugin.id
 
 ## English
 
-This folder holds the source code of PRINT LAB v0.6.183 RC 4. If you only want to use the plugin, download the installer from the [home page](../README.md#english).
+This folder holds the source code of PRINT LAB v0.6.184 Alpha 1. It is newer than the v0.6.183 RC 4 installer on the home page and has not been tested in Photoshop yet. If you only want to use the plugin, download the installer from the [home page](../README.md#english).
 
 ### Run it in Photoshop
 
@@ -65,6 +67,8 @@ You need Node.js 22 or later and no other packages.
 for f in tests/*.test.js; do node "$f" || break; done
 node tools/package.js --id your.plugin.id
 ```
+
+You can also make proofs from the command line without Photoshop. See [AI_USAGE.md](AI_USAGE.md) (in Traditional Chinese). Those tools need `npm ci` first.
 
 The package is written to `dist/`. If you share a modified version, use your own plugin ID so that it does not replace someone's copy of PRINT LAB.
 

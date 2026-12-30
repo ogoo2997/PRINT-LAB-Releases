@@ -100,7 +100,7 @@ async function settle(f){
     if(!i)continue;
     u['recipe'+i].fire();
     const it=roll.recipeItem(recipe);
-    assert.equal(u.screenMode.selectedIndex,it.mode==='single'?{dot:0,line:2,grain:3,thermal:9,circle:13,ray:14,stipple:15,threshold:4,hatch:12,xerox:11,tone:16}[it.state.screen]:modes[it.mode],recipe);
+    assert.equal(u.screenMode.selectedIndex,it.mode==='single'?{dot:0,line:2,grain:3,dither:8,thermal:9,circle:13,ray:14,stipple:15,threshold:4,hatch:12,xerox:11,tone:16}[it.state.screen]:modes[it.mode],recipe);
     assert.match(u.status.textContent,new RegExp('已套用配方「'+name+'」'));
     assert(pressed(u['stock'+(it.paper.stock?e.stocks.indexOf(it.paper.stock)+1:0)]),recipe);
     assert.equal(u.paper.value,it.paper.hex);assert.equal(u.favRow0.style.display,'none');

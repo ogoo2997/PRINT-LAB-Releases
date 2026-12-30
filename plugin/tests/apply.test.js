@@ -5,8 +5,8 @@ const {fixture,output,load,wait,read,main,html}=require('./fixtures/panel');
 (async()=>{
   assert.match(html,/<sp-dropdown id="outputMode"[^>]*>[\s\S]*?<sp-menu-item selected>Quick Apply[\s\S]*?<sp-menu-item>Editable Group[\s\S]*?<sp-menu-item>Independent Ink/);
   const version=JSON.parse(read('manifest.json')).version;
-  assert(html.includes(version+' / RC'));
-  assert(main.includes('[PRINT LAB '+version+'-rc.'));
+  assert(html.includes(version+' / ALPHA 1'));
+  assert(main.includes('[PRINT LAB '+version+'-alpha.1]'));
   const quick=fixture();
   await load(quick);
   const q=quick.els;
@@ -255,7 +255,7 @@ const {fixture,output,load,wait,read,main,html}=require('./fixtures/panel');
   console.log('PASS stale panel ink preview clears before any write');
 
   const fine=fixture(),fui=fine.els;
-  assert(html.includes('0.6.183 / RC 4') && main.includes('0.6.183-rc.4'));
+  assert(html.includes('0.6.184 / ALPHA 1') && main.includes('0.6.184-alpha.1'));
   assert.match(html,/id="spacing" min="0" max="1000" step="1" value="400"/);
   assert.equal(fui.spacingN.value,'5');
   fui.spacing.value=75;fui.spacing.fire('input');

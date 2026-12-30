@@ -11,7 +11,7 @@ for(const r of styles){
   const item=roll.recipeItem(r.id),fx=roll.fxOf(item.mode,item.state);
   assert(item&&r.en,r.id);
   // A few later styles (v0.6.161) are plain screens with no effect.
-  if(!r.fx){assert.equal(fx,null,r.id);assert(['circle','ray','stipple','thermal'].includes(r.plate.screen),r.id);continue;}
+  if(!r.fx){assert.equal(fx,null,r.id);assert(['circle','ray','stipple','thermal','dither'].includes(r.plate.screen),r.id);continue;}
   // Every key the recipe names exists, is in range and stays as written.
   for(const [k,v] of Object.entries(r.fx)){assert(known.has(k),r.id+' '+k);assert.equal(stage.settings(r.fx)[k],v,r.id+' '+k);}
   assert(stage.active(stage.settings(fx)));

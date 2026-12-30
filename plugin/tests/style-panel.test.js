@@ -1,6 +1,6 @@
 'use strict';
 // v0.6.111 style library in the panel (rearranged in v0.6.167): Random Style draws a full round without repeats, Vary keeps the
-// style, eight Keep items, 100 styles of history with hand changes kept,
+// style, eight Keep items, 120 styles of history with hand changes kept,
 // and Random Color on its own. Only the panel preview changes.
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
@@ -31,8 +31,8 @@ const drawn=u=>{const m=u.status.textContent.match(/「(.+?)」/);return m&&m[1]
   for(let k=0;k<names.length;k++){u.styleRandom.fire();round.push(drawn(u));assert.match(u.status.textContent,/隨機風格：/);}
   assert.deepEqual([...round].sort(),[...names].sort());
   u.styleRandom.fire();assert.notEqual(drawn(u),round.at(-1));
-  // History keeps the last 100 styles, so a long round tops out there.
-  const kept=Math.min(names.length+1,100);
+  // History keeps the last 120 styles, so a long round tops out there.
+  const kept=Math.min(names.length+1,120);
   assert.match(u.styleState.textContent,new RegExp('^第 '+kept+' / '+kept+' 款：'));
   console.log('PASS Random Style draws all '+names.length+' styles once per round and goes on without repeating');
 
@@ -53,11 +53,11 @@ const drawn=u=>{const m=u.status.textContent.match(/「(.+?)」/);return m&&m[1]
   assert.equal(u.screenMode.selectedIndex,7);assert.equal(u.spacingN.value,'14');assert.match(u.styleState.textContent,/漫畫網點（已手調）$/);
   u.styleNext.fire();assert.equal(u.screenMode.selectedIndex,0);assert.match(u.status.textContent,/影印小誌/);
   assert(disabled(u.styleNext));
-  for(let k=0;k<105;k++)u.styleRandom.fire();
-  assert.match(u.styleState.textContent,/^第 100 \/ 100 款：/);
-  for(let k=0;k<102;k++)u.stylePrev.fire();
-  assert.match(u.styleState.textContent,/^第 1 \/ 100 款：/);assert(disabled(u.stylePrev));
-  console.log('PASS the last 100 styles come back with the arrows, hand changes included');
+  for(let k=0;k<125;k++)u.styleRandom.fire();
+  assert.match(u.styleState.textContent,/^第 120 \/ 120 款：/);
+  for(let k=0;k<122;k++)u.stylePrev.fire();
+  assert.match(u.styleState.textContent,/^第 1 \/ 120 款：/);assert(disabled(u.stylePrev));
+  console.log('PASS the last 120 styles come back with the arrows, hand changes included');
 
   // SP5: Keep the paper and the colour. Paper: every style keeps the stock.
   // Colour: within Four Color, the inks stay while the screens change.

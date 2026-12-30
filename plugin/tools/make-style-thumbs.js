@@ -7,7 +7,7 @@
 // a screen changes; tests/style-thumbs.test.js checks the set is complete.
 const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
 const root=path.join(__dirname,'..'),e=require('../engine/halftone.js'),roll=require('../engine/random.js')(e);
-const proof=require('../tests/fixtures/recipe-proof.js');
+const proof=require('./recipe-proof.js');
 const W=320,H=240,w=160,h=120,data=new Uint8Array(fs.readFileSync(path.join(root,'docs/style-thumb-source.rgb')));
 if(data.length!==W*H*3)throw Error('style-thumb-source.rgb must be 320 x 240 RGB');
 const luma=Uint8Array.from({length:W*H},(_,i)=>Math.round(.2126*data[3*i]+.7152*data[3*i+1]+.0722*data[3*i+2]));

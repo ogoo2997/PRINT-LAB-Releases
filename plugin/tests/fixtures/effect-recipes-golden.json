@@ -73,5 +73,9 @@
  "stream": "63a6cee732cf3cbb",
  "ripple": "083c46f845962ef8",
  "melt": "e2ac7147c78f6985",
- "dusk": "205614dfd6bc5367"
+ "dusk": "205614dfd6bc5367",
+ "dither-bayer": "9efecbd3dc0259e8",
+ "dither-blue": "b99ed5d7a62c07e4",
+ "dither-riemersma": "0f82f986702a4131",
+ "dither-knoll": "ebbaa98683434fa1"
 }
