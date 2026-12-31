@@ -1,0 +1,56 @@
+name: Verify and attach PRINT LAB v0.6.188 Alpha 1
+on:
+  push:
+    branches: ['release/v0.6.188-alpha1']
+    paths: ['.github/workflows/prepare-alpha1.yml']
+permissions: {}
+env:
+  SOURCE: 4b95c923655327f1af8857520f223c971a9a21db
+  TAG: v0.6.188-alpha1
+  DRAFT: '504952711'
+  ASSET: studio.printlab.alpha_PS.ccx
+  DIGEST: c0f5ddb25857d4d1ec9f08162cdabcb297e6cbe5a874afab09a13aaf8018c5cf
+jobs:
+  prepare:
+    if: github.repository == 'ogoo2997/PRINT-LAB-Releases'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+      - name: Rebuild the verified CCX from the public source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD:plugin)" = 637d5fe6e9600c25bb06f706ca4f53f7766dc2ee
+          cd plugin
+          node tools/style-index.js --check
+          jq -e '(.styles | length) == 106 and (.categories | length) == 12' styles.json
+          node tests/scoped-random.test.js
+          node tests/pixel-matrix.test.js
+          node tests/package.test.js
+          node tools/package.js
+          cd dist
+          echo "$DIGEST  $ASSET" | sha256sum -c -
+          unzip -tq "$ASSET"
+          unzip -p "$ASSET" manifest.json | jq -e '.id=="studio.printlab.alpha" and .version=="0.6.188" and .host.app=="PS" and .host.minVersion=="25.0.0"'
+      - name: Attach only to the matching empty prerelease draft and compare the download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/releases/$DRAFT"
+          gh api "$endpoint" | jq -e '.draft and .prerelease and .tag_name==env.TAG and .target_commitish==env.SOURCE and (.assets|length)==0'
+          gh release upload "$TAG" "plugin/dist/$ASSET" --repo "$GITHUB_REPOSITORY"
+          gh api "$endpoint" | jq -e '.draft and (.assets|length)==1 and .assets[0].name==env.ASSET and .assets[0].size==12842480 and .assets[0].digest==("sha256:"+env.DIGEST)'
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$ASSET" --dir "$RUNNER_TEMP/verified"
+          cmp "plugin/dist/$ASSET" "$RUNNER_TEMP/verified/$ASSET"
