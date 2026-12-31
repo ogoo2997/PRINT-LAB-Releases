@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>PRINT LAB — 線上印刷風格實驗室</title>
+<meta name="description" content="在瀏覽器用 106 款風格和 15 種紙材試印自己的照片。調整網點與墨色，匯出原尺寸圖片，圖片留在裝置上。">
+<meta property="og:title" content="PRINT LAB — Web Studio">
+<meta property="og:image" content="https://ogoo2997.github.io/PRINT-LAB-Releases/proofs/05.png">
+<link rel="icon" href="mark-dark.png">
+<link rel="preload" as="image" href="proofs/original.png">
+<link rel="stylesheet" href="web/studio.css?v=2">
+<script type="module" src="web/studio.js?v=svg1"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="PRINT LAB"><img src="mark-dark.png" width="34" height="34" alt="">PRINT LAB</a>
+  <button id="open" class="solid" data-icon="open" data-t="開啟圖片"></button>
+  <div class="group history">
+    <button id="undo" data-icon="undo" data-tip="復原" disabled></button>
+    <button id="redo" data-icon="redo" data-tip="重做" disabled></button>
+  </div>
+  <div class="stretch"></div>
+  <button id="plugin" class="quiet" data-icon="plugin" data-t="Photoshop 外掛"></button>
+  <label class="language"><i data-icon="globe"></i><span id="language"></span><i data-icon="down"></i>
+    <select id="lang" aria-label="Language"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+  </label>
+  <button id="more" data-icon="more" data-tip="更多"></button>
+  <button class="lime" id="export" data-icon="download" data-t="匯出" disabled></button>
+</header>
+<main>
+ <aside id="library">
+  <div class="libhead">
+   <div class="row"><h2 data-t="風格庫"></h2><span class="count" id="count"></span><div class="stretch"></div>
+    <button id="favorites" data-icon="heart" data-tip="我的收藏" aria-pressed="false"></button>
+    <button id="restore" data-icon="import" data-tip="匯入風格"></button>
+   </div>
+   <label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" data-tip="搜尋風格"></label>
+   <div class="row filters"><label class="category"><i data-icon="filter"></i><select id="category" data-tip="風格分類"></select></label>
+   <button id="fitPicture" data-icon="target" data-tip="配合圖片" aria-pressed="true"></button></div>
+  </div>
+  <div id="grid"></div>
+ </aside>
+ <section id="workspace">
+  <div class="bench">
+    <div class="row meta"><i data-icon="image"></i><span id="filename"></span><span id="dimensions"></span></div>
+    <div class="stretch"></div>
+    <button id="original" data-icon="eye" data-t="原圖" aria-pressed="false"></button>
+    <button id="compare" data-icon="split" data-t="比較" aria-pressed="false"></button>
+    <button id="large" data-icon="expand" data-tip="專注模式" aria-pressed="false"></button>
+  </div>
+  <div id="stage">
+    <div id="sheet" hidden>
+      <canvas id="result"></canvas><canvas id="before" hidden></canvas>
+      <div id="divider" hidden><span>‹ ›</span></div>
+    </div>
+    <div id="drop" data-t="放開以開啟圖片" hidden></div>
+    <div id="busy" role="status"><span class="spinner"></span><span id="message">PRINT LAB</span></div>
+    <div id="alert" role="alert" hidden></div>
+  </div>
+  <div class="foot">
+   <div class="row"><strong id="name"></strong><button id="save" data-icon="heart" data-tip="收藏目前設定"></button></div>
+   <div class="stretch"></div>
+   <button id="quality" data-tip="原尺寸試印" aria-pressed="false" hidden>1:1</button>
+   <button id="minus" data-icon="minus" data-tip="縮小"></button><button id="zoom" data-tip="全景"></button><button id="plus" data-icon="plus" data-tip="放大"></button>
+   <button id="fit" data-tip="全景" data-icon="fit"></button>
+  </div>
+  <div class="shuffle">
+    <button id="random" class="lime" data-icon="dice" data-t="隨機風格"></button>
+    <button id="variation" class="solid" data-icon="spark" data-t="變化"></button>
+    <button id="locks" class="solid" data-icon="unlock" data-tip="換風格時保留"></button>
+  </div>
+ </section>
+ <aside id="controls">
+  <nav id="tabs">
+    <button data-tab="library" data-icon="grid" data-t="風格"></button>
+    <button data-tab="adjust" data-icon="sliders" data-t="調整"></button>
+    <button data-tab="paper" data-icon="paper" data-t="紙張"></button>
+    <button data-tab="effects" data-icon="effects" data-t="特效"></button>
+  </nav>
+  <div id="settings"></div>
+ </aside>
+</main>
+<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="styleFile" accept=".json,application/json" hidden>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><div class="stretch"></div><button id="close" data-icon="close" data-tip="關閉"></button></div><div id="body"></div></dialog>
+<noscript>PRINT LAB needs JavaScript. <a href="./">PRINT LAB</a></noscript>
+</body></html>

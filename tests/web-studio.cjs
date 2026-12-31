@@ -59,6 +59,60 @@ async function compare(page) {
   }
   console.log('Matched',styles.length,'styles and checked',paper.length,'paper textures');
 }
+async function checkSvg(page){
+  // Isolated 3 x 3 tiles exhaust all binary patterns, including holes and
+  // touching corners. Rasterizing pixel paths must exactly recover the mask.
+  const matches=await page.evaluate(async()=>{
+    const {vectorFile}=await import('./web/vector.js');
+    const width=128,height=64,data=new Uint8Array(width*height);
+    for(let mask=0;mask<512;mask++){
+      for(let bit=0;bit<9;bit++){
+        const x=(mask%32)*4+bit%3,y=Math.floor(mask/32)*4+Math.floor(bit/3);
+        if(mask&(1<<bit))data[y*width+x]=255;
+      }
+    }
+    data[data.length-1]=255;
+    const item={mode:'single',state:{screen:'dither'}};
+    const encode=detail=>vectorFile([{ink:'#123ABC',result:{width,height,data}}],item,width,height,false,detail);
+    const image=new Image();
+    image.src=URL.createObjectURL(encode('auto'));
+    try{
+      await image.decode();
+      const canvas=document.createElement('canvas');
+      canvas.width=width;canvas.height=height;
+      const ctx=canvas.getContext('2d');
+      ctx.drawImage(image,0,0);
+      const rgba=ctx.getImageData(0,0,width,height).data;
+      if(!data.every((v,i)=>v===rgba[i*4+3]))return false;
+    }finally{URL.revokeObjectURL(image.src)}
+    data.fill(64);
+    if(!(await encode('auto').text()).includes('<path'))return false;
+    try{encode('mono');return false}catch(e){return e.message==='svg-empty'}
+  });
+  assert(matches,'pixel contours and low-opacity ink');
+  await page.click('#tabs [data-tab="adjust"]');
+  for(const [mode,count,detail] of [['cmyk',4,'auto'],['pair',2,'mono'],['gradient',3,'fine'],['single',1,'auto']]){
+    await page.selectOption('#settings > label:first-of-type select',mode);
+    await page.waitForSelector('#export:enabled');
+    for(const type of ['paper','clear']){
+      await page.click('#export');
+      await page.selectOption('#body select:first-of-type',type);
+      await page.selectOption('#body select:nth-of-type(2)','svg');
+      await page.selectOption('#body select:nth-of-type(3)',detail);
+      const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#body .lime')]);
+      assert.match(dl.suggestedFilename(),/\.svg$/);
+      const svg=require('node:fs').readFileSync(await dl.path(),'utf8');
+      const summary=await page.evaluate(text=>{
+        const doc=new DOMParser().parseFromString(text,'image/svg+xml');
+        return {viewBox:doc.documentElement.getAttribute('viewBox'),paper:!!doc.getElementById('Paper'),
+          inks:doc.querySelectorAll('g[fill]').length,hasPaths:!!doc.querySelector('g path'),
+          invalid:!!doc.querySelector('parsererror, image, foreignObject, script')};
+      },svg);
+      assert.deepEqual(summary,{viewBox:'0 0 160 120',paper:type==='paper',inks:count,hasPaths:true,invalid:false},mode);
+    }
+  }
+  console.log('SVG contours and eight layered downloads OK');
+}
 async function check(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true});
   try {
@@ -68,13 +122,17 @@ async function check(){
     page.on('request',req=>{
       if(req.method()!=='GET' || new URL(req.url()).origin!==new URL(url).origin)errors.push(req.url());
     });
-    await page.goto(url);
+    await page.goto(url+'?lang=zh');
+    assert.equal(await page.innerText('nav .studio-link'),'線上編輯器');
+    await page.click('nav .studio-link');
+    await page.waitForURL(url+'editor.html?lang=zh');
     const ready=()=>page.waitForSelector('#export:enabled');
     await ready();
     await compare(page);
     await page.setInputFiles('#imageFile','plugin/assets/styles/comic.png');
     await page.waitForFunction(()=>document.querySelector('#filename').textContent==='comic.png');
     await ready();
+    await checkSvg(page);
     for(const lang of ['en','ja','ko','zh']){
       await page.selectOption('#lang',lang);
       assert.equal(await page.innerText('#filename'),'comic.png');
@@ -100,9 +158,9 @@ async function check(){
     const [download]=await Promise.all([page.waitForEvent('download'),page.click('#body .lime')]);
     assert.match(download.suggestedFilename(),/\.zip$/);
     assert.equal(await download.failure(),null);
-    await page.goto(url+'?lang=ja#gallery');
-    await page.waitForURL(/gallery\.html\?lang=ja#gallery/);
-    await page.waitForSelector('nav a[href="./?lang=ja"]');
+    await page.goto(url+'gallery.html?lang=ja#gallery');
+    await page.waitForURL(url+'?lang=ja#gallery');
+    await page.waitForSelector('nav a[href="editor.html?lang=ja"]');
     assert.deepEqual(errors,[]);
     console.log('Editor and gallery OK');
   }finally{await browser.close()}

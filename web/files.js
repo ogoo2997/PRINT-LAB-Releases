@@ -76,9 +76,9 @@ async function archive(files){
 }
 
 export function printer(){
-  return new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  return new Worker(new URL('./worker.js?v=svg1',import.meta.url),{type:'module'});
 }
-export async function savePrint(doc,item,format,output,style,signal){
+export async function savePrint(doc,item,format,output,style,signal,detail='auto'){
   const worker=printer();
   const {width,height}=doc;
   const abort=()=>worker.terminate();
@@ -90,6 +90,7 @@ export async function savePrint(doc,item,format,output,style,signal){
       worker.onerror=()=>reject(Error('render'));
       worker.onmessage=({data})=>{
         if(data.error)return reject(Error(data.error));
+        if(data.svg)return resolve(data.svg);
         const blob=encode(width,height,data.pixels,output==='separate'?'png':format);
         if(output!=='separate')return resolve(blob);
         const name='Ink-'+(data.index+1)+'-'+data.ink.slice(1)+'.png';
@@ -97,7 +98,8 @@ export async function savePrint(doc,item,format,output,style,signal){
         if(data.last)resolve(Promise.all(files));
       };
       const full=doc.readFull();
-      worker.postMessage({full,item,output,ratio:1},[full.data.buffer]);
+      const vector=format==='svg' && output!=='separate' ? detail : null;
+      worker.postMessage({full,item,output,vector,ratio:1},[full.data.buffer]);
     });
     if(output!=='separate')return jobs;
     return await archive([...jobs,['PRINT-LAB.json',new Blob([style])]]);
