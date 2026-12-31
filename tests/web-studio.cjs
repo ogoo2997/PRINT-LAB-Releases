@@ -124,10 +124,23 @@ async function check(){
     });
     await page.goto(url+'?lang=zh');
     assert.equal(await page.innerText('nav .studio-link'),'線上編輯器');
+    assert.equal(await page.locator('header a[href="#gallery"]').count(),0);
+    assert.equal(await page.locator('#gallery').count(),1);
     await page.click('nav .studio-link');
     await page.waitForURL(url+'editor.html?lang=zh');
     const ready=()=>page.waitForSelector('#export:enabled');
     await ready();
+    const checkPlugin=async selector=>{
+      const entry=page.locator(selector);
+      assert(await entry.isVisible());
+      assert.equal(await entry.innerText(),'Photoshop 外掛');
+      assert.equal(await entry.evaluate(el=>getComputedStyle(el).color),
+        await page.locator('#export').evaluate(el=>getComputedStyle(el).backgroundColor));
+      await entry.click();
+      assert.match(await page.locator('#body a.lime').getAttribute('href'),/\.ccx$/);
+      await page.click('#close');
+    };
+    await checkPlugin('#plugin');
     await compare(page);
     await page.setInputFiles('#imageFile','plugin/assets/styles/comic.png');
     await page.waitForFunction(()=>document.querySelector('#filename').textContent==='comic.png');
@@ -150,6 +163,8 @@ async function check(){
     await page.fill('#search','');
     await page.click('#undo');await ready();await page.click('#redo');await ready();
     await page.setViewportSize({width:390,height:844});
+    await page.click('#more');
+    await checkPlugin('#body .pluginLink');
     await page.click('#tabs [data-tab="paper"]');
     assert.equal(await page.locator('.stocks button').count(),engine.stocks.length+1);
     await page.click('.stocks button:nth-child(7)');await ready();
