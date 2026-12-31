@@ -1,6 +1,8 @@
-# PRINT LAB ｜ 安裝與第一次試印
+# PRINT LAB ｜ Photoshop 安裝與第一次試印
 
-[試印圖鑑](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=zh#gallery) · [English](#english) · [日本語](#日本語) · [한국어](#한국어)
+**[直接使用線上編輯器](https://ogoo2997.github.io/PRINT-LAB-Releases/)**，免安裝。下列步驟適用於需要在 Photoshop 圖層上製版的使用者。
+
+[試印圖鑑](https://ogoo2997.github.io/PRINT-LAB-Releases/gallery.html?lang=zh#gallery) · [English](#english) · [日本語](#日本語) · [한국어](#한국어)
 
 **[下載 PRINT LAB v0.6.188 Alpha 1（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)**
 
@@ -47,7 +49,7 @@ Creative Cloud 會先提醒你，這個外掛不是來自 Creative Cloud Marketp
 
 **[Download PRINT LAB v0.6.188 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)**
 
-**This build has not yet been tested in Photoshop. Try it on a copy of your document first.** Export your favorites and presets before updating. You can [browse the gallery](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en#gallery) without installing the plugin.
+**This build has not yet been tested in Photoshop. Try it on a copy of your document first.** Export your favorites and presets before updating. You can [browse the gallery](https://ogoo2997.github.io/PRINT-LAB-Releases/gallery.html?lang=en#gallery) without installing the plugin.
 
 ### Prepare your document
 
@@ -90,7 +92,7 @@ When [reporting an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 **[PRINT LAB v0.6.188 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)**
 
-**このバージョンは Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。** 旧バージョンから更新する場合は、保存済みのスタイルとスロットの設定を先に書き出してください。[作例ギャラリー](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja#gallery)はプラグインをインストールしなくてもご覧いただけます。
+**このバージョンは Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。** 旧バージョンから更新する場合は、保存済みのスタイルとスロットの設定を先に書き出してください。[作例ギャラリー](https://ogoo2997.github.io/PRINT-LAB-Releases/gallery.html?lang=ja#gallery)はプラグインをインストールしなくてもご覧いただけます。
 
 ### ドキュメントの準備
 
@@ -133,7 +135,7 @@ Creative Cloud は最初に、このプラグインが Creative Cloud Marketplac
 
 **[PRINT LAB v0.6.188 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)**
 
-**이 버전은 아직 Photoshop에서 테스트하지 않았습니다. 먼저 문서 사본으로 사용해 보세요.** 이전 버전에서 업데이트하려면 먼저 보관함에 저장한 스타일과 슬롯에 저장한 설정을 내보내세요. 플러그인을 설치하지 않아도 [갤러리](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko#gallery)에서 인쇄 효과를 비교할 수 있습니다.
+**이 버전은 아직 Photoshop에서 테스트하지 않았습니다. 먼저 문서 사본으로 사용해 보세요.** 이전 버전에서 업데이트하려면 먼저 보관함에 저장한 스타일과 슬롯에 저장한 설정을 내보내세요. 플러그인을 설치하지 않아도 [갤러리](https://ogoo2997.github.io/PRINT-LAB-Releases/gallery.html?lang=ko#gallery)에서 인쇄 효과를 비교할 수 있습니다.
 
 ### 문서 준비하기
 

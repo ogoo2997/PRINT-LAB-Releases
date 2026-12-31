@@ -1,12 +1,16 @@
-# PRINT LAB for Photoshop
+# PRINT LAB · Web Studio & Photoshop
 
-把照片印成網點、版畫、舊紙和螢幕質感的 Photoshop 外掛。**開源（MIT），免費使用。**
+直接在瀏覽器把照片印成網點、版畫、舊紙和螢幕質感，也可安裝 Photoshop 外掛。**開源（MIT），免費使用。**
 
 [English](#english) · [日本語](#日本語) · [한국어](#한국어)
 
 ![帆船原圖和 PRINT LAB 做的試印](proofs/readme.png)
 
-**[下載 v0.6.188 Alpha 1 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [先在瀏覽器試試看](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
+**[開啟線上編輯器](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=zh)** · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
+
+拖入或貼上圖片，選風格、調墨色和紙材，再按「匯出」。支援原尺寸 PNG、JPEG、WebP、透明墨版和分版 ZIP。風格 JSON 可在網頁與外掛之間交換。圖片留在瀏覽器，收藏只存在目前的瀏覽器。
+
+**Photoshop** · [下載 v0.6.188 Alpha 1 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
 - **106 款印刷風格、15 種紙材**，網點、墨色和舊紙效果都能微調。
 - 到「風格 → 像素」試試原色方格、16 色像素、四階暮色、針式點陣和翻點看板。
@@ -33,9 +37,13 @@ Adobe 和 Photoshop 是 Adobe 的商標。PRINT LAB 是獨立外掛，不是由 
 
 ## English
 
-A Photoshop plugin that turns pictures into halftones, block prints, aged paper and screen looks. **Open source (MIT), free to use.**
+Make halftones, block prints, aged paper and screen effects in your browser or in Photoshop. **Open source (MIT), free to use.**
 
-**[Download v0.6.188 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [Try it in your browser](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en) · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[Open Web Studio](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en)** · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+
+Drop or paste a picture, choose a style and export at original size. Save PNG, JPEG, WebP, transparent ink or a ZIP of separate plates. Style JSON files work in both the web editor and plugin. Images and favorites stay in your browser.
+
+**Photoshop** · [Download v0.6.188 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
 - **106 print styles and 15 paper textures**, with adjustable dots, inks and aging.
 - Try five new styles, from 16 Colour Pixels to Dot Matrix Printer and Flip Dot Sign.
@@ -58,9 +66,13 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 ## 日本語
 
-写真を網点、版画、古紙、画面風の質感に仕上げる Photoshop プラグインです。**オープンソース（MIT）、無料で使えます。**
+ブラウザーや Photoshop で写真に網点、版画、古紙などの質感を加えられます。**オープンソース（MIT）、無料で使えます。**
 
-**[v0.6.188 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [ブラウザーで試す](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja) · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[ウェブ版を開く](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja)** · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+
+画像をドロップするか貼り付けて、スタイルを選び、原寸で書き出せます。PNG、JPEG、WebP、透明背景、色版ごとの ZIP に対応。スタイル JSON はプラグインと共用できます。画像とお気に入りはブラウザー内で処理します。
+
+**Photoshop** · [v0.6.188 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
 106 種類の印刷スタイルと 15 種類の用紙を使えます。16 色のピクセルアートやドットプリンターなど、5 種類のスタイルが加わりました。ランダム選択では、カテゴリーと検索条件に合うスタイルが一巡するまで重複しません。デスクトップ版 Photoshop 25.0 以降が必要です。**このバージョンは Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。** インストール方法は[導入ガイド](INSTALL.md#日本語)をご覧ください。
 
@@ -72,9 +84,13 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 ## 한국어
 
-사진을 망점, 판화, 낡은 종이, 화면 느낌으로 바꾸는 Photoshop 플러그인입니다. **오픈 소스(MIT), 무료 사용.**
+브라우저와 Photoshop에서 사진에 망점, 판화, 낡은 종이 질감을 더하세요. **오픈 소스(MIT), 무료 사용.**
 
-**[v0.6.188 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [브라우저에서 사용해 보기](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko) · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[웹 편집기 열기](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko)** · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+
+사진을 끌어 놓거나 붙여 넣고 스타일을 선택한 다음 원본 크기로 내보내세요. PNG, JPEG, WebP, 투명 배경, 분판 ZIP을 지원합니다. 스타일 JSON은 플러그인과 공유할 수 있습니다. 이미지와 즐겨찾기는 브라우저에만 남습니다.
+
+**Photoshop** · [v0.6.188 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
 인쇄 스타일 106가지와 종이 질감 15가지를 사용할 수 있습니다. 16색 픽셀과 도트 프린터 등 5가지 스타일이 추가되었습니다. 무작위 선택 시 현재 카테고리와 검색 조건에 맞는 스타일이 한 바퀴 돌 때까지 중복되지 않습니다. 데스크톱용 Photoshop 25.0 이상이 필요합니다. **이 버전은 아직 Photoshop에서 테스트하지 않았습니다. 먼저 문서 사본으로 사용해 보세요.** 설치 방법은 [설치 안내](INSTALL.md#한국어)를 참고하세요.
 
