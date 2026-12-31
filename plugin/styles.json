@@ -11,7 +11,8 @@
     {"id":"art","name":"手繪","count":6},
     {"id":"craft","name":"拼貼","count":11},
     {"id":"lite","name":"發光","count":11},
-    {"id":"dither","name":"抖色","count":4}
+    {"id":"dither","name":"抖色","count":4},
+    {"id":"pixel","name":"像素","count":5}
   ],
   "styles": [
     {"id":"postcard","name":"老明信片","en":"Aged Postcard","category":"paper","mode":"cmyk","tags":["紙材","四色","舊","復古","懷舊","明信片","瓦楞紙","摺痕","撕邊","vintage"],"thumbnail":"assets/styles/postcard.png"},
@@ -114,6 +115,11 @@
     {"id":"dither-bayer","name":"拜耳抖色","en":"Bayer","category":"dither","mode":"single","tags":["抖色","單色","黑白抖色","網點","點陣","bitmap","dither","有序","8×8","ordered"],"thumbnail":"assets/styles/dither-bayer.png"},
     {"id":"dither-blue","name":"藍噪抖色","en":"Blue Noise","category":"dither","mode":"single","tags":["抖色","單色","黑白抖色","網點","點陣","bitmap","dither","藍噪音","顆粒","bluenoise"],"thumbnail":"assets/styles/dither-blue.png"},
     {"id":"dither-riemersma","name":"曲線擴散","en":"Riemersma","category":"dither","mode":"single","tags":["抖色","單色","黑白抖色","網點","點陣","bitmap","dither","希爾伯特","誤差擴散","hilbert","diffusion"],"thumbnail":"assets/styles/dither-riemersma.png"},
-    {"id":"dither-knoll","name":"諾爾抖色","en":"Knoll","category":"dither","mode":"single","tags":["抖色","單色","黑白抖色","網點","點陣","bitmap","dither","有序","圖樣","8×8","pattern"],"thumbnail":"assets/styles/dither-knoll.png"}
+    {"id":"dither-knoll","name":"諾爾抖色","en":"Knoll","category":"dither","mode":"single","tags":["抖色","單色","黑白抖色","網點","點陣","bitmap","dither","有序","圖樣","8×8","pattern"],"thumbnail":"assets/styles/dither-knoll.png"},
+    {"id":"pixel-original","name":"原色方格","en":"True Colour Pixels","category":"pixel","mode":"cmyk","tags":["像素","四色","pixel","原色","馬賽克","方塊","mosaic","blocks"],"thumbnail":"assets/styles/pixel-original.png"},
+    {"id":"pixel-16","name":"16 色像素","en":"16 Colour Pixels","category":"pixel","mode":"cmyk","tags":["像素","四色","pixel","街機","復古","限色","色盤","16色","art","color","retro","palette"],"thumbnail":"assets/styles/pixel-16.png"},
+    {"id":"pixel-sunset","name":"四階暮色","en":"Four Tone Sunset","category":"pixel","mode":"cmyk","tags":["像素","四色","pixel","夕陽","暖色","復古","限色","4色","4","color","art"],"thumbnail":"assets/styles/pixel-sunset.png"},
+    {"id":"pixel-pin","name":"針式點陣","en":"Dot Matrix Printer","category":"pixel","mode":"single","tags":["像素","單色","pixel","點陣","印表機","針孔","針式打字","色帶","9針","ribbon","bitmap"],"thumbnail":"assets/styles/pixel-pin.png"},
+    {"id":"pixel-flip","name":"翻點看板","en":"Flip Dot Sign","category":"pixel","mode":"cmyk","tags":["像素","四色","pixel","點陣","車站","看板","翻點","黃","黑","flipdot","matrix","bitmap"],"thumbnail":"assets/styles/pixel-flip.png"}
   ]
 }

@@ -156,6 +156,7 @@ body{color:var(--uxp-host-text-color,#ddd);background:var(--uxp-host-background-
 #styleActions .platePick:last-child{margin-right:0;}
 #styleActions #styleRandom{flex:3 1 0;background:#1666c5;border-color:#1666c5;color:#fff;font-weight:bold;}
 #styleActions #styleRandom:hover{background:#2478db;}
+#styleActions #styleRandom[aria-disabled="true"]{background:transparent;border-color:#777;color:var(--uxp-host-text-color-secondary,#aaa);cursor:default;}
 #styleActions #styleVary{flex:2 1 0;}
 #styleActions #lockToggle{flex:2 1 0;white-space:nowrap;}
 #historyRow{margin:4px 0 0;}

@@ -16,7 +16,7 @@ node tools/contact-sheet.js docs/color-source.png --category lite -o dist/sample
 
 ## 從需求挑風格
 
-1. 有指定名稱時，直接用精確 ID、中文或英文名稱。只知道感覺時，先查 [styles.json](styles.json) 的分類、標籤及縮圖，或執行下列查詢。索引包含 10 類、101 款，實際數目以當前引擎為準。
+1. 有指定名稱時，直接用精確 ID、中文或英文名稱。只知道感覺時，先查 [styles.json](styles.json) 的分類、標籤及縮圖，或執行下列查詢。索引包含 12 類、106 款，實際數目以當前引擎為準。
 2. 「發光系列」用 `--category lite` 能精確取得 11 款。「找會發光的風格」可用 `--search 發光`，也會找到光學類的霓虹光暈。多個關鍵字用空格隔開，須全部符合。結果太少時拆成多次搜尋。
 3. 描述比較抽象時，選幾款有差異的候選，先用宮格比較。每次記錄使用的 ID、是否配合圖片、手調參數及輸入尺寸。需要原始預設時不要自行加上微調。
 
@@ -32,6 +32,7 @@ node tools/render.js --controls --search glow
 | 髮絲帶橘金色，陰影有藍紫像素 | `--style nightglow` |
 | 保留照片原有色彩的發光圓點 | `--style lampwall` |
 | 比較復古印刷和底片 | `--styles "postcard,misprint,expired,bwfilm,instant"` |
+| 比較像素方格和點陣 | `--category pixel`，只要針式與翻點可加 `--search 點陣` |
 | 比較不同手繪效果 | `--category art` |
 | 重做上一張圖的精確設定 | 同一原圖加 `--style-file`，使用相同的縮圖尺寸與引擎版本 |
 

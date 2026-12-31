@@ -77,5 +77,10 @@
  "dither-bayer": "9efecbd3dc0259e8",
  "dither-blue": "b99ed5d7a62c07e4",
  "dither-riemersma": "0f82f986702a4131",
- "dither-knoll": "ebbaa98683434fa1"
+ "dither-knoll": "ebbaa98683434fa1",
+ "pixel-original": "9839d19a1139ece3",
+ "pixel-16": "cd70bf0333b72c49",
+ "pixel-sunset": "84ffb59429f8cf38",
+ "pixel-pin": "17fca353d9f34d98",
+ "pixel-flip": "8892fce27f29df0a"
 }

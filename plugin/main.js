@@ -6935,12 +6935,28 @@ return function createRandom(engine){
     id:'dither-'+pattern,name,en,cat:'dither',tags:'黑白抖色 網點 點陣 bitmap dither '+words,mode:'single',
     plate:{screen:'dither',ditherCell:1,ditherPattern:pattern,contrast:20,ink:'#000000'},
     fold:{},paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
+  })),
+  // v0.6.188. Keep the ink ribbon editable as a single tone plate.
+  // The other four use continuous CMYK to carry the cell colours.
+  ...[
+    ['pixel-original','原色方格','True Colour Pixels','source',6,'原色 馬賽克 方塊 mosaic blocks',{}],
+    ['pixel-16','16 色像素','16 Colour Pixels','sixteen',5,'街機 復古 限色 色盤 16色 pixel art 16 color retro palette',{pixelDither:64,fxSat:128}],
+    ['pixel-sunset','四階暮色','Four Tone Sunset','sunset',5,'夕陽 暖色 四色 復古 限色 4色 4 color pixel art',{pixelDither:76}],
+    ['pixel-pin','針式點陣','Dot Matrix Printer','pin',4,'點陣 印表機 針孔 針式打字 色帶 9針 printer ribbon bitmap',{pixelDither:94,pixelDiameter:98}],
+    ['pixel-flip','翻點看板','Flip Dot Sign','flip',5,'點陣 車站 看板 翻點 黃 黑 flipdot sign matrix bitmap',{pixelDither:93,pixelDiameter:88}]
+  ].map(([id,name,en,pixel,pixelCell,words,detail])=>({
+    id,name,en,cat:'pixel',tags:'像素 pixel '+words,
+    ...(pixel==='pin'?{mode:'single',plate:{screen:'tone',contrast:0,gamma:100,density:100,ink:'#20223B'}}:
+      {mode:'cmyk',base:'Classic',black:100,plate:{screen:'tone',contrast:0,gamma:100,density:100},
+        plates:[{ink:'#00FFFF'},{ink:'#FF00FF'},{ink:'#FFFF00'},{ink:'#000000'}]}),
+    fold:{},fx:{pixel,pixelCell,...detail},
+    paper:{hex:pixel==='pin'?'#FAF7EC':'#FFFFFF',stock:null,scale:100,strength:0}
   }))
   ].map(r=>Object.freeze(r)));
   const sheetFields=['fold','foldLayout','foldShift','torn','pins','punch','dogEar','tape','marks','thumb','sun','stain','mottle','dropout','sheetSeed','bleed','ghost','ghostShift','slur','pressDown','hickey','scratch','scum','hollow','edgeLoss','fabric','impress','film','simplify','wearSize','inkSeed'];
   // Style groups and search words (v0.6.144). A recipe added later may
   // carry its own group and words as `cat` and `tags`.
-  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色']];
+  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色'],['pixel','像素']];
   const catalog={
     postcard:['paper','舊 復古 懷舊 明信片 瓦楞紙 摺痕 撕邊 vintage'],vivid:['print','廣告 傳單 彩色 鮮豔 offset'],misprint:['print','錯位 套印 復古 retro'],comic:['print','漫畫 網點 普普 美漫 halftone'],
     zine:['print','影印 小誌 龐克 黑白 xerox'],riso:['print','孔版 雙色 risograph'],poster:['paper','海報 摺痕 舊 日曬'],mezzotint:['print','凹版 顆粒 細點 gravure'],gradient:['print','漸變 圓點 大小'],overprint:['print','疊印 雙墨 橘 藍'],
@@ -7105,6 +7121,11 @@ return function createRandom(engine){
     if(fx){
       const next={...fx,seed:1+Math.floor(random()*999)};
       for(const [k,q] of Object.entries(fx))if(typeof q==='number'&&q>0&&!fxShapes.test(k))next[k]=Math.max(1,Math.round(q*(.8+random()*.4)));
+      if(fx.pixel){
+        next.pixelCell=pick([fx.pixelCell-1,fx.pixelCell+1]);
+        if(fx.pixelDither)next.pixelDither=Math.min(100,next.pixelDither);
+        if(fx.pixelDiameter)next.pixelDiameter=pick([fx.pixelDiameter-8,Math.min(100,fx.pixelDiameter+5)]);
+      }
       state=withFx(item.mode,state,next);
     }
     return {...item,state,paper:{...item.paper,strength}};
@@ -7203,11 +7224,10 @@ return function createRandom(engine){
     const paper=item.paper&&item.paper.stock&&zoom>1?{...item.paper,scale:Math.round(clamp(item.paper.scale*zoom,50,200))}:item.paper;
     return {...item,state,paper,zoom};
   }
-  // One round draws every style once in a shuffled order; a new round never
-  // starts with the style that ended the last one. Styles added later join
-  // the next round automatically.
-  function styleRound(random,last=null){
-    const ids=recipes.map(r=>r.id);
+  // Shuffle a copy of the matching IDs, leaving the library order intact.
+  // With two or more choices, avoid a repeat at the round boundary.
+  function styleRound(random,last=null,scope=null){
+    const ids=scope===null?recipes.map(r=>r.id):Array.from(scope);
     for(let i=ids.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
     if(ids.length>1&&ids[0]===last)[ids[0],ids[1]]=[ids[1],ids[0]];
     return ids;
@@ -7251,7 +7271,7 @@ return function createEffects(){
   // One row per control: key, group, lowest, highest, default, label; or a
   // list of [value, label] choices. The panel section, the settings check
   // and the documents all read this table.
-  const groups=[['base','整體'],['shift','色散'],['smear','拖影'],['prism','稜鏡'],['glass','玻璃'],['warp','扭曲'],['glow','光暈'],['paint','手繪'],['cut','拼貼'],['lens','鏡頭'],['tones','色階'],['lite','光點'],['echo','疊影'],['frame','外框'],['glitch','故障'],['vhs','錄影'],['air','天線'],['cam','監視'],['crt','螢幕'],['copy','影印'],['text','文字']];
+  const groups=[['base','整體'],['shift','色散'],['smear','拖影'],['prism','稜鏡'],['glass','玻璃'],['warp','扭曲'],['glow','光暈'],['paint','手繪'],['cut','拼貼'],['lens','鏡頭'],['tones','色階'],['lite','光點'],['pixel','像素'],['echo','疊影'],['frame','外框'],['glitch','故障'],['vhs','錄影'],['air','天線'],['cam','監視'],['crt','螢幕'],['copy','影印'],['text','文字']];
   const controls=[
     {group:'base',key:'size',label:'Effect Size 特效大小 %',lo:25,hi:600,value:100,shapes:true},
     {group:'base',key:'seed',label:'Effect Seed 特效種子',lo:1,hi:999,value:1,shapes:true},
@@ -7338,6 +7358,10 @@ return function createEffects(){
     {group:'lite',key:'liteInk',label:'Light Colour 光的顏色',choices:[['own', '原配色'], ['source', '圖片色'], ['acid', '螢光'], ['fire', '火紅'], ['green', '綠'], ['ice', '冰藍'], ['pink', '桃紅']],shapes:true},
     {group:'lite',key:'liteSize',label:'Mark Size 光點大小 %',lo:40,hi:300,value:100,shapes:true},
     {group:'lite',key:'litePower',label:'Strength 起伏與強度 %',lo:0,hi:100,value:50,shapes:true},
+    {group:'pixel',key:'pixel',label:'Pixel Style 像素樣式',choices:[['none','關'],['source','原色方格'],['sixteen','16 色像素'],['sunset','四階暮色'],['pin','針式點陣'],['flip','翻點看板']]},
+    {group:'pixel',key:'pixelCell',label:'Cell Size 像素格 px',lo:1,hi:40,value:6,shapes:true},
+    {group:'pixel',key:'pixelDither',label:'Dither 抖色強度 %',lo:0,hi:100,value:80,when:{pixel:['sixteen','sunset','pin','flip']},shapes:true},
+    {group:'pixel',key:'pixelDiameter',label:'Dot Size 點徑 %',lo:50,hi:100,value:90,when:{pixel:['pin','flip']},shapes:true},
     {group:'echo',key:'echo',label:'Three-Ink Echo 三色疊影 %',lo:0,hi:100,value:0},
     {group:'echo',key:'echoAngle',label:'Direction 方向 °',lo:0,hi:359,value:20,shapes:true},
     {group:'frame',key:'frame',label:'Frame 外框',choices:[['none', '關'], ['instant', '拍立得'], ['stamp', '郵票'], ['film', '底片']]},
@@ -7377,7 +7401,7 @@ return function createEffects(){
     prismX:['prism','prismGhost','prismHalo'],prismY:['prism','prismGhost','prismHalo'],glassPitch:['glass'],glassAngle:['glass'],glassLight:['glass'],
     warpScale:['warp'],warpAngle:['warp'],glowLevel:['glow'],glowRadius:['glow'],neonLines:['neon'],neonColor:['neon'],artSize:['art'],artDetail:['art'],
     cutSize:['cut'],cutThick:['cut'],leakTone:['leak'],lensX:['zoom','focus','bokeh'],lensY:['zoom','focus','bokeh'],fadeAngle:['fade'],mapMix:['map'],
-    liteInk:['lite'],liteSize:['lite'],litePower:['lite'],echoAngle:['echo'],frameSize:['frame'],glitchBand:['glitch'],glitchColor:['glitch','glitchBlocks'],
+    liteInk:['lite'],liteSize:['lite'],litePower:['lite'],pixelCell:['pixel'],echoAngle:['echo'],frameSize:['frame'],glitchBand:['glitch'],glitchColor:['glitch','glitchBlocks'],
     scanPitch:['scan'],maskPitch:['mask'],glyphCell:['glyph'],glyphWide:['glyph'],glyphGround:['glyph'],glyphInk:['glyph']};
   const folds=c=>!!(c.when||needs[c.key]);
   const shown=(c,p)=>(!c.when||Object.entries(c.when).every(([key,kinds])=>kinds.includes(p[key])))&&(!needs[c.key]||needs[c.key].some(key=>p[key]!==defaults[key]));
@@ -9671,6 +9695,96 @@ return function createEffects(){
   };
   const noise1=(v,seed)=>{const i=floor(v),f=v-i,e=f*f*(3-2*f);return hash(i,3,seed)*(1-e)+hash(i+1,3,seed)*e;};
   const bayer4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  // Pixels and dot matrices (v0.6.188). Average each complete document
+  // cell, even at a cropped view's edges. Alpha weighs the sample but
+  // stays on the source, so holes and soft contours print only once.
+  const pixel16=[
+    [21,22,46],[57,46,85],[97,72,102],[159,76,103],
+    [220,78,81],[249,136,79],[255,202,104],[255,244,211],
+    [32,68,99],[42,110,173],[81,175,210],[167,226,232],
+    [27,108,100],[89,163,97],[170,202,108],[166,148,155]
+  ];
+  const pixel4=[[30,24,58],[112,62,113],[235,117,101],[255,228,161]];
+  function nearestPixel(r,g,b){
+    let best=Infinity,which=0;
+    for(let i=0;i<pixel16.length;i++){
+      const c=pixel16[i],dr=r-c[0],dg=g-c[1],db=b-c[2],d=3*dr*dr+5*dg*dg+2*db*db;
+      if(d<best){best=d;which=i;}
+    }
+    return pixel16[which];
+  }
+  function* matrix(s,p,shrink){
+    const {W,H,a,area:{Ax,Ay,Bx,By}}=s,n=W*H,kind=p.pixel;
+    const pin=kind==='pin',flip=kind==='flip',dots=pin||flip;
+    // Round the pitch before reduction. Precompute one antialiased disc
+    // per pass. A printer advances the ribbon after every nine rows.
+    const C=max(1,round(round(p.pixelCell*p.size/100)/shrink));
+    const R=new Uint8Array(n),G=pin?R:new Uint8Array(n),B=pin?R:new Uint8Array(n);
+    const strength=p.pixelDither/100,disc=dots?new Float32Array(C*C):null;
+    if(dots){
+      const radius=C*p.pixelDiameter/200;
+      for(let y=0,i=0;y<C;y++)for(let x=0;x<C;x++,i++){
+        const dx=x+.5-C/2,dy=y+.5-C/2;
+        disc[i]=clamp(radius+.5-sqrt(dx*dx+dy*dy),0,1);
+      }
+    }
+    let rows=0;
+    for(let cy=floor(Ay/C),y0=cy*C;y0<By;cy++,y0+=C){
+      if(rows>=24){rows=0;yield;}rows+=C;
+      const bottom=min(H,y0+C),band=floor(cy/9);
+      const pressure=pin?(.92+.08*hash(0,band,p.seed))*(cy%9===8?.85:1):1;
+      for(let cx=floor(Ax/C),x0=cx*C;x0<Bx;cx++,x0+=C){
+        const right=min(W,x0+C);
+        let r=0,g=0,b=0,total=0;
+        for(let y=y0;y<bottom;y++){
+          for(let i=y*W+x0,end=y*W+right;i<end;i++){
+            const w=a?a[i]:1;
+            r+=s.r[i]*w;g+=s.g[i]*w;b+=s.b[i]*w;total+=w;
+          }
+        }
+        if(!total)continue;
+        r/=total;g/=total;b/=total;
+        const light=(.2126*r+.7152*g+.0722*b)/255;
+        const bias=((bayer4[(cy&3)*4+(cx&3)]+.5)/16-.5)*strength;
+        if(dots){
+          // Impacts take ink from the ribbon. The sign instead flips a
+          // two-sided disc, leaving its dark face visible when switched off.
+          // Narrow the pressure transition near either extreme so that
+          // unprinted white never acquires a faint repeating screen.
+          const soft=min(.1,.5-abs(bias));
+          const struck=pin?clamp((.5+bias-light)/(2*soft)+.5,0,1):0;
+          const ink=pin?struck*pressure*(.89+.11*hash(cx,cy,p.seed+17)):0;
+          const bright=light+bias>=.5;
+          for(let y=y0;y<bottom;y++){
+            for(let x=x0,i=y*W+x0,j=(y-y0)*C;x<right;x++,i++,j++){
+              const m=disc[j];
+              if(pin)R[i]=round(255*(1-m*ink));
+              else{
+                const face=m*(bright?1-.1*(y-y0)/C:1);
+                R[i]=round(9+face*(bright?246:17));
+                G[i]=round(16+face*(bright?201:19));
+                B[i]=round(22+face*(bright?34:17));
+              }
+            }
+          }
+          continue;
+        }
+        if(kind==='sixteen'){
+          const t=bias*88,colour=nearestPixel(r+t,g+t,b+t);
+          r=colour[0];g=colour[1];b=colour[2];
+        }else if(kind==='sunset'){
+          const colour=pixel4[clamp(round(light*3+bias),0,3)];
+          r=colour[0];g=colour[1];b=colour[2];
+        }else{r=round(r);g=round(g);b=round(b);}
+        for(let y=y0;y<bottom;y++){
+          const end=y*W+right;
+          for(let i=y*W+x0;i<end;i++){R[i]=r;G[i]=g;B[i]=b;}
+        }
+      }
+    }
+    return {...s,r:R,g:G,b:B};
+  }
+
   // Mean light and colour of cells w x h document pixels, fractions allowed.
   function cellsOf(s,cw,ch,colour){
     const {W,H}=s,cols=ceil(W/cw),rows=ceil(H/ch),n=cols*rows,t=new Float32Array(n),c=colour?[0,1,2].map(()=>new Float32Array(n)):null,k=new Uint32Array(n),at=new Uint32Array(W);
@@ -9835,6 +9949,7 @@ return function createEffects(){
     {name:'air',reads:keysOf('air'),on:p=>active(p,'air'),run:(s,p,L)=>aired(s,p,L)},
     {name:'glitch',reads:keysOf('glitch'),on:p=>p.glitch||p.glitchBlocks,run:(s,p,L)=>glitched(s,p,L)},
     {name:'text',reads:keysOf('text'),on:p=>p.glyph!=='none',run:(s,p,L,shrink,scale)=>typeset(s,p,shrink,scale)},
+    {name:'pixel',reads:keysOf('pixel'),on:p=>p.pixel!=='none',run:(s,p,L,shrink)=>matrix(s,p,shrink)},
     {name:'lite',reads:keysOf('lite'),on:p=>p.lite!=='none',run:(s,p,L)=>dotted(s,p,L)},
     {name:'neon',reads:neonKeys,on:p=>p.neon,run:(s,p,L,shrink)=>neoned(s,p,L,shrink)},
     {name:'glow',reads:glowKeys,on:p=>p.glow,run:(s,p,L)=>glowed(s,p,L)},
@@ -9955,6 +10070,9 @@ return function createEffects(){
   function reducible(input,k){
     const p=settings(input),px=v=>v*p.size/100/k;
     if(!active(p))return true;
+    // A reduced source would round cell means before quantisation and
+    // move dot edges. Keep the final proof on the document grid.
+    if(p.pixel!=='none'&&k>1)return false;
     if(p.neon&&neonStep(p)%k)return false;
     if(p.scan&&px(p.scanPitch)<3)return false;
     if(p.mask&&px(p.maskPitch)<3)return false;
@@ -10080,7 +10198,7 @@ return [
 ["復原","Undo","取り消し","실행 취소"],
 ["重做","Redo","やり直し","다시 실행"],
 ["隨機風格","Random Style","ランダム","랜덤 스타일"],
-["抽一款完整風格","Draw a complete style","スタイルを1つランダムに選ぶ","완성된 스타일 하나를 무작위로 뽑기"],
+["從目前顯示的風格中抽一款","Draw from the styles shown","表示中のスタイルからランダムに選ぶ","표시된 스타일 중 하나를 무작위로 뽑기"],
 ["變化","Vary","変化","변형"],
 ["風格變化","Vary Style","スタイルの変化","스타일 변형"],
 ["隨機與變化","Random and Vary","ランダムと変化","랜덤과 변형"],
@@ -10296,6 +10414,15 @@ return [
 ["顆粒 FM","Grain (FM)","砂目(FM)","그레인(FM)"],
 ["放射","Sunburst","放射","방사"],
 ["抖色","Dither","ディザ","디더"],
+["像素","Pixels","ピクセル","픽셀"],
+["像素樣式","Pixel Style","ピクセルの種類","픽셀 스타일"],
+["像素格","Cell Size","マスの大きさ","셀 크기"],
+["抖色強度","Dither","ディザ強度","디더 강도"],
+["原色方格","True Colour Pixels","原色ピクセル","원색 픽셀"],
+["16 色像素","16 Colour Pixels","16色ピクセル","16색 픽셀"],
+["四階暮色","Four Tone Sunset","夕暮れの4色","노을 4색"],
+["針式點陣","Dot Matrix Printer","ドット印刷","도트 프린터"],
+["翻點看板","Flip Dot Sign","反転式ドット","플립닷 간판"],
 ["網版套用全部","Screen to All","全版に適用","모든 판에 적용"],
 ["單版預覽","Solo","この版だけ","이 판만"],
 ["錯開網角","Spread Angles","網角をずらす","망각도 벌리기"],
@@ -11733,7 +11860,7 @@ function status(s,isError=false){
     diagnostic.style.display=isError?'block':'none';
     diagnostic.className='status diagnostic'+(isError?' diagnosticError':'');
   }
-  console.log('[PRINT LAB 0.6.184-alpha.1]',s);
+  console.log('[PRINT LAB 0.6.188-alpha.1]',s);
 }
 function error(e,stage=lastStage){console.error('[PRINT LAB]',e);status('Error ['+stage+'] / '+(e.message||String(e)),true);}
 function buttons(){
@@ -13528,14 +13655,11 @@ function loadRecipe(i){
   const item=roll.recipeItem(entry.recipe);
   if(item)applyStyle(item,'Recipe applied / 已套用配方「'+item.name+'」，紙材可在「調整」的「紙張」更換，每項設定都能再單獨調整');
 }
-// Style library (v0.6.111). Random Style draws every style once per round
-// in a shuffled order and varies its details inside that style's own
-// ranges; Vary redraws the details of the current style. The eight Keep
-// items hold the current values: the seven Random items when the style
-// uses the current mode, and the paper always. The last 120 styles are
-// kept with any hand changes, and the arrows bring each back whole.
+// Random Style draws each matching recipe once per round. Vary stays
+// with the current recipe even when a filter hides its thumbnail.
+// The last 120 styles keep hand edits independently of the filters.
 const styleLimit=120;
-let styleHistory=[],styleIndex=-1,styleBag=[],styleLast=null;
+let styleHistory=[],styleIndex=-1,styleScope=[],styleBag=[],styleLast=null;
 // Fit to Picture (v0.6.133): sizes and tone of a style follow the picture
 // that was read. On by default and kept between sessions; switched off, a
 // style sets the exact values in docs/RECIPES.md.
@@ -13632,8 +13756,9 @@ function applyStyle(raw,message){
   status(message);
 }
 function randomStyle(){
-  if(busy)return;
-  if(!styleBag.length)styleBag=roll.styleRound(Math.random,styleLast);
+  if(busy||!styleScope.length)return;
+  if(styleScope.length===1&&styleScope[0]===styleLast)return varyStyle();
+  if(!styleBag.length)styleBag=roll.styleRound(Math.random,styleLast,styleScope);
   const id=styleBag.shift();
   const item=roll.styleVariant(id,Math.random);
   applyStyle(item,'Style / 隨機風格：「'+item.name+'」，每項設定都能再調整');setTimeout(showChosenStyle,0);
@@ -13658,7 +13783,7 @@ function stepStyle(d){
 // A style as a JSON file (v0.6.144), through the host's own file pickers.
 // Closing a picker is not an error, and a file that does not pass every
 // check changes nothing.
-const pluginVersion='0.6.184';
+const pluginVersion='0.6.188';
 async function exportStyle(){
   if(busy)return;
   const entry=styleHistory[styleIndex],snap=styleSnapshot(),name=(entry&&entry.mode===snap.mode?entry.name:'我的風格')+(entry&&styleTuned(entry)?' 手調':'');
@@ -13689,6 +13814,13 @@ let styleGroup='all',styleQuery='';
 const styleMenu=roll.styleGroups.filter(([id])=>id==='all'||roll.recipeList().some(q=>q.cat===id));
 function syncStyleFind(current){
   const list=roll.recipeList(),shown=new Set([...roll.findStyles(styleGroup,styleQuery),...foundInWords()]);
+  // Input and change can both fire, and every draw refreshes this view.
+  // Only a different set of results starts a fresh round.
+  if(shown.size!==styleScope.length||styleScope.some(id=>!shown.has(id))){
+    styleScope=Array.from(shown);
+    styleBag=[];
+  }
+  inkAttribute($('styleRandom'),'disabled',busy||!shown.size);
   const at=styleMenu.findIndex(([id])=>id===styleGroup);if(Number($('styleGroup').selectedIndex)!==at)$('styleGroup').selectedIndex=at;
   list.forEach(({recipe},i)=>{const el=$('recipe'+i);if(el)el.style.display=shown.has(recipe)?'flex':'none';});
   inkAttribute($('styleSearchClear'),'disabled',!styleQuery);$('styleSearchClear').style.display=styleQuery?'flex':'none';
@@ -13721,7 +13853,7 @@ function pickStyleGroup(id){styleGroup=id;syncStyle();}
 function searchStyles(text){styleQuery=String(text||'').trim();if(!styleQuery)$('styleSearch').value='';syncStyle();}
 function syncStyle(){
   const entry=styleHistory[styleIndex];
-  for(const [id,off] of [['styleRandom',false],['styleVary',!entry],['stylePrev',styleIndex<=0],['styleNext',styleIndex>=styleHistory.length-1],...tones.map((_,i)=>['tone'+i,!!locks.color])])inkAttribute($(id),'disabled',busy||off);
+  for(const [id,off] of [['styleVary',!entry],['stylePrev',styleIndex<=0],['styleNext',styleIndex>=styleHistory.length-1],...tones.map((_,i)=>['tone'+i,!!locks.color])])inkAttribute($(id),'disabled',busy||off);
   // Colours are kept: the tones and Random Colour grey out (TN3). Set here,
   // so it does not depend on how a host restyles changed attributes.
   for(const el of [...tones.map((_,i)=>$('tone'+i)),$('randomColor')])el.style.opacity=locks.color?'.4':'1';

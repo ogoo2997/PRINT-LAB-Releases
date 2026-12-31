@@ -255,7 +255,7 @@ const {fixture,output,load,wait,read,main,html}=require('./fixtures/panel');
   console.log('PASS stale panel ink preview clears before any write');
 
   const fine=fixture(),fui=fine.els;
-  assert(html.includes('0.6.184 / ALPHA 1') && main.includes('0.6.184-alpha.1'));
+  assert(html.includes('0.6.188 / ALPHA 1') && main.includes('0.6.188-alpha.1'));
   assert.match(html,/id="spacing" min="0" max="1000" step="1" value="400"/);
   assert.equal(fui.spacingN.value,'5');
   fui.spacing.value=75;fui.spacing.fire('input');

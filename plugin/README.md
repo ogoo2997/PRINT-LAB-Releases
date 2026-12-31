@@ -2,7 +2,7 @@
 
 [English](#english)
 
-這裡是 PRINT LAB v0.6.184 Alpha 1 的原始碼。這一版尚未在 Photoshop 裡實測。只想使用外掛的話，請到[首頁](../README.md)下載安裝檔。
+這裡是 PRINT LAB v0.6.188 Alpha 1 的原始碼。這一版尚未在 Photoshop 裡實測。只想使用外掛的話，請到[首頁](../README.md)下載安裝檔。
 
 ## 在 Photoshop 裡執行
 
@@ -41,7 +41,7 @@ node tools/package.js --id your.plugin.id
 
 ## English
 
-This folder holds the source code of PRINT LAB v0.6.184 Alpha 1. This build has not yet been tested in Photoshop. If you only want to use the plugin, download the installer from the [home page](../README.md#english).
+This folder holds the source code of PRINT LAB v0.6.188 Alpha 1. This build has not yet been tested in Photoshop. If you only want to use the plugin, download the installer from the [home page](../README.md#english).
 
 ### Run it in Photoshop
 

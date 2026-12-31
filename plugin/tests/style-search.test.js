@@ -1,5 +1,5 @@
 'use strict';
-// v0.6.144 style groups and search: they only hide chips, and the style in
+// Style groups and search update the matching chips. The style in
 // use stays marked wherever it is.
 const assert=require('node:assert/strict');
 const e=require('../engine/halftone'),roll=require('../engine/random')(e);
@@ -27,7 +27,7 @@ console.log('PASS search takes several words, full-width letters and use, and jo
   u.styleSearch.value='zzz';u.styleSearch.fire('input');assert.deepEqual(shown(),[]);assert.match(u.styleNone.textContent,/沒有符合的風格/);
   assert.equal(u.styleFit.style.display,'none');assert.equal(u.styleSearchClear.style.display,'flex');
   u.styleSearchClear.fire();assert.equal(u.styleSearch.value,'');assert.equal(u.styleFit.style.display,'flex');pick('all');assert.equal(shown().length,list.length);assert.equal(u.styleNone.style.display,'none');assert.deepEqual(lit(),['vivid']);
-  console.log('PASS groups and search only hide chips, name the hidden style in use, and Clear brings all back');
+  console.log('PASS groups and search filter chips, name the hidden style in use, and Clear brings all back');
   const i=list.findIndex(q=>q.recipe==='expired');pick('film');u['recipe'+i].fire();assert.deepEqual(lit(),['expired']);assert.match(u.styleState.textContent,/過期底片/);
   u.stylePrev.fire();assert.deepEqual(lit(),['vivid']);
   console.log('PASS a style chosen inside a group applies as before and the history steps across groups');

@@ -17,7 +17,7 @@ module.exports=function createEffects(){
   // One row per control: key, group, lowest, highest, default, label; or a
   // list of [value, label] choices. The panel section, the settings check
   // and the documents all read this table.
-  const groups=[['base','整體'],['shift','色散'],['smear','拖影'],['prism','稜鏡'],['glass','玻璃'],['warp','扭曲'],['glow','光暈'],['paint','手繪'],['cut','拼貼'],['lens','鏡頭'],['tones','色階'],['lite','光點'],['echo','疊影'],['frame','外框'],['glitch','故障'],['vhs','錄影'],['air','天線'],['cam','監視'],['crt','螢幕'],['copy','影印'],['text','文字']];
+  const groups=[['base','整體'],['shift','色散'],['smear','拖影'],['prism','稜鏡'],['glass','玻璃'],['warp','扭曲'],['glow','光暈'],['paint','手繪'],['cut','拼貼'],['lens','鏡頭'],['tones','色階'],['lite','光點'],['pixel','像素'],['echo','疊影'],['frame','外框'],['glitch','故障'],['vhs','錄影'],['air','天線'],['cam','監視'],['crt','螢幕'],['copy','影印'],['text','文字']];
   const controls=[
     {group:'base',key:'size',label:'Effect Size 特效大小 %',lo:25,hi:600,value:100,shapes:true},
     {group:'base',key:'seed',label:'Effect Seed 特效種子',lo:1,hi:999,value:1,shapes:true},
@@ -104,6 +104,10 @@ module.exports=function createEffects(){
     {group:'lite',key:'liteInk',label:'Light Colour 光的顏色',choices:[['own', '原配色'], ['source', '圖片色'], ['acid', '螢光'], ['fire', '火紅'], ['green', '綠'], ['ice', '冰藍'], ['pink', '桃紅']],shapes:true},
     {group:'lite',key:'liteSize',label:'Mark Size 光點大小 %',lo:40,hi:300,value:100,shapes:true},
     {group:'lite',key:'litePower',label:'Strength 起伏與強度 %',lo:0,hi:100,value:50,shapes:true},
+    {group:'pixel',key:'pixel',label:'Pixel Style 像素樣式',choices:[['none','關'],['source','原色方格'],['sixteen','16 色像素'],['sunset','四階暮色'],['pin','針式點陣'],['flip','翻點看板']]},
+    {group:'pixel',key:'pixelCell',label:'Cell Size 像素格 px',lo:1,hi:40,value:6,shapes:true},
+    {group:'pixel',key:'pixelDither',label:'Dither 抖色強度 %',lo:0,hi:100,value:80,when:{pixel:['sixteen','sunset','pin','flip']},shapes:true},
+    {group:'pixel',key:'pixelDiameter',label:'Dot Size 點徑 %',lo:50,hi:100,value:90,when:{pixel:['pin','flip']},shapes:true},
     {group:'echo',key:'echo',label:'Three-Ink Echo 三色疊影 %',lo:0,hi:100,value:0},
     {group:'echo',key:'echoAngle',label:'Direction 方向 °',lo:0,hi:359,value:20,shapes:true},
     {group:'frame',key:'frame',label:'Frame 外框',choices:[['none', '關'], ['instant', '拍立得'], ['stamp', '郵票'], ['film', '底片']]},
@@ -143,7 +147,7 @@ module.exports=function createEffects(){
     prismX:['prism','prismGhost','prismHalo'],prismY:['prism','prismGhost','prismHalo'],glassPitch:['glass'],glassAngle:['glass'],glassLight:['glass'],
     warpScale:['warp'],warpAngle:['warp'],glowLevel:['glow'],glowRadius:['glow'],neonLines:['neon'],neonColor:['neon'],artSize:['art'],artDetail:['art'],
     cutSize:['cut'],cutThick:['cut'],leakTone:['leak'],lensX:['zoom','focus','bokeh'],lensY:['zoom','focus','bokeh'],fadeAngle:['fade'],mapMix:['map'],
-    liteInk:['lite'],liteSize:['lite'],litePower:['lite'],echoAngle:['echo'],frameSize:['frame'],glitchBand:['glitch'],glitchColor:['glitch','glitchBlocks'],
+    liteInk:['lite'],liteSize:['lite'],litePower:['lite'],pixelCell:['pixel'],echoAngle:['echo'],frameSize:['frame'],glitchBand:['glitch'],glitchColor:['glitch','glitchBlocks'],
     scanPitch:['scan'],maskPitch:['mask'],glyphCell:['glyph'],glyphWide:['glyph'],glyphGround:['glyph'],glyphInk:['glyph']};
   const folds=c=>!!(c.when||needs[c.key]);
   const shown=(c,p)=>(!c.when||Object.entries(c.when).every(([key,kinds])=>kinds.includes(p[key])))&&(!needs[c.key]||needs[c.key].some(key=>p[key]!==defaults[key]));
@@ -2437,6 +2441,96 @@ module.exports=function createEffects(){
   };
   const noise1=(v,seed)=>{const i=floor(v),f=v-i,e=f*f*(3-2*f);return hash(i,3,seed)*(1-e)+hash(i+1,3,seed)*e;};
   const bayer4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  // Pixels and dot matrices (v0.6.188). Average each complete document
+  // cell, even at a cropped view's edges. Alpha weighs the sample but
+  // stays on the source, so holes and soft contours print only once.
+  const pixel16=[
+    [21,22,46],[57,46,85],[97,72,102],[159,76,103],
+    [220,78,81],[249,136,79],[255,202,104],[255,244,211],
+    [32,68,99],[42,110,173],[81,175,210],[167,226,232],
+    [27,108,100],[89,163,97],[170,202,108],[166,148,155]
+  ];
+  const pixel4=[[30,24,58],[112,62,113],[235,117,101],[255,228,161]];
+  function nearestPixel(r,g,b){
+    let best=Infinity,which=0;
+    for(let i=0;i<pixel16.length;i++){
+      const c=pixel16[i],dr=r-c[0],dg=g-c[1],db=b-c[2],d=3*dr*dr+5*dg*dg+2*db*db;
+      if(d<best){best=d;which=i;}
+    }
+    return pixel16[which];
+  }
+  function* matrix(s,p,shrink){
+    const {W,H,a,area:{Ax,Ay,Bx,By}}=s,n=W*H,kind=p.pixel;
+    const pin=kind==='pin',flip=kind==='flip',dots=pin||flip;
+    // Round the pitch before reduction. Precompute one antialiased disc
+    // per pass. A printer advances the ribbon after every nine rows.
+    const C=max(1,round(round(p.pixelCell*p.size/100)/shrink));
+    const R=new Uint8Array(n),G=pin?R:new Uint8Array(n),B=pin?R:new Uint8Array(n);
+    const strength=p.pixelDither/100,disc=dots?new Float32Array(C*C):null;
+    if(dots){
+      const radius=C*p.pixelDiameter/200;
+      for(let y=0,i=0;y<C;y++)for(let x=0;x<C;x++,i++){
+        const dx=x+.5-C/2,dy=y+.5-C/2;
+        disc[i]=clamp(radius+.5-sqrt(dx*dx+dy*dy),0,1);
+      }
+    }
+    let rows=0;
+    for(let cy=floor(Ay/C),y0=cy*C;y0<By;cy++,y0+=C){
+      if(rows>=24){rows=0;yield;}rows+=C;
+      const bottom=min(H,y0+C),band=floor(cy/9);
+      const pressure=pin?(.92+.08*hash(0,band,p.seed))*(cy%9===8?.85:1):1;
+      for(let cx=floor(Ax/C),x0=cx*C;x0<Bx;cx++,x0+=C){
+        const right=min(W,x0+C);
+        let r=0,g=0,b=0,total=0;
+        for(let y=y0;y<bottom;y++){
+          for(let i=y*W+x0,end=y*W+right;i<end;i++){
+            const w=a?a[i]:1;
+            r+=s.r[i]*w;g+=s.g[i]*w;b+=s.b[i]*w;total+=w;
+          }
+        }
+        if(!total)continue;
+        r/=total;g/=total;b/=total;
+        const light=(.2126*r+.7152*g+.0722*b)/255;
+        const bias=((bayer4[(cy&3)*4+(cx&3)]+.5)/16-.5)*strength;
+        if(dots){
+          // Impacts take ink from the ribbon. The sign instead flips a
+          // two-sided disc, leaving its dark face visible when switched off.
+          // Narrow the pressure transition near either extreme so that
+          // unprinted white never acquires a faint repeating screen.
+          const soft=min(.1,.5-abs(bias));
+          const struck=pin?clamp((.5+bias-light)/(2*soft)+.5,0,1):0;
+          const ink=pin?struck*pressure*(.89+.11*hash(cx,cy,p.seed+17)):0;
+          const bright=light+bias>=.5;
+          for(let y=y0;y<bottom;y++){
+            for(let x=x0,i=y*W+x0,j=(y-y0)*C;x<right;x++,i++,j++){
+              const m=disc[j];
+              if(pin)R[i]=round(255*(1-m*ink));
+              else{
+                const face=m*(bright?1-.1*(y-y0)/C:1);
+                R[i]=round(9+face*(bright?246:17));
+                G[i]=round(16+face*(bright?201:19));
+                B[i]=round(22+face*(bright?34:17));
+              }
+            }
+          }
+          continue;
+        }
+        if(kind==='sixteen'){
+          const t=bias*88,colour=nearestPixel(r+t,g+t,b+t);
+          r=colour[0];g=colour[1];b=colour[2];
+        }else if(kind==='sunset'){
+          const colour=pixel4[clamp(round(light*3+bias),0,3)];
+          r=colour[0];g=colour[1];b=colour[2];
+        }else{r=round(r);g=round(g);b=round(b);}
+        for(let y=y0;y<bottom;y++){
+          const end=y*W+right;
+          for(let i=y*W+x0;i<end;i++){R[i]=r;G[i]=g;B[i]=b;}
+        }
+      }
+    }
+    return {...s,r:R,g:G,b:B};
+  }
+
   // Mean light and colour of cells w x h document pixels, fractions allowed.
   function cellsOf(s,cw,ch,colour){
     const {W,H}=s,cols=ceil(W/cw),rows=ceil(H/ch),n=cols*rows,t=new Float32Array(n),c=colour?[0,1,2].map(()=>new Float32Array(n)):null,k=new Uint32Array(n),at=new Uint32Array(W);
@@ -2601,6 +2695,7 @@ module.exports=function createEffects(){
     {name:'air',reads:keysOf('air'),on:p=>active(p,'air'),run:(s,p,L)=>aired(s,p,L)},
     {name:'glitch',reads:keysOf('glitch'),on:p=>p.glitch||p.glitchBlocks,run:(s,p,L)=>glitched(s,p,L)},
     {name:'text',reads:keysOf('text'),on:p=>p.glyph!=='none',run:(s,p,L,shrink,scale)=>typeset(s,p,shrink,scale)},
+    {name:'pixel',reads:keysOf('pixel'),on:p=>p.pixel!=='none',run:(s,p,L,shrink)=>matrix(s,p,shrink)},
     {name:'lite',reads:keysOf('lite'),on:p=>p.lite!=='none',run:(s,p,L)=>dotted(s,p,L)},
     {name:'neon',reads:neonKeys,on:p=>p.neon,run:(s,p,L,shrink)=>neoned(s,p,L,shrink)},
     {name:'glow',reads:glowKeys,on:p=>p.glow,run:(s,p,L)=>glowed(s,p,L)},
@@ -2721,6 +2816,9 @@ module.exports=function createEffects(){
   function reducible(input,k){
     const p=settings(input),px=v=>v*p.size/100/k;
     if(!active(p))return true;
+    // A reduced source would round cell means before quantisation and
+    // move dot edges. Keep the final proof on the document grid.
+    if(p.pixel!=='none'&&k>1)return false;
     if(p.neon&&neonStep(p)%k)return false;
     if(p.scan&&px(p.scanPitch)<3)return false;
     if(p.mask&&px(p.maskPitch)<3)return false;

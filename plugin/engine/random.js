@@ -991,12 +991,28 @@ module.exports=function createRandom(engine){
     id:'dither-'+pattern,name,en,cat:'dither',tags:'黑白抖色 網點 點陣 bitmap dither '+words,mode:'single',
     plate:{screen:'dither',ditherCell:1,ditherPattern:pattern,contrast:20,ink:'#000000'},
     fold:{},paper:{hex:'#FFFFFF',stock:null,scale:100,strength:0}
+  })),
+  // v0.6.188. Keep the ink ribbon editable as a single tone plate.
+  // The other four use continuous CMYK to carry the cell colours.
+  ...[
+    ['pixel-original','原色方格','True Colour Pixels','source',6,'原色 馬賽克 方塊 mosaic blocks',{}],
+    ['pixel-16','16 色像素','16 Colour Pixels','sixteen',5,'街機 復古 限色 色盤 16色 pixel art 16 color retro palette',{pixelDither:64,fxSat:128}],
+    ['pixel-sunset','四階暮色','Four Tone Sunset','sunset',5,'夕陽 暖色 四色 復古 限色 4色 4 color pixel art',{pixelDither:76}],
+    ['pixel-pin','針式點陣','Dot Matrix Printer','pin',4,'點陣 印表機 針孔 針式打字 色帶 9針 printer ribbon bitmap',{pixelDither:94,pixelDiameter:98}],
+    ['pixel-flip','翻點看板','Flip Dot Sign','flip',5,'點陣 車站 看板 翻點 黃 黑 flipdot sign matrix bitmap',{pixelDither:93,pixelDiameter:88}]
+  ].map(([id,name,en,pixel,pixelCell,words,detail])=>({
+    id,name,en,cat:'pixel',tags:'像素 pixel '+words,
+    ...(pixel==='pin'?{mode:'single',plate:{screen:'tone',contrast:0,gamma:100,density:100,ink:'#20223B'}}:
+      {mode:'cmyk',base:'Classic',black:100,plate:{screen:'tone',contrast:0,gamma:100,density:100},
+        plates:[{ink:'#00FFFF'},{ink:'#FF00FF'},{ink:'#FFFF00'},{ink:'#000000'}]}),
+    fold:{},fx:{pixel,pixelCell,...detail},
+    paper:{hex:pixel==='pin'?'#FAF7EC':'#FFFFFF',stock:null,scale:100,strength:0}
   }))
   ].map(r=>Object.freeze(r)));
   const sheetFields=['fold','foldLayout','foldShift','torn','pins','punch','dogEar','tape','marks','thumb','sun','stain','mottle','dropout','sheetSeed','bleed','ghost','ghostShift','slur','pressDown','hickey','scratch','scum','hollow','edgeLoss','fabric','impress','film','simplify','wearSize','inkSeed'];
   // Style groups and search words (v0.6.144). A recipe added later may
   // carry its own group and words as `cat` and `tags`.
-  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色']];
+  const styleGroups=[['all','全部'],['print','印刷'],['paper','紙材'],['film','底片'],['glitch','故障'],['optic','光學'],['screen','螢幕'],['text','文字'],['art','手繪'],['craft','拼貼'],['lite','發光'],['dither','抖色'],['pixel','像素']];
   const catalog={
     postcard:['paper','舊 復古 懷舊 明信片 瓦楞紙 摺痕 撕邊 vintage'],vivid:['print','廣告 傳單 彩色 鮮豔 offset'],misprint:['print','錯位 套印 復古 retro'],comic:['print','漫畫 網點 普普 美漫 halftone'],
     zine:['print','影印 小誌 龐克 黑白 xerox'],riso:['print','孔版 雙色 risograph'],poster:['paper','海報 摺痕 舊 日曬'],mezzotint:['print','凹版 顆粒 細點 gravure'],gradient:['print','漸變 圓點 大小'],overprint:['print','疊印 雙墨 橘 藍'],
@@ -1161,6 +1177,11 @@ module.exports=function createRandom(engine){
     if(fx){
       const next={...fx,seed:1+Math.floor(random()*999)};
       for(const [k,q] of Object.entries(fx))if(typeof q==='number'&&q>0&&!fxShapes.test(k))next[k]=Math.max(1,Math.round(q*(.8+random()*.4)));
+      if(fx.pixel){
+        next.pixelCell=pick([fx.pixelCell-1,fx.pixelCell+1]);
+        if(fx.pixelDither)next.pixelDither=Math.min(100,next.pixelDither);
+        if(fx.pixelDiameter)next.pixelDiameter=pick([fx.pixelDiameter-8,Math.min(100,fx.pixelDiameter+5)]);
+      }
       state=withFx(item.mode,state,next);
     }
     return {...item,state,paper:{...item.paper,strength}};
@@ -1259,11 +1280,10 @@ module.exports=function createRandom(engine){
     const paper=item.paper&&item.paper.stock&&zoom>1?{...item.paper,scale:Math.round(clamp(item.paper.scale*zoom,50,200))}:item.paper;
     return {...item,state,paper,zoom};
   }
-  // One round draws every style once in a shuffled order; a new round never
-  // starts with the style that ended the last one. Styles added later join
-  // the next round automatically.
-  function styleRound(random,last=null){
-    const ids=recipes.map(r=>r.id);
+  // Shuffle a copy of the matching IDs, leaving the library order intact.
+  // With two or more choices, avoid a repeat at the round boundary.
+  function styleRound(random,last=null,scope=null){
+    const ids=scope===null?recipes.map(r=>r.id):Array.from(scope);
     for(let i=ids.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
     if(ids.length>1&&ids[0]===last)[ids[0],ids[1]]=[ids[1],ids[0]];
     return ids;
