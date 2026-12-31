@@ -6,10 +6,11 @@
 
 ![帆船原圖和 PRINT LAB 做的試印](proofs/readme.png)
 
-**[下載 v0.6.184 Alpha 1 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.184-alpha1/studio.printlab.alpha_PS.ccx)** · [先在瀏覽器試試看](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
+**[下載 v0.6.188 Alpha 1 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [先在瀏覽器試試看](https://ogoo2997.github.io/PRINT-LAB-Releases/) · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
 
-- **101 款印刷風格、15 種紙材**，網點、墨色和舊紙效果都能微調。
-- 新增四款黑白抖色，從「風格 → 抖色」切換 Bayer、Blue Noise、Riemersma 和 Knoll。
+- **106 款印刷風格、15 種紙材**，網點、墨色和舊紙效果都能微調。
+- 到「風格 → 像素」試試原色方格、16 色像素、四階暮色、針式點陣和翻點看板。
+- 「隨機風格」只從目前的分類與搜尋結果抽選，每輪不重複。
 - **不動原圖**，成品放在新圖層。
 - **面板有四種語言**：繁體中文、英文、日文和韓文。
 - **圖片留在你的電腦**，外掛和試印網頁都不會上傳。
@@ -26,7 +27,7 @@
 
 Adobe 和 Photoshop 是 Adobe 的商標。PRINT LAB 是獨立外掛，不是由 Adobe 製作或認可。
 
-[版本資訊](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.184-alpha1) · [回報問題](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
+[版本資訊](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.188-alpha1) · [回報問題](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 ---
 
@@ -34,10 +35,11 @@ Adobe 和 Photoshop 是 Adobe 的商標。PRINT LAB 是獨立外掛，不是由 
 
 A Photoshop plugin that turns pictures into halftones, block prints, aged paper and screen looks. **Open source (MIT), free to use.**
 
-**[Download v0.6.184 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.184-alpha1/studio.printlab.alpha_PS.ccx)** · [Try it in your browser](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en) · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[Download v0.6.188 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [Try it in your browser](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en) · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-- **101 print styles and 15 paper textures**, with adjustable dots, inks and aging.
-- Try four new monochrome dither styles in the style library — Bayer, Blue Noise, Riemersma and Knoll.
+- **106 print styles and 15 paper textures**, with adjustable dots, inks and aging.
+- Try five new styles, from 16 Colour Pixels to Dot Matrix Printer and Flip Dot Sign.
+- Random draws from the current category and search results without repeats each round.
 - **Your original stays untouched.** Prints go on a new layer.
 - **A panel in four languages:** Traditional Chinese, English, Japanese and Korean.
 - **Your pictures stay on your computer.** Neither the plugin nor the web page uploads them.
@@ -50,7 +52,7 @@ The source code is in [`plugin/`](plugin/README.md#english). PRINT LAB uses the 
 
 Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin and is not made or endorsed by Adobe.
 
-[Release notes](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.184-alpha1) · [Report an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
+[Release notes](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/tag/v0.6.188-alpha1) · [Report an issue](https://github.com/ogoo2997/PRINT-LAB-Releases/issues)
 
 ---
 
@@ -58,9 +60,9 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 写真を網点、版画、古紙、画面風の質感に仕上げる Photoshop プラグインです。**オープンソース（MIT）、無料で使えます。**
 
-**[v0.6.184 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.184-alpha1/studio.printlab.alpha_PS.ccx)** · [ブラウザーで試す](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja) · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[v0.6.188 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [ブラウザーで試す](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja) · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-101 種類の印刷スタイルと 15 種類の用紙を使えます。新たに白黒のディザリング 4 種類（Bayer、Blue Noise、Riemersma、Knoll）が加わりました。デスクトップ版 Photoshop 25.0 以降が必要です。**このバージョンは Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。** インストール方法は[導入ガイド](INSTALL.md#日本語)をご覧ください。
+106 種類の印刷スタイルと 15 種類の用紙を使えます。16 色のピクセルアートやドットプリンターなど、5 種類のスタイルが加わりました。ランダム選択では、カテゴリーと検索条件に合うスタイルが一巡するまで重複しません。デスクトップ版 Photoshop 25.0 以降が必要です。**このバージョンは Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。** インストール方法は[導入ガイド](INSTALL.md#日本語)をご覧ください。
 
 すべての機能が無料です。寄付は任意で、機能が増えることはありません：[PayPal](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)。
 
@@ -72,9 +74,9 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 사진을 망점, 판화, 낡은 종이, 화면 느낌으로 바꾸는 Photoshop 플러그인입니다. **오픈 소스(MIT), 무료 사용.**
 
-**[v0.6.184 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.184-alpha1/studio.printlab.alpha_PS.ccx)** · [브라우저에서 사용해 보기](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko) · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[v0.6.188 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)** · [브라우저에서 사용해 보기](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko) · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-인쇄 스타일 101가지와 종이 질감 15가지를 사용할 수 있습니다. 흑백 디더링 스타일 4가지(Bayer, Blue Noise, Riemersma, Knoll)가 새로 추가되었습니다. 데스크톱용 Photoshop 25.0 이상이 필요합니다. **이 버전은 아직 Photoshop에서 테스트하지 않았습니다. 먼저 문서 사본으로 사용해 보세요.** 설치 방법은 [설치 안내](INSTALL.md#한국어)를 참고하세요.
+인쇄 스타일 106가지와 종이 질감 15가지를 사용할 수 있습니다. 16색 픽셀과 도트 프린터 등 5가지 스타일이 추가되었습니다. 무작위 선택 시 현재 카테고리와 검색 조건에 맞는 스타일이 한 바퀴 돌 때까지 중복되지 않습니다. 데스크톱용 Photoshop 25.0 이상이 필요합니다. **이 버전은 아직 Photoshop에서 테스트하지 않았습니다. 먼저 문서 사본으로 사용해 보세요.** 설치 방법은 [설치 안내](INSTALL.md#한국어)를 참고하세요.
 
 모든 기능이 무료입니다. 후원은 자발적이며 추가 기능은 없습니다: [PayPal](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL).
 
@@ -82,6 +84,6 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 ---
 
-v0.6.184 Alpha 1 · 12,829,010 bytes
+v0.6.188 Alpha 1 · 12,842,480 bytes
 
-SHA-256 · `5ecfd9f81d1eed7cd8a34661ec72d99776369f4bd761e9b232f6ecc4f94bcf81`
+SHA-256 · `c0f5ddb25857d4d1ec9f08162cdabcb297e6cbe5a874afab09a13aaf8018c5cf`
