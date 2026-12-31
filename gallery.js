@@ -124,6 +124,7 @@ function renderInfo() {
   recent.querySelector('div').replaceChildren(...buttons);
 }
 function translate(){
+  document.querySelectorAll('a[href^="./"]').forEach(a=>a.href='./?lang='+lang);
   const locale=locales[lang];
   root.lang=locale.tag;
   language.value=lang;

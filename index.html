@@ -2,141 +2,90 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>PRINT LAB — Photoshop 印刷風格實驗室</title>
-<meta name="description" content="在 Photoshop 裡搭配 106 款印刷風格與 15 種紙材。拖曳比較同一張帆船圖的 36 種試印效果。">
-<meta property="og:title" content="PRINT LAB — Photoshop 印刷風格實驗室">
-<meta property="og:description" content="36 張帆船試印，拖曳比較原圖和印刷效果。Explore 36 prints from one sailboat image.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://ogoo2997.github.io/PRINT-LAB-Releases/proofs/01.png">
-<link rel="icon" href="mark-light.png" type="image/png" sizes="46x46">
-<link rel="icon" href="mark-dark.png" type="image/png" sizes="46x46" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="proofs/01.png" as="image">
-<link rel="stylesheet" href="site.css?v=8">
-<script defer src="gallery.js?v=8"></script>
+<title>PRINT LAB — 線上印刷風格實驗室</title>
+<meta name="description" content="在瀏覽器用 106 款風格和 15 種紙材試印自己的照片。調整網點與墨色，匯出原尺寸圖片，圖片留在裝置上。">
+<meta property="og:title" content="PRINT LAB — Web Studio">
+<meta property="og:image" content="https://ogoo2997.github.io/PRINT-LAB-Releases/proofs/05.png">
+<link rel="icon" href="mark-dark.png">
+<link rel="preload" as="image" href="proofs/original.png">
+<link rel="stylesheet" href="web/studio.css">
+<script type="module" src="web/studio.js"></script>
 </head>
-<body id="top">
-<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
-  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c4.7 0 7.3 12 12 12h3m0-12h-3c-1.6 0-3 1.4-4.4 3.2M10.4 14.8C9 16.6 7.6 18 6 18H3m15-3 3 3-3 3m0-18 3 3-3 3"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
-  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
-  <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
-  <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/></symbol>
-  <symbol id="drag" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
-</svg>
-<a class="skip" href="#gallery" data-en="Skip to prints" data-ja="作例に移動" data-ko="작품 모음으로 건너뛰기">跳至試印圖鑑</a>
-<header><div class="wrap topbar">
-<a class="brand" href="#top"><img src="mark-dark.png" width="36" height="36" alt="">PRINT LAB</a>
-<nav><a href="#gallery" data-en="Gallery" data-ja="作例" data-ko="작품 모음">試印圖鑑</a><a href="#guide" data-en="Install" data-ja="インストール" data-ko="설치">安裝</a><a href="#faq" data-en="FAQ" data-ja="よくある質問" data-ko="자주 묻는 질문">常見問題</a>
-<div class="language">
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
-<select id="lang" aria-label="選擇語言" data-label="Select language" data-ja="言語を選択" data-ko="언어 선택">
-  <option value="zh" lang="zh-Hant">繁體中文</option>
-  <option value="en" lang="en">English</option>
-  <option value="ja" lang="ja">日本語</option>
-  <option value="ko" lang="ko">한국어</option>
-</select>
-</div></nav>
-</div></header>
-<main>
-<section class="wrap intro" aria-labelledby="title">
-<div class="copy">
-<div class="eyebrow"><span class="ps" aria-hidden="true">Ps</span> Photoshop <i>/</i> UXP Plugin</div>
-<h1 id="title"><svg viewBox="0 0 538 98" role="img" aria-label="PRINT LAB"><text x="-6" y="88" textLength="545" lengthAdjust="spacingAndGlyphs">PRINT LAB</text></svg></h1>
-<h2 data-en="Find your print style." data-ja="写真に、好きな印刷の質感を。" data-ko="사진에 인쇄의 질감을 더해 보세요.">把照片印成你喜歡的樣子。</h2>
-<p data-en="Try 106 styles and 15 paper textures in Photoshop. Fine-tune the dots and inks, then print to a new layer." data-ja="Photoshop で、106 種類のスタイルと 15 種類の用紙を自由に組み合わせてみましょう。網点やインクの色を調整したら、新しいレイヤーに仕上がりを出力できます。" data-ko="Photoshop에서 106가지 스타일과 15가지 종이 질감을 조합해 보세요. 망점과 잉크 색을 세밀하게 조정한 뒤 새 레이어에 적용할 수 있어요.">在 Photoshop 裡搭配 106 款印刷風格和 15 種紙材，邊看預覽邊微調網點和墨色。成品會放在新圖層，原圖不變。</p>
-<div class="actions">
-<a class="primary" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><span data-en="Free download .ccx" data-ja="無料ダウンロード .ccx" data-ko="무료 다운로드 .ccx">免費下載 .ccx</span><svg class="ico" aria-hidden="true"><use href="#download"/></svg></a>
-<div class="secondary">
-  <a href="#gallery" data-en="View 12 prints ↓" data-ja="作例 12 点を見る ↓" data-ko="추천 작품 12점 ↓">看 12 款精選 ↓</a>
-  <a id="support" href="https://portaly.cc/ogoo2997/support" data-paypal="https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL" target="_blank" rel="noopener noreferrer" data-en="Support via PayPal ↗" data-ja="PayPal で応援 ↗" data-ko="PayPal로 후원 ↗">Portaly 贊助 ↗</a>
-</div>
-</div>
-<div class="version"><span>v0.6.188 Alpha 1</span><span data-en="Untested in Photoshop · 12.8 MB" data-ja="Photoshop で未検証 · 12.8 MB" data-ko="Photoshop에서 검증 전 · 12.8 MB">尚未在 Photoshop 實測 · 12.8 MB</span><a href="#guide" data-en="Install guide" data-ja="導入ガイド" data-ko="설치 안내">安裝指南</a></div>
-</div>
-<div id="dock">
-<div id="studio">
-<div class="film"><div class="crops" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div id="compare" class="compare">
-<img class="base" id="base" src="proofs/original.png" width="960" height="720" draggable="false" alt="帆船原圖" data-alt="Original sailboat" data-ja="ヨットの元画像" data-ko="돛단배 원본">
-<img id="proof" src="proofs/01.png" width="960" height="720" fetchpriority="high" draggable="false" alt="帆船試印">
-<span id="working" class="working" role="status" hidden data-en="Printing…" data-ja="作成中…" data-ko="적용 중…">試印中…</span>
-<div class="divider"><span><svg class="ico"><use href="#drag"/></svg></span></div>
-<input id="range" type="range" min="0" max="100" value="39" aria-label="拖曳比較原圖與試印" data-label="Drag to compare the original and the print" data-ja="境界線をドラッグして元画像と作例を比較" data-ko="경계선을 드래그해 원본과 인쇄 효과 비교">
-<button id="original" class="glass" aria-pressed="false"><svg class="ico"><use href="#eye"/></svg><span data-en="Original" data-ja="元画像を見る" data-ko="원본 보기">看原圖</span></button>
-<button id="open" class="glass square" aria-label="放大檢視" data-label="Expand print" data-ja="作例を拡大" data-ko="작품 확대"><svg class="ico"><use href="#expand"/></svg></button>
-<div id="failure" hidden><span data-en="This image could not be loaded." data-ja="画像を読み込めませんでした。" data-ko="이미지를 불러오지 못했어요.">這張試印未能載入。</span> <button id="retry" data-en="Retry" data-ja="再読み込み" data-ko="다시 시도">重新載入</button></div>
-</div></div>
-<div class="controls">
-<div class="name" aria-live="polite" aria-atomic="true"><span id="num">01</span><strong id="current"></strong></div>
-<div class="tools">
-<button class="square" id="prev" data-label="Previous print" data-ja="前の作例" data-ko="이전 작품" aria-label="上一張"><svg class="ico reverse"><use href="#arr"/></svg></button>
-<button class="square" id="next" data-label="Next print" data-ja="次の作例" data-ko="다음 작품" aria-label="下一張"><svg class="ico"><use href="#arr"/></svg></button>
-<button id="random"><svg class="ico"><use href="#shuffle"/></svg><span data-en="Shuffle" data-ja="シャッフル" data-ko="무작위 보기">隨機風格</span></button>
-</div></div>
-<div id="recent" hidden><span data-en="Recent" data-ja="最近の作例" data-ko="최근 본 작품">最近抽到</span><div></div></div>
-</div>
-<div id="try">
-<div class="trybar">
-<button type="button" id="pick"><svg class="ico" aria-hidden="true"><use href="#upload"/></svg><span id="pickFirst" data-en="Try your own image" data-ja="自分の画像で試す" data-ko="내 이미지로 보기">試自己的圖片</span><span id="pickOther" hidden data-en="Choose another image" data-ja="別の画像を選ぶ" data-ko="다른 이미지 선택">換一張圖片</span></button>
-<button type="button" id="sail" hidden data-en="Back to the sailboat" data-ja="ヨットの画像に戻る" data-ko="돛단배 이미지로 돌아가기">回到帆船圖</button>
-<input id="file" type="file" accept="image/*" hidden>
-</div>
-<p class="trynote"><span data-en="Your image stays in this browser and is never uploaded." data-ja="画像はこのブラウザー内だけで処理され、アップロードされません。" data-ko="이미지는 이 브라우저 안에서만 처리되며 업로드되지 않아요.">圖片只在這個瀏覽器裡處理，不會上傳。</span><span id="scaled" hidden data-en="It is resized for this page. The plugin prints at full size." data-ja="このページでは縮小して表示します。プラグインでは元のサイズで出力できます。" data-ko="이 페이지에서는 크기를 줄여 보여 줘요. 플러그인에서는 원래 크기로 적용할 수 있어요.">這裡會先縮小圖片，外掛則用原始大小輸出。</span></p>
-<p id="tryerror" role="alert" hidden data-en="This image can’t be opened. Try a JPG, PNG or WebP file." data-ja="この画像を開けませんでした。JPG、PNG、WebP のファイルをお試しください。" data-ko="이 이미지를 열 수 없어요. JPG, PNG 또는 WebP 파일을 사용해 보세요.">這張圖片打不開，請改用 JPG、PNG 或 WebP。</p>
-<div id="tune" role="group" aria-label="微調" data-label="Adjust" data-ja="調整" data-ko="조정">
-<label><span data-en="Pattern size" data-ja="模様の大きさ" data-ko="무늬 크기">紋路大小</span><input id="tuneSize" type="range" min="50" max="200" value="100"><output for="tuneSize">100</output></label>
-<label><span data-en="Contrast" data-ja="コントラスト" data-ko="대비">對比</span><input id="tuneContrast" type="range" min="-40" max="40" value="0"><output for="tuneContrast">0</output></label>
-<label><span data-en="Density" data-ja="濃度" data-ko="농도">濃度</span><input id="tuneDensity" type="range" min="50" max="130" value="100"><output for="tuneDensity">100</output></label>
-<button type="button" id="untune" hidden data-en="Reset" data-ja="元に戻す" data-ko="초기화">還原</button>
-</div>
-<div class="more"><p data-en="Want finer control? The plugin also adjusts inks, screen angles, paper, old-paper wear and effects." data-ja="さらに細かく調整するならプラグインで。配色、網の角度、用紙、古紙の質感、効果も変えられます。" data-ko="더 세밀하게 조정하려면 플러그인을 사용해 보세요. 색상, 망점 각도, 용지, 낡은 종이 질감, 효과도 바꿀 수 있어요.">想調得更細？外掛裡還能改配色、網版角度、紙材、舊紙和特效，下載後就能使用。</p>
-<a class="get-ccx" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span data-en="Download the free plugin" data-ja="プラグインを無料ダウンロード" data-ko="플러그인 무료 다운로드">免費下載外掛</span></a></div>
-</div></div>
-</section>
-<section class="wrap block" id="gallery">
-<div class="sectionhead"><div><div class="meta">01 / PRINT GALLERY</div>
-<h2 data-en="12 featured prints" data-ja="おすすめの作例 12 点" data-ko="추천 작품 12점">12 款精選</h2></div><p data-en="Shuffle through 36 prints or choose a thumbnail. Drag the divider to reveal the original." data-ja="サムネイルを選ぶか、シャッフルで全 36 点の作例をお楽しみください。境界線をドラッグすると元画像と比較できます。" data-ko="썸네일을 선택하거나 ‘무작위 보기’로 36가지 인쇄 효과를 둘러보세요. 경계선을 드래그하면 원본과 비교할 수 있어요.">點選縮圖，或按「隨機風格」從 36 款裡抽一款。拖曳分隔線就能比較原圖。</p></div>
-<div id="tiles"></div>
-<p class="detail" data-en="One sailboat, 36 prints. Each was rendered in PRINT LAB at 960 × 720 pixels. Find 24 more styles with Shuffle, with no repeats in each round. Use the left and right arrow keys to move between prints." data-ja="同じヨットの画像を使い、PRINT LAB で 36 点の作例を 960 × 720 ピクセルで作成しました。シャッフルには、ここにない 24 点も登場します。一巡するまで同じ作例は出ません。左右の矢印キーで前後の作例に移動できます。" data-ko="같은 돛단배 그림 한 장으로 PRINT LAB에서 960 × 720픽셀 크기의 작품 36점을 만들었어요. ‘무작위 보기’에서는 여기에 없는 24점까지 한 바퀴 도는 동안 중복 없이 볼 수 있어요. 좌우 방향키로 이전이나 다음 작품으로 이동하세요.">36 張試印都是 PRINT LAB 用同一張帆船圖做的，尺寸 960 × 720 像素。沒列在這裡的 24 款，按「隨機風格」就會抽到，每輪不重複。鍵盤的左右方向鍵可以切換上一張和下一張。</p>
-</section>
-<section class="wrap block" id="guide">
-<div class="sectionhead"><div><div class="meta">02 / QUICK START</div><h2 data-en="Your first print" data-ja="はじめての試し刷り" data-ko="첫 시험 인쇄">第一次試印</h2></div>
-<p data-en="Photoshop desktop · 8-bit RGB · Up to 24 megapixels" data-ja="デスクトップ版 Photoshop · RGB 8 ビット · 最大 2,400 万画素" data-ko="데스크톱용 Photoshop · RGB 8비트 · 최대 2,400만 화소">桌面版 Photoshop · RGB／8 位元 · 最高 2,400 萬像素</p></div>
-<ol>
-<li><h3 data-en="Install the plugin" data-ja="プラグインをインストール" data-ko="플러그인 설치">安裝外掛</h3><p data-en="Download Alpha 1 and double-click the .ccx file. PRINT LAB is distributed on GitHub, so Creative Cloud warns that it isn’t from the Marketplace. If you downloaded the file from this page, click Install, then restart Photoshop." data-ja="Alpha 1 の .ccx ファイルをダウンロードしてダブルクリックします。PRINT LAB は GitHub で配布しているため、Creative Cloud に Marketplace 以外のプラグインだという警告が表示されます。このページからダウンロードしたファイルなら「インストール」をクリックし、完了後に Photoshop を再起動します。" data-ko="Alpha 1 설치 파일(.ccx)을 다운로드하고 두 번 클릭하세요. PRINT LAB은 GitHub에서 배포하므로 Creative Cloud에 Marketplace의 플러그인이 아니라는 경고가 표시돼요. 이 페이지에서 받은 파일이라면 ‘설치’를 클릭하고, 설치가 끝나면 Photoshop을 다시 시작하세요.">下載 Alpha 1 測試版，按兩下 .ccx 安裝檔。PRINT LAB 從 GitHub 發行，所以 Creative Cloud 會提醒它不是來自 Marketplace。確認檔案是從本頁下載的，再按「安裝」，完成後重新開啟 Photoshop。</p>
-<a class="get-ccx" href="https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx" download="studio.printlab.alpha_PS.ccx"><svg class="ico" aria-hidden="true"><use href="#download"/></svg><span data-en="Download .ccx · 12.8 MB" data-ja=".ccx をダウンロード · 12.8 MB" data-ko=".ccx 다운로드 · 12.8 MB">下載安裝檔 .ccx · 12.8 MB</span></a></li>
-<li><h3 data-en="Read a layer" data-ja="レイヤーを読み込む" data-ko="레이어 불러오기">讀取圖層</h3><p data-en="Go to Plugins → PRINT LAB. Select a pixel, text or shape layer, a Smart Object, a group or several layers, and click Read Layer. Documents with artboards aren’t supported yet." data-ja="Photoshop の「プラグイン」→「PRINT LAB」を開きます。ピクセル、テキスト、シェイプの各レイヤー、スマートオブジェクト、グループ、または複数のレイヤーを選び、「レイヤー読込」をクリックします。アートボードを含むドキュメントには未対応です。" data-ko="Photoshop에서 ‘플러그인 → PRINT LAB’을 여세요. 픽셀, 문자, 모양 레이어나 고급 개체, 그룹, 여러 레이어를 선택하고 ‘레이어 읽기’를 누르세요. 아트보드가 있는 문서는 아직 지원하지 않아요.">在 Photoshop 開啟「增效模組 → PRINT LAB」。選取像素、文字或形狀圖層、智慧型物件、群組，或同時選幾個圖層，再按「讀取圖層」。含有工作區域的文件暫不支援。</p></li>
-<li><h3 data-en="Choose a style and apply" data-ja="スタイルを選んで適用" data-ko="스타일 선택 및 적용">選風格並套用</h3><p data-en="Try Comic Pop. When the preview is sharp, click Quick Apply. Hide the new layer to see your original again." data-ja="まずは「コミック網点」を選んでみましょう。プレビューが鮮明になったら「クイック適用」をクリック。新しいレイヤーを非表示にすると、元画像に戻ります。" data-ko="‘만화 망점’을 선택해 보세요. 미리 보기가 선명해지면 ‘빠른 적용’을 누르세요. 새 레이어를 숨기면 원본을 다시 볼 수 있어요.">先試「漫畫網點」。等預覽變清楚，按「快速套用」，成品會放在新圖層。關掉新圖層的眼睛圖示，就能看到原圖。</p></li>
-</ol>
-<div class="links"><a id="manual" href="https://github.com/ogoo2997/PRINT-LAB-Releases/blob/main/INSTALL.md" data-en="Full installation guide ↗" data-ja="詳しいインストール手順 ↗" data-ko="자세한 설치 안내 ↗">完整安裝說明 ↗</a><a href="https://github.com/ogoo2997/PRINT-LAB-Releases/issues" data-en="Report an issue ↗" data-ja="不具合を報告 ↗" data-ko="문제 신고 ↗">問題回報 ↗</a></div>
-</section>
-<section class="wrap block faq" id="faq">
-<div><div class="meta">03 / FAQ</div><h2 data-en="Questions" data-ja="よくある質問" data-ko="자주 묻는 질문">常見問題</h2></div>
-<div>
-<details><summary data-en="Which languages can I use?" data-ja="パネルの表示言語は変更できますか？" data-ko="패널 언어를 변경할 수 있나요?">外掛面板可以切換哪些語言？</summary><p data-en="The panel starts in the language of Photoshop. Use the button next to Read Layer to choose Traditional Chinese, English, Japanese or Korean. PRINT LAB remembers your choice." data-ja="初回は Photoshop の言語設定に合わせて表示されます。「レイヤー読込」の左にある言語ボタンで、繁体字中国語、英語、日本語、韓国語から選べます。次回からは選んだ言語で開きます。" data-ko="처음에는 Photoshop의 언어 설정을 따라요. ‘레이어 읽기’ 왼쪽의 언어 버튼으로 중국어 번체, 영어, 일본어, 한국어 중에서 선택하세요. 다음에 열 때도 선택한 언어가 유지돼요.">首次開啟時，面板會依照 Photoshop 的語言顯示。按「讀取圖層」左側的語言按鈕，就能選擇繁體中文、English、日本語或 한국어。下次開啟會沿用你的選擇。</p></details>
-<details><summary data-en="Which version of Photoshop do I need?" data-ja="どのバージョンの Photoshop が必要ですか？" data-ko="어떤 버전의 Photoshop이 필요한가요?">哪個 Photoshop 版本可以使用？</summary><p data-en="Alpha 1 requires Photoshop desktop 25.0 or later. This build has not yet been tested in Photoshop on Windows or Mac. Try it on a copy of your document first." data-ja="Alpha 1 にはデスクトップ版 Photoshop 25.0 以降が必要です。このバージョンは Windows、Mac ともに Photoshop での動作をまだ確認していません。まずはドキュメントのコピーでお試しください。" data-ko="Alpha 1은 데스크톱용 Photoshop 25.0 이상에서 사용할 수 있어요. 이 버전은 Windows와 Mac 모두 Photoshop에서 아직 테스트하지 않았어요. 문서 사본으로 먼저 사용해 보세요.">Alpha 1 需要桌面版 Photoshop 25.0 以上。這一版尚未在 Windows 或 Mac 的 Photoshop 裡實測，請先用文件副本試印。</p></details>
-<details><summary data-en="Can I use a text layer or Smart Object?" data-ja="テキストレイヤーやスマートオブジェクトも使えますか？" data-ko="텍스트 레이어나 고급 개체도 사용할 수 있나요?">文字圖層和智慧型物件可以直接用嗎？</summary><p data-en="Yes. Read Layer keeps the source editable. If you change the source, read the layer again to refresh the preview." data-ja="はい。「レイヤー読込」を使えば、元のレイヤーは引き続き編集できます。編集した後はもう一度「レイヤー読込」をクリックして、プレビューを更新してください。" data-ko="네. ‘레이어 읽기’를 눌러도 원본 레이어는 계속 편집할 수 있어요. 원본을 수정했다면 ‘레이어 읽기’를 다시 눌러 미리 보기를 갱신하세요.">可以。直接選取文字圖層或智慧型物件，按「讀取圖層」即可。原圖層仍可編輯，修改後再按一次「讀取圖層」就能更新預覽。</p></details>
-<details><summary data-en="Are my images uploaded? How do I back up my styles?" data-ja="画像はアップロードされますか？ 設定をバックアップするには？" data-ko="이미지가 업로드되나요? 설정은 어떻게 백업하나요?">圖片會上傳嗎？收藏怎麼備份？</summary><p data-en="No. Both the plugin and this page process images on your computer. Before you update, uninstall or change computers, load each saved look or slot and click Export to save it as a JSON file. Style files contain settings only." data-ja="いいえ。プラグインでもこのページでも、画像はお使いのパソコンの中で処理されます。更新、アンインストール、パソコンの変更の前に、「保存済み」やスロットの設定を一つずつ読み込み、「書き出し」で JSON ファイルに保存してください。ファイルに画像は含まれません。" data-ko="아니요. 플러그인과 이 페이지 모두 이미지를 내 컴퓨터에서 처리해요. 업데이트하거나 제거하거나 컴퓨터를 바꾸기 전에 보관함이나 슬롯에 저장한 설정을 하나씩 불러와 ‘내보내기’로 JSON 파일에 저장하세요. 파일에는 설정만 담기며 이미지는 포함되지 않아요.">不會。外掛和這個網頁都只在你的電腦上處理圖片。更新、移除外掛或換電腦前，請逐一載入收藏或設定槽，按「匯出目前風格」存成 JSON。風格檔只有設定，不含圖片。</p></details>
-<details><summary data-en="Is PRINT LAB free?" data-ja="PRINT LAB は無料ですか？" data-ko="PRINT LAB은 무료인가요?">需要付費嗎？</summary><p data-en="Yes. PRINT LAB is open source under the MIT License. You’ll need your own copy of Photoshop. Donations are voluntary and don’t unlock extra features. If something goes wrong, tell us how to reproduce it under Report an issue." data-ja="はい。PRINT LAB は MIT ライセンスのオープンソースです。Photoshop は別途ご用意ください。ご支援は任意で、機能が増えることはありません。不具合を見つけたら、「不具合を報告」から再現手順をお知らせください。" data-ko="네. PRINT LAB은 MIT 라이선스로 공개된 오픈 소스예요. Photoshop은 별도로 준비해 주세요. 후원은 자발적이며 추가 기능이 열리지는 않아요. 문제가 생기면 ‘문제 신고’에서 재현 방법을 알려 주세요.">不用。PRINT LAB 是開源的（MIT 授權），可以免費使用，Photoshop 要自行準備。贊助是自願的，不會多出額外功能。遇到問題時，歡迎到「問題回報」寫下重現的步驟。</p></details>
-</div></section>
-</main>
-<footer><div class="wrap">
-  <a class="brand" href="#top"><img alt="" width="30" height="30" src="mark-dark.png">PRINT LAB</a>
-  <div class="footer-info">
-    <small>© ogoo2997　/　Photoshop UXP</small>
-    <address><span data-en="Email" data-ja="お問い合わせ" data-ko="문의 이메일">聯絡信箱</span> <a href="mailto:ogoo2997@gmail.com">ogoo2997@gmail.com</a></address>
-    <a id="license" href="https://github.com/ogoo2997/PRINT-LAB-Releases/blob/main/LICENSE" data-en="MIT License" data-ja="MIT ライセンス" data-ko="MIT 라이선스">MIT 授權</a>
+<body>
+<header>
+  <a class="brand" href="./" aria-label="PRINT LAB"><svg viewBox="0 0 42 36" aria-hidden="true"><g fill="currentColor">
+    <path d="M0 32 10 4h9L9 32zM12 32 22 4h9L21 32z"/><circle cx="35" cy="9" r="4.8"/><circle cx="31.7" cy="19.5" r="3.9"/><circle cx="28.4" cy="29" r="3"/>
+  </g></svg>PRINT LAB</a>
+  <button id="open" class="solid" data-icon="open" data-t="開啟圖片"></button>
+  <div class="group history">
+    <button id="undo" data-icon="undo" data-tip="復原" disabled></button>
+    <button id="redo" data-icon="redo" data-tip="重做" disabled></button>
   </div>
-  <a href="#top" data-en="Back to top ↑" data-ja="ページ上部へ ↑" data-ko="맨 위로 ↑">回到頁首 ↑</a>
-</div></footer>
-<dialog id="viewer" aria-label="試印大圖" data-label="Print viewer" data-ja="作例の拡大表示" data-ko="작품 크게 보기">
-<div class="closebar"><button id="zoom" aria-pressed="false">1:1</button><button class="square" id="close" aria-label="關閉" data-label="Close" data-ja="閉じる" data-ko="닫기"><svg class="ico"><use href="#close-icon"/></svg></button></div>
-<div id="mount"></div>
-</dialog>
-<noscript>請啟用 JavaScript 以比較試印。Enable JavaScript to compare prints. 作例の比較には JavaScript を有効にしてください。 인쇄 효과를 비교하려면 JavaScript를 켜세요.</noscript>
-</body>
-</html>
+  <div class="stretch"></div>
+  <button id="plugin" class="quiet" data-icon="plugin" data-t="Photoshop 外掛"></button>
+  <label class="language"><i data-icon="globe"></i><span id="language"></span><i data-icon="down"></i>
+    <select id="lang" aria-label="Language"><option value="zh">繁體中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select>
+  </label>
+  <button id="more" data-icon="more" data-tip="更多"></button>
+  <button class="lime" id="export" data-icon="download" data-t="匯出" disabled></button>
+</header>
+<main>
+ <aside id="library">
+  <div class="libhead">
+   <div class="row"><h2 data-t="風格庫"></h2><span class="count" id="count"></span><div class="stretch"></div>
+    <button id="favorites" data-icon="heart" data-tip="我的收藏" aria-pressed="false"></button>
+    <button id="restore" data-icon="import" data-tip="匯入風格"></button>
+   </div>
+   <label class="search"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" data-tip="搜尋風格"></label>
+   <div class="row filters"><label class="category"><i data-icon="filter"></i><select id="category" data-tip="風格分類"></select></label>
+   <button id="fitPicture" data-icon="target" data-tip="配合圖片" aria-pressed="true"></button></div>
+  </div>
+  <div id="grid"></div>
+ </aside>
+ <section id="workspace">
+  <div class="bench">
+    <div class="row meta"><i data-icon="image"></i><span id="filename"></span><span id="dimensions"></span></div>
+    <div class="stretch"></div>
+    <button id="original" data-icon="eye" data-t="原圖" aria-pressed="false"></button>
+    <button id="compare" data-icon="split" data-t="比較" aria-pressed="false"></button>
+    <button id="large" data-icon="expand" data-tip="專注模式" aria-pressed="false"></button>
+  </div>
+  <div id="stage">
+    <div id="sheet" hidden>
+      <canvas id="result"></canvas><canvas id="before" hidden></canvas>
+      <div id="divider" hidden><span>‹ ›</span></div>
+    </div>
+    <div id="drop" data-t="放開以開啟圖片" hidden></div>
+    <div id="busy" role="status"><span class="spinner"></span><span id="message">PRINT LAB</span></div>
+    <div id="alert" role="alert" hidden></div>
+  </div>
+  <div class="foot">
+   <div class="row"><strong id="name"></strong><button id="save" data-icon="heart" data-tip="收藏目前設定"></button></div>
+   <div class="stretch"></div>
+   <button id="quality" data-tip="原尺寸試印" aria-pressed="false" hidden>1:1</button>
+   <button id="minus" data-icon="minus" data-tip="縮小"></button><button id="zoom" data-tip="全景"></button><button id="plus" data-icon="plus" data-tip="放大"></button>
+   <button id="fit" data-tip="全景" data-icon="fit"></button>
+  </div>
+  <div class="shuffle">
+    <button id="random" class="lime" data-icon="dice" data-t="隨機風格"></button>
+    <button id="variation" class="solid" data-icon="spark" data-t="變化"></button>
+    <button id="locks" class="solid" data-icon="unlock" data-tip="換風格時保留"></button>
+  </div>
+ </section>
+ <aside id="controls">
+  <nav id="tabs">
+    <button data-tab="library" data-icon="grid" data-t="風格"></button>
+    <button data-tab="adjust" data-icon="sliders" data-t="調整"></button>
+    <button data-tab="paper" data-icon="paper" data-t="紙張"></button>
+    <button data-tab="effects" data-icon="effects" data-t="特效"></button>
+  </nav>
+  <div id="settings"></div>
+ </aside>
+</main>
+<input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp" hidden>
+<input type="file" id="styleFile" accept=".json,application/json" hidden>
+<dialog id="dialog"><div class="row"><h2 id="dialogTitle"></h2><div class="stretch"></div><button id="close" data-icon="close" data-tip="關閉"></button></div><div id="body"></div></dialog>
+<noscript>PRINT LAB needs JavaScript. <a href="gallery.html">Photoshop</a></noscript>
+</body></html>
