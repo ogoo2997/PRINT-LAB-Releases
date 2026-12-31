@@ -39,7 +39,8 @@ header{height:68px;flex:none;padding:0 22px;gap:12px;background:#191a1c;border-b
 .brand img{display:block;height:auto;flex-shrink:0}
 .history{gap:2px;margin-left:6px}
 .history .icon{width:19px;height:19px}
-.quiet,.language,#more,.history{color:#c8c9cc}
+.language,#more,.history{color:#c8c9cc}
+.pluginLink,.pluginLink:enabled:hover{color:var(--accent)}
 .language{position:relative;gap:6px;font-size:12px}
 .language select{position:absolute;inset:0;width:100%;opacity:0}
 .language:focus-within{outline:2px solid var(--accent)}

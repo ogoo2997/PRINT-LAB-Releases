@@ -232,7 +232,7 @@ function more(){
   parent.append(el('p','hint',t('圖片在瀏覽器內處理，不會上傳。支援拖放或貼上圖片。')));
   parent.append(btn('開啟範例圖',()=>{close();demo().catch(()=>notify(t('讀取失敗')))},'image','menuLink'));
   parent.append(btn('匯入風格',()=>{close();$('styleFile').click()},'import','menuLink'));
-  parent.append(btn('Photoshop 外掛',plugin,'plugin','menuLink'));
+  parent.append(btn('Photoshop 外掛',plugin,'plugin','menuLink pluginLink'));
   link(parent,'試印圖鑑','./?lang='+lang+'#gallery');
   link(parent,'GitHub',repo);
   link(parent,'贊助 PRINT LAB',lang==='zh'?'https://portaly.cc/ogoo2997/support':'https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL');

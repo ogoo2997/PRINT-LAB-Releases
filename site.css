@@ -197,7 +197,7 @@ nav a[href="#faq"]{display:none}
 :lang(en) #random{margin-left:auto}
 }
 @media(max-width:375px){
-nav{gap:10px}nav a[href="#gallery"]{display:none}.controls{align-items:flex-start;flex-direction:column}.tools{width:100%}#random{margin-left:auto}
+nav{gap:10px}.controls{align-items:flex-start;flex-direction:column}.tools{width:100%}#random{margin-left:auto}
 .actions{gap:14px;font-size:14px}.actions .primary{padding-inline:12px;gap:8px}
 .actions:lang(en){font-size:13px;column-gap:12px}.actions:lang(en) .primary{padding-inline:10px}
 }
@@ -232,7 +232,7 @@ nav{gap:16px}nav a[href="#guide"]{display:none}
 
 a.studio-link,nav a.studio-link{color:var(--acid)}
 .topbar .brand,nav a.studio-link{white-space:nowrap}
-@media(max-width:760px){nav a[href="#gallery"],nav a[href="#faq"]{display:none}}
+@media(max-width:760px){nav a[href="#faq"]{display:none}}
 @media(max-width:380px){
   nav{gap:12px}
   #lang{width:47px;padding:0;color:transparent}
