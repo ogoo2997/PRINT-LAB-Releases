@@ -36,7 +36,7 @@ p{line-height:1.65;color:var(--muted);font-size:13px}
 .stretch{flex:1}
 header{height:68px;flex:none;padding:0 22px;gap:12px;background:#191a1c;border-bottom:1px solid var(--line)}
 .brand{font:900 22px/1 Arial,sans-serif;letter-spacing:-1.15px;gap:9px;padding-right:24px;border-right:1px solid #3b3c3d;margin-right:8px}
-.brand svg{width:34px;height:32px;color:var(--accent)}
+.brand img{display:block;height:auto;flex-shrink:0}
 .history{gap:2px;margin-left:6px}
 .history .icon{width:19px;height:19px}
 .quiet,.language,#more,.history{color:#c8c9cc}
@@ -198,7 +198,7 @@ a.menuLink{flex-direction:row}
 @media(max-width:900px){
  header{height:55px;gap:6px;padding:0 12px}
  .brand{border:0;margin:0 6px 0 0;padding:0;font-size:19px;gap:5px}
- .brand svg{width:27px}
+ .brand img{width:27px}
  #export{min-width:0}
  .history{margin-left:0}
  main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,54%) 43px minmax(0,1fr)}
@@ -226,7 +226,7 @@ a.menuLink{flex-direction:row}
 @media(max-width:630px){
  header{padding-inline:9px;gap:4px}
  .brand{font-size:16px;letter-spacing:-.7px;margin:0}
- .brand svg{width:24px}
+ .brand img{width:24px}
  header button,#open,#export,.language{padding:0;gap:0;font-size:0;min-width:33px;height:33px}
  #open{background:transparent;border:0}
  #more{margin:0}
