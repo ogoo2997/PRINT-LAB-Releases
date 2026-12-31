@@ -53,13 +53,13 @@ const locales={
   zh:{tag:'zh-Hant',guide:'',title:document.title,description:description.content,
       own:'你的圖片',ownProof:'你的圖片試印',reveal:'看試印',proof:'帆船試印',percent:n=>'原圖顯示 '+n+'%'},
   en:{tag:'en',guide:'#english',title:'PRINT LAB — Print styles for Photoshop',
-      description:'Combine 101 print styles and 15 paper textures in Photoshop. Compare 36 prints made from one sailboat image.',
+      description:'Combine 106 print styles and 15 paper textures in Photoshop. Compare 36 prints made from one sailboat image.',
       own:'Your image',ownProof:'Your image printed',reveal:'Show print',proof:'Sailboat print',percent:n=>n+'% original'},
   ja:{tag:'ja',guide:'#日本語',title:'PRINT LAB — Photoshop 用の印刷風エフェクト',
-      description:'Photoshop で 101 種類の印刷スタイルと 15 種類の用紙を組み合わせてみましょう。同じヨットの画像で 36 点の作例を比較できます。',
+      description:'Photoshop で 106 種類の印刷スタイルと 15 種類の用紙を組み合わせてみましょう。同じヨットの画像で 36 点の作例を比較できます。',
       own:'あなたの画像',ownProof:'あなたの画像の作例',reveal:'作例を見る',proof:'ヨットの作例',percent:n=>'元画像 '+n+'%'},
   ko:{tag:'ko',guide:'#한국어',title:'PRINT LAB — Photoshop용 인쇄 효과 플러그인',
-      description:'Photoshop에서 101가지 인쇄 스타일과 15가지 종이 질감을 조합하세요. 돛단배 그림 한 장으로 만든 36가지 인쇄 효과를 비교해 보세요.',
+      description:'Photoshop에서 106가지 인쇄 스타일과 15가지 종이 질감을 조합하세요. 돛단배 그림 한 장으로 만든 36가지 인쇄 효과를 비교해 보세요.',
       own:'내 이미지',ownProof:'내 이미지 인쇄 예시',reveal:'인쇄 효과 보기',proof:'돛단배 인쇄 예시',percent:n=>'원본 '+n+'%'}
 };
 function initialLanguage(){
