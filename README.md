@@ -6,9 +6,9 @@
 
 ![帆船原圖和 PRINT LAB 做的試印](proofs/readme.png)
 
-**[開啟線上編輯器](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=zh)** · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
+**[開啟線上編輯器](https://ogoo2997.github.io/PRINT-LAB-Releases/editor.html?lang=zh)** · [贊助 PRINT LAB](https://portaly.cc/ogoo2997/support)
 
-拖入或貼上圖片，選風格、調墨色和紙材，再按「匯出」。支援原尺寸 PNG、JPEG、WebP、透明墨版和分版 ZIP。風格 JSON 可在網頁與外掛之間交換。圖片留在瀏覽器，收藏只存在目前的瀏覽器。
+拖入或貼上圖片，選風格、調墨色和紙材，再按「匯出」。支援原尺寸 PNG、JPEG、WebP、透明墨版和分版 ZIP。選「SVG 向量圖」可按墨色分層編輯路徑，含紙張時保留紙色，略過紙紋。風格 JSON 可在網頁與外掛之間交換。圖片留在瀏覽器，收藏只存在目前的瀏覽器。
 
 **Photoshop** · [下載 v0.6.188 Alpha 1 測試版（.ccx，12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
@@ -39,9 +39,9 @@ Adobe 和 Photoshop 是 Adobe 的商標。PRINT LAB 是獨立外掛，不是由 
 
 Make halftones, block prints, aged paper and screen effects in your browser or in Photoshop. **Open source (MIT), free to use.**
 
-**[Open Web Studio](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=en)** · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[Open Web Studio](https://ogoo2997.github.io/PRINT-LAB-Releases/editor.html?lang=en)** · [Support PRINT LAB](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-Drop or paste a picture, choose a style and export at original size. Save PNG, JPEG, WebP, transparent ink or a ZIP of separate plates. Style JSON files work in both the web editor and plugin. Images and favorites stay in your browser.
+Drop or paste a picture, choose a style and export at original size. Save PNG, JPEG, WebP, transparent ink or a ZIP of separate plates. SVG exports group editable paths by ink and optionally include a solid paper color without texture. Style JSON files work in both the web editor and plugin. Images and favorites stay in your browser.
 
 **Photoshop** · [Download v0.6.188 Alpha 1 (.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
@@ -68,9 +68,9 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 ブラウザーや Photoshop で写真に網点、版画、古紙などの質感を加えられます。**オープンソース（MIT）、無料で使えます。**
 
-**[ウェブ版を開く](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ja)** · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[ウェブ版を開く](https://ogoo2997.github.io/PRINT-LAB-Releases/editor.html?lang=ja)** · [PRINT LAB を応援する](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-画像をドロップするか貼り付けて、スタイルを選び、原寸で書き出せます。PNG、JPEG、WebP、透明背景、色版ごとの ZIP に対応。スタイル JSON はプラグインと共用できます。画像とお気に入りはブラウザー内で処理します。
+画像をドロップするか貼り付けて、スタイルを選び、原寸で書き出せます。PNG、JPEG、WebP、透明背景、色版ごとの ZIP に対応。SVG はインクごとにパスを編集でき、紙の色だけを背景に追加できます。紙の質感は含みません。スタイル JSON はプラグインと共用できます。画像とお気に入りはブラウザー内で処理します。
 
 **Photoshop** · [v0.6.188 Alpha 1 をダウンロード（.ccx、12.8 MB）](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 
@@ -86,9 +86,9 @@ Adobe and Photoshop are trademarks of Adobe. PRINT LAB is an independent plugin 
 
 브라우저와 Photoshop에서 사진에 망점, 판화, 낡은 종이 질감을 더하세요. **오픈 소스(MIT), 무료 사용.**
 
-**[웹 편집기 열기](https://ogoo2997.github.io/PRINT-LAB-Releases/?lang=ko)** · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
+**[웹 편집기 열기](https://ogoo2997.github.io/PRINT-LAB-Releases/editor.html?lang=ko)** · [PRINT LAB 후원하기](https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL)
 
-사진을 끌어 놓거나 붙여 넣고 스타일을 선택한 다음 원본 크기로 내보내세요. PNG, JPEG, WebP, 투명 배경, 분판 ZIP을 지원합니다. 스타일 JSON은 플러그인과 공유할 수 있습니다. 이미지와 즐겨찾기는 브라우저에만 남습니다.
+사진을 끌어 놓거나 붙여 넣고 스타일을 선택한 다음 원본 크기로 내보내세요. PNG, JPEG, WebP, 투명 배경, 분판 ZIP을 지원합니다. SVG에서는 잉크별로 패스를 편집하고 질감 없이 종이 색상만 배경으로 추가할 수 있습니다. 스타일 JSON은 플러그인과 공유할 수 있습니다. 이미지와 즐겨찾기는 브라우저에만 남습니다.
 
 **Photoshop** · [v0.6.188 Alpha 1 다운로드(.ccx, 12.8 MB)](https://github.com/ogoo2997/PRINT-LAB-Releases/releases/download/v0.6.188-alpha1/studio.printlab.alpha_PS.ccx)
 

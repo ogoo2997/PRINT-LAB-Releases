@@ -60,3 +60,13 @@ Photoshop 桌面版 25.0 以上。此測試版尚未實機驗收，請先備份�
 ZIP 內含各色透明 PNG 和風格檔，所有墨版均為原圖尺寸。|A full-size transparent PNG per ink, plus a style file in one ZIP.|各色の原寸透明 PNG とスタイルファイルを ZIP で保存します。|잉크별 원본 크기 투명 PNG와 스타일 파일이 ZIP에 저장됩니다.
 儲存設定，不包含圖片。可在網頁或外掛匯入。|Save settings without the image. Import in this editor or the plugin.|画像を含めず設定のみ保存。ウェブ版とプラグインで読み込めます。|이미지 없이 설정만 저장합니다. 웹이나 플러그인에서 가져올 수 있습니다.
 全部風格|All styles|全スタイル|모든 스타일
+SVG 向量圖|SVG vector|SVG ベクター|SVG 벡터
+向量色階|Vector tones|ベクター階調|벡터 계조
+自動色階（依網版）|Auto · match screen|自動（網版に応じて）|자동 (스크린 기준)
+單階輪廓|Single threshold|単一しきい値|단일 임계값
+細緻色階（16 階）|Fine · 16 levels|高精細（16 階調）|고품질 (16단계)
+每色獨立路徑，色階與疊印可能略有差異。|Editable paths per ink. Tones and overprinting may vary.|色ごとに編集可能なパスを作成します。階調や重ね刷りは多少異なる場合があります。|잉크별로 편집 가능한 패스를 만듭니다. 계조와 중첩 색상은 다소 달라질 수 있습니다.
+保留紙色，不含紙紋。|Includes paper color without texture.|紙色のみを含み、紙の質感は省きます。|종이 색상만 포함되며 질감은 제외됩니다.
+透明底，不含紙張。|Transparent background without paper.|透明背景で紙は含みません。|용지를 제외한 투명 배경입니다.
+向量節點過多。請選單階輪廓、加大網點間距，或換用較小的圖片。|Too many vector nodes. Try Single threshold, wider dot spacing or a smaller image.|パスの点が多すぎます。単一しきい値に変更するか、間隔を広げるか、小さな画像をお試しください。|벡터 노드가 너무 많습니다. 단일 임계값을 선택하거나 망점 간격을 넓히거나 작은 이미지를 사용하세요.
+目前色階沒有可描繪的墨跡。請提高墨量或選擇細緻色階。|No ink to trace at these levels. Increase density or select Fine.|この階調ではパスを作成できません。濃度を上げるか、高精細を選択してください。|현재 계조에서 그릴 잉크가 없습니다. 농도를 높이거나 고품질을 선택하세요.

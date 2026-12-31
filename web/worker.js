@@ -9,6 +9,13 @@ self.onmessage=async ({data:job})=>{
     if(job.preview) proof=job.preview;
     const src=job.full ? source(job.full) : proof;
     const item=job.ratio===1 ? job.item : roll.rescale(job.item,job.ratio);
+    if(job.vector){
+      const {vectorFile}=await import('./vector.js');
+      const plates=await print(src,item,'separate');
+      const svg=vectorFile(plates,item,src.width,src.height,job.output==='paper',job.vector);
+      postMessage({svg});
+      return;
+    }
     const result=await print(src,item,job.output);
     if(job.output==='separate') {
       // Transfer masks one at a time to limit the number of live RGBA buffers.

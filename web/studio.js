@@ -1,7 +1,7 @@
 import {roll,effects,styleFile,plain,fx} from './core.js';
 import {$,btn,el,icon,option,tip,get,save,localize,t,lang,dictionary} from './ui.js';
 import {state,buildControls} from './controls.js';
-import {loadImage,savePrint,download,formats} from './files.js';
+import {loadImage,savePrint,download,formats} from './files.js?v=svg1';
 import {notify,setupPreview,setSource,refresh} from './preview.js';
 
 const repo='https://github.com/ogoo2997/PRINT-LAB-Releases';
@@ -233,7 +233,7 @@ function more(){
   parent.append(btn('開啟範例圖',()=>{close();demo().catch(()=>notify(t('讀取失敗')))},'image','menuLink'));
   parent.append(btn('匯入風格',()=>{close();$('styleFile').click()},'import','menuLink'));
   parent.append(btn('Photoshop 外掛',plugin,'plugin','menuLink'));
-  link(parent,'試印圖鑑','gallery.html?lang='+lang+'#gallery');
+  link(parent,'試印圖鑑','./?lang='+lang+'#gallery');
   link(parent,'GitHub',repo);
   link(parent,'贊助 PRINT LAB',lang==='zh'?'https://portaly.cc/ogoo2997/support':'https://www.paypal.com/ncp/payment/RGVVBPFGWXRYL');
 }
@@ -259,36 +259,52 @@ function output(){
   tip(type,'輸出');tip(format,'格式');
   for(const [k,v] of Object.entries({paper:'含紙張',clear:'透明底',separate:'分版 PNG',json:'風格檔'}))type.add(option(k,t(v)));
   for(const k of Object.keys(formats))format.add(option(k,k.toUpperCase()));
+  format.add(option('svg',t('SVG 向量圖')));
+  const detail=el('select');
+  tip(detail,'向量色階');
+  for(const [key,label] of [['auto','自動色階（依網版）'],['mono','單階輪廓'],['fine','細緻色階（16 階）']])
+    detail.add(option(key,t(label)));
   type.value=clear?'clear':'paper';
   const info=el('strong','',doc.width+' × '+doc.height+' px');
   const submit=btn('下載',async()=>{
     if(exporting)return;
     const abort=new AbortController();exporting=abort;
-    type.disabled=format.disabled=submit.disabled=true;
+    type.disabled=format.disabled=detail.disabled=submit.disabled=true;
     submit.textContent=t('正在匯出…');
     try{
       const file=type.value==='json'||type.value==='separate'?fileFor():null;
       const ext=type.value==='json'?'json':type.value==='separate'?'zip':format.value;
       const blob=file && ext==='json'?new Blob([file],{type:'application/json'}):
-        await savePrint(doc,item,format.value,type.value,file,abort.signal);
+        await savePrint(doc,item,format.value,type.value,file,abort.signal,detail.value);
       if(abort.signal.aborted)return;
       download(blob,fileStem()+'.'+ext);close();
     }catch(error){
       if(abort.signal.aborted)return;
-      console.error(error);type.disabled=format.disabled=submit.disabled=false;
-      submit.textContent=t('重試');description.textContent=t('匯出失敗，請換用 PNG 或較小的圖片。');
+      console.error(error);type.disabled=format.disabled=detail.disabled=submit.disabled=false;
+      submit.textContent=t('重試');
+      description.textContent=t(({
+        'svg-complex':'向量節點過多。請選單階輪廓、加大網點間距，或換用較小的圖片。',
+        'svg-empty':'目前色階沒有可描繪的墨跡。請提高墨量或選擇細緻色階。'
+      })[error.message] || '匯出失敗，請換用 PNG 或較小的圖片。');
     }finally{if(exporting===abort)exporting=null}
   },'download','lime');
-  type.onchange=()=>{
+  format.onchange=type.onchange=()=>{
     format.hidden=type.value==='separate'||type.value==='json';info.hidden=type.value==='json';
     format.options[1].disabled=type.value==='clear';
     if(format.value==='jpeg'&&type.value==='clear')format.value='png';
+    detail.hidden=format.hidden||format.value!=='svg';
+    if(!detail.hidden){
+      description.textContent=t('每色獨立路徑，色階與疊印可能略有差異。')+
+        ' '+t(type.value==='paper'?'保留紙色，不含紙紋。':'透明底，不含紙張。');
+      return;
+    }
     description.textContent=t(({paper:'原尺寸輸出，包含紙色與紙紋。',clear:'保留透明背景，僅輸出油墨。',separate:'ZIP 內含各色透明 PNG 和風格檔，所有墨版均為原圖尺寸。',json:'儲存設定，不包含圖片。可在網頁或外掛匯入。'})[type.value]);
   };
-  type.onchange();parent.append(info,type,format,description,submit);
+  type.onchange();parent.append(info,type,format,detail,description,submit);
 }
 function setup(){
   localize();
+  document.querySelector('.brand').href='./?lang='+lang;
   for(const [id,action] of Object.entries({
     open:()=>$('imageFile').click(),restore:()=>$('styleFile').click(),
     undo:()=>step(true),redo:()=>step(false),save:star,locks:keep,more,plugin,close,
@@ -309,6 +325,7 @@ function setup(){
   $('lang').onchange=()=>{
     save('lang',$('lang').value);
     localize($('lang').value);
+    document.querySelector('.brand').href='./?lang='+lang;
     const url=new URL(location.href);url.searchParams.set('lang',$('lang').value);
     history.replaceState(null,'',url);
     if(doc)$('message').textContent=t('試印中…');
@@ -366,7 +383,7 @@ async function start(){
 }
 // Keep incoming links to the original gallery and installation sections.
 if(['#gallery','#guide','#faq'].includes(location.hash)){
-  location.replace('gallery.html'+location.search+location.hash);
+  location.replace('./'+location.search+location.hash);
 }else start().catch(error=>{
   console.error(error);$('busy').hidden=true;document.body.classList.remove('starting');
   notify(t('讀取失敗'),true);
